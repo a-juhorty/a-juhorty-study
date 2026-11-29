@@ -193,8 +193,9 @@ function chips(){var el=$('#chips');el.innerHTML='';['전체'].concat(SECS).forE
 function renderP(){chips();var L=$('#list');L.innerHTML='';var g=0,r=0,shown=0;
 Q.forEach(function(q,i){var m=rec[i];if(m==='g')g++;if(m==='r')r++;if(sec>=0&&q[0]!==sec)return;if(wrongOnly&&m!=='r')return;shown++;
 var c=document.createElement('div');c.className='qc';
-c.innerHTML='<p class="qq"><span class="qn">Q'+(i+1)+'.</span> '+esc(q[1])+'<span class="mk '+(m==='g'?'g">✓ 맞음':m==='r'?'r">✗ 틀림':'">')+'</span></p><textarea placeholder="답안을 써 보세요"></textarea><div class="btns"><button class="b chk">핵심어 확인</button><button class="b show">정답 보기</button></div><div class="out"></div>';
+c.innerHTML='<p class="qq"><span class="qn">Q'+(i+1)+'.</span> '+esc(q[1])+'<span class="mk '+(m==='g'?'g">✓ 맞음':m==='r'?'r">✗ 틀림':'">')+'</span></p><textarea placeholder="답안을 써 보세요"></textarea><div class="btns"><button class="b chk">핵심어 확인 (Shift+Enter)</button><button class="b show">정답 보기</button></div><div class="out"></div>';
 var ta=c.querySelector('textarea'),out=c.querySelector('.out');
+ta.onkeydown=function(e){if(e.key==='Enter'&&e.shiftKey){e.preventDefault();c.querySelector('.chk').click()}};
 c.querySelector('.chk').onclick=function(){var t=norm(ta.value);var hits=q[3].map(function(k){return[k,t.indexOf(norm(k))>=0]});var n=hits.filter(function(x){return x[1]}).length;out.innerHTML='<div style="margin-top:8px"><b>'+n+' / '+q[3].length+'</b> '+hits.map(function(x){return'<span class="hit '+(x[1]?'y':'n')+'">'+(x[1]?'✓ ':'')+esc(x[0])+'</span>'}).join('')+'</div>'};
 c.querySelector('.show').onclick=function(){out.innerHTML='<div class="ans">'+hl(q[2],q[3])+'<div class="btns"><button class="b ok" data-v="g">맞았어</button><button class="b no" data-v="r">틀렸어</button></div></div>';[].slice.call(out.querySelectorAll('[data-v]')).forEach(function(b){b.onclick=function(){rec[i]=b.dataset.v;store('rec',JSON.stringify(rec));renderP()}})};
 L.appendChild(c)});
