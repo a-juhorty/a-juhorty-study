@@ -2301,6 +2301,8 @@ function mRebuild(keep){
   if(mPos>=mOrder.length) mPos = 0;
   mRender();
 }
+const mFresh = new Set(); // '틀린 문제만' 모드에서 이번에 새로 푼 문제
+function mRec(id){ return (mOnlyWrong && !mFresh.has(id)) ? null : mstore[id]; }
 function mRender(){
   // chapters
   const cb = $("mChapters"); cb.innerHTML = "";
@@ -2323,7 +2325,7 @@ function mRender(){
   const card = $("mCard");
   if(!mOrder.length){ card.innerHTML = '<p class="q">해당하는 문제가 없어요.</p>'; $("mPrev").disabled = $("mNext").disabled = true; return; }
   $("mPrev").disabled = mPos===0; $("mNext").disabled = mPos===mOrder.length-1;
-  const q = mFind(mOrder[mPos]), r = mstore[q.id], L = "ABCDE";
+  const q = mFind(mOrder[mPos]), r = mRec(q.id), L = "ABCDE";
   let h = `<div class="meta"><span class="tag">${esc(MCQ_CHAPTERS.find(c=>c.id===q.ch).label)} ${q.n}번</span><span>${mPos+1} / ${mOrder.length}</span></div>`;
   h += `<p class="q">${esc(q.q)}</p>`;
   if(q.fig) h += `<img class="qfig" src="${q.fig}" alt="문제 그림" loading="lazy">`;
@@ -2338,20 +2340,20 @@ function mRender(){
     h += `<div class="mexp"><b style="color:var(--${r.ok?"ok":"bad"})">${r.ok?"정답!":"오답"}</b> 정답은 <b>${L[q.a]}</b>예요. ${esc(q.e)}${q.low?'<span class="low">※ 이 문제는 제가 푼 답에 확신이 낮아요. 선생님 답과 꼭 확인해 보세요.</span>':""}</div>`;
     h += '<div class="row"><button class="btn ghost sm" id="mRetry">다시 풀기</button></div>';
   }
-  if(mOrder.every(id=>mstore[id])){
-    const okN = mOrder.filter(id=>mstore[id].ok).length;
+  if(mOrder.every(id=>mRec(id))){
+    const okN = mOrder.filter(id=>mRec(id).ok).length;
     h += `<div class="mexp" style="margin-top:12px"><b>모두 풀었어요!</b> ${mOrder.length}문제 중 <b style="color:var(--ok)">${okN}개</b> 맞혔어요. 위의 <b>↺ 기록 초기화</b>로 처음부터, <b>틀린 문제만 다시 풀기</b>로 틀린 것만 다시 풀 수 있어요.</div>`;
   }
   card.innerHTML = h;
   card.querySelectorAll(".opt").forEach(b=>b.onclick = ()=>{
-    mstore[q.id] = {a:+b.dataset.k, ok:+b.dataset.k===q.a}; save(); mRender();
+    mFresh.add(q.id); mstore[q.id] = {a:+b.dataset.k, ok:+b.dataset.k===q.a}; save(); mRender();
   });
   const rt = $("mRetry"); if(rt) rt.onclick = ()=>{ delete mstore[q.id]; save(); mRender(); };
 }
 $("mPrev").onclick = ()=>{ if(mPos>0){mPos--; mRender();} };
 $("mNext").onclick = ()=>{ if(mPos<mOrder.length-1){mPos++; mRender();} };
 $("mShuffle").onclick = ()=>mRebuild(2);
-$("mWrongOnly").onclick = ()=>{ mOnlyWrong=!mOnlyWrong; mRebuild(); };
+$("mWrongOnly").onclick = ()=>{ mOnlyWrong=!mOnlyWrong; mFresh.clear(); mRebuild(); };
 $("mReset").onclick = ()=>{
   const t = mChap==="전체" ? "전체" : MCQ_CHAPTERS.find(c=>c.id===mChap).label;
   const n = MCQ.filter(q=>(mChap==="전체"||q.ch===mChap) && mstore[q.id]).length;
