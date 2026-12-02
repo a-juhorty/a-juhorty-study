@@ -73,11 +73,12 @@ body.memo mark.kw.on{color:inherit;background:linear-gradient(transparent 38%,va
 .hit.y{color:var(--ok);border-color:var(--ok)}.hit.n{color:var(--no);border-color:var(--no)}
 .stat{font-size:14px;color:var(--sub);margin:4px 0 10px}
 .mk{font-size:13px;margin-left:6px}.mk.g{color:var(--ok)}.mk.r{color:var(--no)}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.authbox{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:8px}.authbox .abtn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.authbox .abtn.fill{background:var(--ink);color:#fff}
 @media (max-width:520px){.top{padding:18px 14px 0}.topic,.qc{padding-left:14px;padding-right:14px}}
 </style></head><body>
 <div class="top"><div class="wrap">
 <p class="crumb"><a href="index.html">← 주하연 공부방</a></p>
-<h1><span class="tag">한국사</span>정리본 <span>· 서술형 연습</span></h1>
+<div class="toprow"><h1><span class="tag">한국사</span>정리본 <span>· 서술형 연습</span></h1><div class="authbox" id="authbox"></div></div>
 <p class="psub">5·18 · 경제 성장 · 일제 강점기 · 임시 정부 · 노란 형광펜이 외울 키워드예요</p>
 <div class="mode"><button type="button" id="m-n" aria-pressed="true">정리본 <small>7</small></button><button type="button" id="m-p" aria-pressed="false">서술형 연습 <small>64</small></button></div>
 </div></div>
@@ -197,11 +198,35 @@ c.innerHTML='<p class="qq"><span class="qn">Q'+(i+1)+'.</span> '+esc(q[1])+'<spa
 var ta=c.querySelector('textarea'),out=c.querySelector('.out');
 ta.onkeydown=function(e){if(e.key==='Enter'&&e.shiftKey){e.preventDefault();c.querySelector('.chk').click()}};
 c.querySelector('.chk').onclick=function(){var t=norm(ta.value);var hits=q[3].map(function(k){return[k,t.indexOf(norm(k))>=0]});var n=hits.filter(function(x){return x[1]}).length;out.innerHTML='<div style="margin-top:8px"><b>'+n+' / '+q[3].length+'</b> '+hits.map(function(x){return'<span class="hit '+(x[1]?'y':'n')+'">'+(x[1]?'✓ ':'')+esc(x[0])+'</span>'}).join('')+'</div>'};
-c.querySelector('.show').onclick=function(){out.innerHTML='<div class="ans">'+hl(q[2],q[3])+'<div class="btns"><button class="b ok" data-v="g">맞았어</button><button class="b no" data-v="r">틀렸어</button></div></div>';[].slice.call(out.querySelectorAll('[data-v]')).forEach(function(b){b.onclick=function(){rec[i]=b.dataset.v;store('rec',JSON.stringify(rec));renderP()}})};
+c.querySelector('.show').onclick=function(){out.innerHTML='<div class="ans">'+hl(q[2],q[3])+'<div class="btns"><button class="b ok" data-v="g">맞았어</button><button class="b no" data-v="r">틀렸어</button></div></div>';[].slice.call(out.querySelectorAll('[data-v]')).forEach(function(b){b.onclick=function(){rec[i]=b.dataset.v;store('rec',JSON.stringify(rec));push();renderP()}})};
 L.appendChild(c)});
 $('#stat').textContent='총 '+Q.length+'문항 · 맞음 '+g+' · 틀림 '+r+(shown?'':' · 해당 문제가 없습니다')}
+var remote=null,saveT=null,dirty=false,saving=false;
+function flush(){if(saving||!dirty||!remote)return;saving=true;dirty=false;Promise.resolve(remote.set({history:JSON.stringify(rec)})).catch(function(){}).then(function(){saving=false;if(dirty)flush()})}
+function push(){if(!remote)return;dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,800)}
+window.connectRemote=function(str,saver){if(str){try{var r=JSON.parse(str);Object.keys(r).forEach(function(k){if(!rec[k])rec[k]=r[k]});store('rec',JSON.stringify(rec))}catch(e){}}remote={set:saver};if(!$('#prac').hidden)renderP();dirty=true;flush()};
+window.disconnectRemote=function(){remote=null};
 function mode(m){$('#notes').hidden=(m!=='n');$('#prac').hidden=(m!=='p');$('#m-n').setAttribute('aria-pressed',m==='n'?'true':'false');$('#m-p').setAttribute('aria-pressed',m==='p'?'true':'false');if(m==='p')renderP();store('mode',m);window.scrollTo(0,0)}
 $('#m-n').onclick=function(){mode('n')};$('#m-p').onclick=function(){mode('p')};
 if(load('mode')==='p')mode('p');
 })();
-</script></body></html>
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyBgB8vf5w7mtkCRl2VuRPoABnXAfxdPPkg",authDomain:"saengmyeong-quiz.firebaseapp.com",projectId:"saengmyeong-quiz",storageBucket:"saengmyeong-quiz.firebasestorage.app",messagingSenderId:"598031348152",appId:"1:598031348152:web:41d485e6ad9a3eda3d9f4d"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),box=document.getElementById("authbox");
+const out=()=>{box.innerHTML='<span>로그인하면 맞음·틀림 기록이 계정에 저장돼요</span><button class="abtn fill" id="login" type="button">Google로 로그인</button>';
+  document.getElementById("login").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(()=>{})};
+out();
+onAuthStateChanged(auth,async user=>{
+  if(!user){window.disconnectRemote();out();return}
+  const ref=doc(db,"users",user.uid);
+  box.innerHTML='<span>'+(user.displayName||"로그인됨").replace(/[<>&]/g,"")+' · 자동 저장 중</span><button class="abtn" id="logout" type="button">로그아웃</button>';
+  document.getElementById("logout").onclick=()=>signOut(auth);
+  let h=null;try{const s=await getDoc(ref);if(s.exists())h=s.data().history}catch(e){}
+  window.connectRemote(h,obj=>setDoc(ref,obj,{merge:true}));
+});
+</script>
+</body></html>
