@@ -110,12 +110,14 @@
   .hero{display:flex;flex-wrap:wrap;gap:48px 40px;align-items:center;margin-top:16px}
   .hero-l{flex:1 1 380px;display:flex;flex-direction:column;gap:30px}
   .hero-title{margin:0;color:var(--accent);-webkit-text-stroke:9px #fff;paint-order:stroke fill;text-shadow:5px 6px 0 rgba(8,18,50,.4);font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-weight:400;font-size:clamp(52px,14vw,118px);line-height:1.08}
-  .matbtn{align-self:flex-start;display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--ink);background:#F7F3EA;border:4px solid var(--accent);padding:14px 22px;box-shadow:0 10px 18px rgba(0,0,30,.45);transform:rotate(-1.8deg);transition:transform .15s}
-  .matbtn:hover{transform:rotate(-1.8deg) translateY(-3px)}
-  .mat-in{display:flex;flex-direction:column;gap:2px}
-  .mat-in b{font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-weight:400;font-size:26px;line-height:1.1;color:var(--ink)}
-  .mat-in small{font-size:13px;color:#6A7080;font-weight:500}
-  .mat-go{font-family:'Black Han Sans',sans-serif;font-size:28px;color:var(--accent);line-height:1}
+  .matbtn{align-self:flex-start;position:relative;display:block;margin-top:26px;width:250px;text-decoration:none;color:var(--ink);transform:rotate(-3deg);transition:transform .15s;filter:drop-shadow(0 10px 12px rgba(0,0,30,.45))}
+  .matbtn:hover{transform:rotate(-3deg) translateY(-4px)}
+  .mat-tab{position:absolute;left:0;top:-24px;width:100px;height:26px;background:#E6C77A;border-radius:10px 10px 0 0;clip-path:polygon(0 0,82% 0,100% 100%,0 100%);display:flex;align-items:center;padding-left:14px;font-size:12px;font-weight:800;color:#6B4E10}
+  .mat-in{display:block;background:#E6C77A;border-radius:0 10px 10px 10px;padding:20px 22px 18px;background-image:linear-gradient(180deg,rgba(255,255,255,.28),transparent 40%)}
+  .mat-in b{display:block;font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-weight:400;font-size:34px;line-height:1.1;color:#4A3508;letter-spacing:.02em}
+  .mat-in small{display:block;margin-top:4px;font-size:13px;color:#6B4E10;font-weight:700}
+  .mat-clip{position:absolute;right:22px;top:-18px;width:16px;height:48px;border:3px solid #AAB4C4;border-radius:9px;background:transparent;box-shadow:0 1px 2px rgba(0,0,30,.4);z-index:2}
+  .mat-go{display:none}
   .hero-lead{margin:0;font-size:17px;line-height:1.7;font-weight:500}
   .hero-r{flex:1 1 440px;position:relative;display:flex;flex-direction:column;gap:46px;padding:14px 0 50px}
   .vinyl{position:absolute;right:-40px;bottom:-10px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#E9E0C8 0 17%,#111 17.5% 100%);box-shadow:0 10px 20px rgba(0,0,30,.5);display:flex;align-items:center;justify-content:center;z-index:0}
@@ -188,7 +190,7 @@
       <div class="hero-l">
         <h1 class="hero-title">주하연<br>공부방</h1>
         <p class="hero-lead">공부 자료를 모아 둔 곳이에요.<br>보고 싶은 파트를 골라 주세요.</p>
-        <a class="matbtn" href="materials.html"><span class="mat-in"><b>자료실</b><small>정리본 · 자료 다운로드</small></span><span class="mat-go">↓</span></a>
+        <a class="matbtn" href="materials.html"><span class="mat-tab">FILES</span><span class="mat-clip"></span><span class="mat-in"><b>자료실</b><small>정리본 다운로드 ↓</small></span></a>
       </div>
       <div class="hero-r">
         <div class="vinyl" aria-hidden="true"><b>BIO</b></div>
