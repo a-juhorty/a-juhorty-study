@@ -45,6 +45,10 @@ h3.sec{margin:22px 0 4px;font-size:16px;color:var(--acc)}h3.sec small{display:bl
 .sent.open .ko{display:block}.sent.open{background:var(--hl)}
 .sent.recall .en{display:none}.sent.recall .ko{display:block;color:var(--ink)}.sent.recall{cursor:pointer}
 .sent.recall.open .en{display:block;margin-top:8px}
+.sent.write .tr{display:block;width:100%;margin-top:8px;border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;font:inherit;font-size:14.5px;line-height:1.6;resize:vertical;background:#fff;color:var(--ink)}
+.sent.write .tr:focus{outline:2px solid var(--acc);border-color:var(--acc)}
+.sent.write .tract{margin-top:6px}
+.sent.write .ko{border-left:3px solid var(--acc);padding-left:10px}
 .flash{background:var(--card);border:2px solid var(--line);border-radius:18px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:12px 0;cursor:pointer;text-align:center;padding:16px}
 .flash.flip{border-color:var(--acc);background:var(--acc2)}
 .fw{font:500 28px "Noto Serif",serif}.flash.flip .fw{font:700 24px "Noto Sans KR"}.fp{color:var(--mut);font-size:12px;margin-top:10px}
@@ -534,6 +538,7 @@ function viewRead(m){
     <label><input type="radio" name="mode" value="click" ${mode==="click"?"checked":""}> 문장 눌러서 해석</label>
     <label><input type="radio" name="mode" value="all" ${mode==="all"?"checked":""}> 해석 모두 보기</label>
     <label><input type="radio" name="mode" value="recall" ${mode==="recall"?"checked":""}> 영작 연습(해석만 보기)</label>
+    <label><input type="radio" name="mode" value="write" ${mode==="write"?"checked":""}> 해석 연습(직접 써 보기)</label>
     <label class="sl"><input type="checkbox" id="slash" ${showSlash?"checked":""}> 끊어 읽기( / )</label>`;
   m.appendChild(bar);
   bar.querySelectorAll("input[name=mode]").forEach(r => r.onchange = () => { store.set("mode", r.value); renderMain(); });
@@ -544,7 +549,7 @@ function viewRead(m){
     const box = el("div","para");
     box.appendChild(el("div","pn", String(i+1)));
     const body = el("div","pbody");
-    para.forEach(([en, ko]) => {
+    para.forEach(([en, ko], si) => {
       const row = el("div","sent");
       const enHtml = showSlash ? esc(en).replace(/ \/ /g, ' <span class="sl">/</span> ') : esc(en).replace(/ \/ /g, " ");
       const koHtml = showSlash ? esc(ko) : esc(ko).replace(/ \/ /g, " ");
@@ -553,7 +558,21 @@ function viewRead(m){
       if (mode === "all") { row.classList.add("open"); }
       else if (mode === "recall") { row.classList.add("recall"); }
       else { row.classList.add("click"); }
-      row.onclick = () => row.classList.toggle("open");
+      if (mode === "write") {
+        row.classList.remove("click"); row.classList.add("write");
+        const key = "tr:" + p.id + ":" + i + ":" + si;
+        const ta = document.createElement("textarea");
+        ta.className = "tr"; ta.rows = 2; ta.placeholder = "이 문장의 해석을 직접 써 보세요";
+        ta.value = store.get(key, "");
+        ta.oninput = () => { store.set(key, ta.value); };
+        const bt = el("button","pill alt","정답 보기");
+        bt.type = "button";
+        bt.onclick = () => { const o = row.classList.toggle("open"); bt.textContent = o ? "정답 숨기기" : "정답 보기"; };
+        const act = el("div","tract"); act.appendChild(bt);
+        row.insertBefore(ta, k); row.insertBefore(act, k);
+      } else {
+        row.onclick = () => row.classList.toggle("open");
+      }
       body.appendChild(row);
     });
     box.appendChild(body); m.appendChild(box);
