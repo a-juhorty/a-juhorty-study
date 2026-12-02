@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3B6AA3">
+<title>고영독 2차 정기시험 학습 사이트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5F1;--card:#fff;--ink:#14213A;--mut:#6A7080;--line:#D9D7CF;--acc:#3B6AA3;--acc2:#E6EDF6;--ok:#3B6AA3;--okbg:#E8EFF8;--bad:#A5271D;--badbg:#F8E8E6;--hl:#FFF4C2;--red:#A5271D}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif}
+header{padding:20px 16px 8px;max-width:820px;margin:0 auto}
+header h1{margin:0;font-size:20px}header p{margin:2px 0 0;color:var(--mut);font-size:13px}
+#nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;padding:8px 16px;max-width:820px;margin:0 auto;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tab{border:0;background:transparent;color:var(--mut);font:500 15px "Noto Sans KR";padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--acc);color:#fff}
+
+#main{max-width:820px;margin:0 auto;padding:14px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.card h2{margin:6px 0 2px;font-size:20px}
+.muted{color:var(--mut);font-size:13px;margin:6px 0}
+.chip{display:inline-block;background:var(--acc2);color:var(--acc);font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px}
+.sum{margin:10px 0 0;font-size:14px;background:var(--acc2);padding:10px 12px;border-radius:10px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.segb{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 6px;cursor:pointer;color:var(--ink);font-family:inherit;text-align:center}
+.segb b{display:block;font-size:12px;line-height:1.25}.segb small{color:var(--mut);font-size:11px}
+.segb.on{border-color:var(--acc);background:var(--acc2)}
+.bar{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0;font-size:14px;align-items:center}
+.bar label{cursor:pointer}
+.pill{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:5px 12px;border-radius:999px;font:14px "Noto Sans KR";cursor:pointer}
+.pill.on{background:var(--acc);color:#fff;border-color:var(--acc)}.pill.alt.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h3.sec{margin:22px 0 4px;font-size:16px;color:var(--acc)}h3.sec small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.para{display:flex;gap:10px;margin:10px 0}
+.pn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:6px}
+
+.pbody{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sent{padding:10px 14px;border-bottom:1px solid var(--line)}.sent:last-child{border-bottom:0}
+.en{font-family:"Noto Serif",Georgia,serif;font-size:17px;line-height:1.7}
+.en .sl{color:var(--acc);font-weight:700;margin:0 1px}
+.ko{font-size:14.5px;color:var(--mut);margin-top:6px;display:none;line-height:1.7}
+.sent.click{cursor:pointer}.sent.click:hover{background:var(--acc2)}
+.sent.open .ko{display:block}.sent.open{background:var(--hl)}
+.sent.recall .en{display:none}.sent.recall .ko{display:block;color:var(--ink)}.sent.recall{cursor:pointer}
+.sent.recall.open .en{display:block;margin-top:8px}
+.flash{background:var(--card);border:2px solid var(--line);border-radius:18px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:12px 0;cursor:pointer;text-align:center;padding:16px}
+.flash.flip{border-color:var(--acc);background:var(--acc2)}
+.fw{font:500 28px "Noto Serif",serif}.flash.flip .fw{font:700 24px "Noto Sans KR"}.fp{color:var(--mut);font-size:12px;margin-top:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.btn{border:0;background:var(--acc);color:#fff;font:700 15px "Noto Sans KR";padding:10px 18px;border-radius:12px;cursor:pointer}
+
+.btn.ok{background:var(--ok)}.btn.no{background:var(--bad);color:#fff}.btn.ghost{background:var(--acc2);color:var(--acc)}
+.btn.block{display:block;width:100%;margin:8px 0;text-align:left}
+.hidden{display:none!important}
+.vlist{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.vrow{display:grid;grid-template-columns:150px 1fr 76px;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);align-items:center;font-size:14.5px}
+.vrow:last-child{border-bottom:0}.vw{font:500 15px "Noto Serif",serif}.vk{cursor:pointer}.vk.hide{color:transparent;background:var(--acc2);border-radius:6px;user-select:none}.vp{color:var(--mut);font-size:11px;text-align:right}
+.quote{display:block;font:15px/1.65 "Noto Serif",serif;color:var(--mut);border-left:3px solid var(--acc);padding-left:10px;margin-bottom:10px}
+.qt{margin:6px 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;font:15px/1.5 "Noto Serif",serif;cursor:pointer}
+.opt.tf{font-family:"Noto Sans KR";justify-content:center;min-width:110px;font-weight:700}
+.opt:hover{border-color:var(--acc)}.lt{flex:none;width:22px;height:22px;border-radius:50%;background:var(--acc2);color:var(--acc);font:700 12px "Noto Sans KR";display:grid;place-items:center;margin-top:2px}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.why{margin-top:10px;background:var(--acc2);border-radius:10px;padding:10px 12px;font-size:14px}
+.chart .ct{font-weight:700;font-size:13px;letter-spacing:.04em;margin-bottom:6px}.chart .ct small{font-weight:400;color:var(--mut);margin-left:8px;letter-spacing:0}
+.chart.do{border-top:4px solid var(--ok)}.chart.dont{border-top:4px solid var(--bad)}
+.crow{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.cwhy{cursor:pointer;color:var(--mut)}.cwhy.hide{color:transparent;background:var(--acc2);border-radius:8px;user-select:none}
+@media (max-width:560px){.crow{grid-template-columns:1fr}.vrow{grid-template-columns:110px 1fr}.vp{display:none}.seg{grid-template-columns:repeat(2,1fr)}}
+.ta{width:100%;min-height:78px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px;font:15px/1.6 "Noto Sans KR";margin:6px 0;resize:vertical}
+.note{background:var(--acc2);font-size:14.5px}
+.exh{display:flex;gap:6px;align-items:center;margin-bottom:8px;flex-wrap:wrap}.qn{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 13px "Noto Sans KR";display:grid;place-items:center}.chip.g{background:var(--line);color:var(--ink)}.pts{margin-left:auto;color:var(--mut);font-size:13px}
+.exbox{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0;font:14px/1.6 "Noto Serif",serif;background:var(--bg)}
+.conds{border:1px dashed var(--mut);border-radius:8px;padding:6px 12px;margin:8px 0;font-size:14px}.conds ol{margin:4px 0 4px 18px;padding:0}
+.fld{margin:6px 0}.fld label{display:block;font-size:12px;color:var(--mut)}.inp{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:8px 10px;font:15px "Noto Sans KR"}
+.why ul{margin:4px 0 8px 18px;padding:0}.grade{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.scorebar{position:sticky;top:52px;z-index:4;background:var(--acc);color:#fff;border-radius:10px;padding:8px 14px;font-size:14px;margin:8px 0}
+.quote u{text-decoration:underline}
+.wr{border-top:1px solid var(--line);padding:10px 0;font-size:14.5px}
+/* ===== 주하연 공부방 스타일 ===== */
+html{-webkit-text-size-adjust:100%}
+body{font:16px/1.75 "Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header.top{max-width:none;margin:0;padding:22px 20px 14px}
+header.top .wrap{max-width:820px;margin:0 auto}
+header.top h1{font-size:26px;letter-spacing:-.01em;margin:0 0 4px}
+header.top h1 span:not(.tag){color:var(--red)}
+header.top p{margin:0;color:var(--mut);font-size:14px}
+.crumb{display:inline-block;margin-bottom:10px;color:var(--mut);font-size:13px;font-weight:700;text-decoration:none}
+.crumb:hover{color:var(--red)}
+.tag{display:inline-block;background:var(--red);color:#fff;border-radius:6px;padding:1px 9px;font-size:13px;font-weight:800;margin-right:8px;vertical-align:2px}
+#nav{gap:0;padding:0 16px;border-bottom:2px solid var(--line)}
+.tab{border-radius:0;padding:10px 16px;font:700 15px "Noto Sans KR",sans-serif;border-bottom:3px solid transparent;margin-bottom:-2px;color:var(--mut)}
+.tab.on{background:transparent;color:var(--ink);border-bottom-color:var(--red)}
+.card{border-radius:0;border-top:3px solid var(--ink);padding:18px 20px}
+.card h2{font-size:20px;border-left:4px solid var(--red);padding-left:10px;margin:4px 0 6px}
+.chip{border-radius:8px;font-size:13px;font-weight:700;background:var(--acc2);color:var(--acc)}
+.chip.g{background:#EDEBE4;color:var(--ink)}
+.sum,.note{border-radius:0;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);font-size:14.5px}
+.segb{border-radius:0;border-top:3px solid var(--ink);padding:10px 6px}
+.segb.on{border-color:var(--line);border-top-color:var(--red);background:var(--acc2)}
+.pill{border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;font-size:13px;padding:4px 14px}
+.pill.on,.pill.alt.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+h3.sec{font-size:18px;color:var(--ink);border-left:4px solid var(--red);padding-left:10px;margin:26px 0 8px}
+h3.sec small{margin-top:2px;color:var(--mut)}
+.pn{border-radius:8px;background:var(--red);color:#fff}
+.pbody{border-radius:0;border-top:3px solid var(--ink)}
+.en .sl{color:var(--red)}
+.flash{border-radius:0;border-width:1px;border-top:3px solid var(--ink)}
+.flash.flip{border-top-color:var(--red);background:var(--acc2)}
+.btn{border-radius:999px;background:var(--red);color:#fff;padding:10px 22px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ok{background:var(--ok);color:#fff}.btn.no{background:var(--bad);color:#fff}
+.btn.block{border-radius:10px}
+.vlist{border-radius:0;border-top:3px solid var(--ink)}
+.vk.hide,.cwhy.hide{background:var(--line)}
+.lt{border-radius:8px}
+.why{border-radius:0;background:var(--bg);border-left:3px solid var(--red)}
+.chart.do{border-top-color:var(--acc)}.chart.dont{border-top-color:var(--red)}
+.qn{width:auto;min-width:26px;height:26px;padding:0 8px;border-radius:8px;background:var(--red);color:#fff}
+.conds,.exbox{border-radius:0}
+.scorebar{border-radius:0;background:var(--ink);color:#fff}
+.quote{border-left-color:var(--red)}
+@media (max-width:520px){header.top{padding:18px 14px 12px}.card{padding:16px 14px}.tab{padding:10px 12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="crumb" href="index.html">← 주하연 공부방</a><h1><span class="tag">고영독</span>2차 정기시험 <span>학습 사이트</span></h1><p>Diamond · Machiavelli · King · Cortázar — 지문 / 어휘 / 교재 문제 / 퀴즈</p></div></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<script>
+const PASSAGES = [
+{
+ id: "diamond", title: "Bridges to Human Language", author: "Jared Diamond", tag: "동물 언어", subject: "Zoology: Animals and Language",
+ summary: "인간 언어와 동물 소통 사이에는 큰 간극이 있지만, 버빗원숭이 연구는 동물 소통이 생각보다 언어에 가깝다는 것을 보여 준다. 다만 버빗에게는 아직 문법(통사)의 흔적이 없다.",
+ heads: {},
+ paras: [
+  [["Human language origins / constitute the most important mystery / in understanding how we became uniquely human.","인간 언어의 기원은 / 가장 중요한 미스터리를 이룬다 / 우리가 어떻게 고유한(유일무이한) 인간이 되었는지를 이해하는 데 있어서."],
+   ["Between human language and the vocalizations of any animal / lies / a seemingly unbridgeable gulf.","인간 언어와 어떤 동물의 발성 사이에 / 놓여 있다 / 겉보기에 건널 수 없는 간극이."],
+   ["Unfortunately, / the origins of language / prove harder to trace / than the origins of the human pelvis, skull, tools, and art.","불행히도, / 언어의 기원은 / 추적하기가 더 어렵다는 것이 드러난다 / 인간의 골반, 두개골, 도구, 예술의 기원보다."],
+   ["All those latter things may survive, / and can be recovered and dated, / but the spoken word vanishes / in an instant.","그 모든 후자의 것들은 살아남을지도 모른다 / 그리고 복구되고 연대 측정이 될 수 있다 / 그러나 구어(입으로 전해지는 말)는 사라진다 / 순식간에."]],
+  [["Many wild animals communicate with each other by sounds, / of which bird songs and the barking of dogs are especially familiar to us.","많은 야생 동물들은 소리로 서로 의사소통한다 / 그 소리들 중에서 새의 노래와 개의 짖음은 우리에게 특히 친숙하다."],
+   ["Despite this long history of intimate association, / our understanding of these ubiquitous familiar sounds has suddenly exploded / because of the application of new techniques: / use of modern tape recorders / to record animal calls, / electronic analysis of the calls / to detect subtle variations / imperceptible to the unaided human ear, / and broadcasting recorded calls back to animals / to observe how they react, / and observing their reactions / to electronically reshuffled calls.","이러한 친밀한 유대의 오랜 역사에도 불구하고, / 이 어디에나 있는 친숙한 소리에 대한 이해는 갑자기 폭발적으로 증가했다 / 새로운 기술의 적용 때문에: / 현대식 테이프 녹음기의 사용 / 동물 소리를 녹음하기 위한, / 소리의 전자적 분석 / 미묘한 변화를 감지하기 위한 / 맨 귀로는 감지하기 어려운, / 그리고 녹음된 소리를 동물에게 다시 들려주는 것 / 그들이 어떻게 반응하는지 관찰하기 위해, / 그리고 그들의 반응을 관찰하는 것 / 전자적으로 재배열된 소리에 대한."],
+   ["These methods are revealing / animal communication to be much more language-like / than anyone would have guessed thirty years ago.","이러한 방법들은 밝혀내고 있다 / 동물의 의사소통이 훨씬 더 언어와 유사하다는 것을 / 30년 전 그 누가 짐작했던 것보다도 더."]],
+  [["The most sophisticated “animal language” / studied to date / is that of a common cat-sized African monkey / known as the vervet.","가장 정교한 “동물 언어”는 / 현재까지 연구된 / 흔한 고양이 크기의 아프리카 원숭이의 것이다 / 버빗으로 알려진."],
+   ["Equally at home in trees and on the ground of savanna and rain forest, / vervets are among the monkey species / that visitors to East African game parks are most likely to see.","사바나와 열대 우림의 나무 위와 땅 위에서 똑같이 편안하게 지내기 때문에, / 버빗은 원숭이 종들 중 하나이다 / 동아프리카 사파리 공원의 방문객들이 가장 볼 가능성이 높은."]],
+  [["About three quarters of wild vervet deaths are caused by predators.","야생 버빗 사망의 약 4분의 3은 포식자에 의해 야기된다."],
+   ["If you’re a vervet, / it’s essential to know the differences / between a martial eagle, one of the leading killers of vervets, / and a white-backed vulture, an equally large soaring bird / that eats carrion and is no danger to live monkeys.","만약 당신이 버빗이라면, / 차이를 아는 것은 필수적이다 / 버빗의 주요 살해자 중 하나인 마샬 독수리와 / 똑같이 큰 활공하는 새인 흰등 독수리의 차이를 / 동물 사체를 먹고 살아 있는 원숭이에게는 위험이 되지 않는."],
+   ["It’s essential to act appropriately / when the eagle appears, / and to tell your relatives.","적절히 행동하는 것이 필수적이다 / 독수리가 나타났을 때 / 그리고 친족들에게 알리는 것이(필수적이다)."],
+   ["Besides these problems posed by predators, / vervets have complex social relationships with each other.","포식자가 제기하는 이러한 문제 외에도, / 버빗은 서로 간에 복잡한 사회적 관계를 가진다."],
+   ["For all these reasons, / vervets would profit / from efficient ways of communicating about and representing their world.","이러한 모든 이유들 때문에, / 버빗은 이득을 얻을 것이다 / 그들의 세계에 대해 의사소통하고 표현하는 효율적인 방식으로부터."]],
+  [["When they see a large broad-winged soaring hawk, / vervets usually respond with the eagle call / if the hawk is a martial eagle or crowned eagle, / their two most dangerous avian predators.","크고 날개가 넓은 활공하는 매류를 볼 때, / 버빗은 보통 독수리 경고음으로 반응한다 / 그 새가 마샬 독수리나 관머리 독수리라면, / 버빗에게 가장 위험한 두 조류 포식자인."],
+   ["They usually do not respond / if the hawk is a black-chested snake eagle or white-backed vulture, / which do not prey on vervets.","버빗은 보통 반응하지 않는다 / 그 새가 검은가슴뱀독수리나 흰등독수리라면 / 버빗을 먹이로 삼지 않는."],
+   ["Seen from below, / black-chested snake eagles look rather similar to martial eagles / in their shared pale underparts, banded tail, and black head and throat.","아래에서 보면, / 검은가슴뱀독수리는 마샬 독수리와 상당히 비슷해 보인다 / 둘 다 가진 밝은색 아랫부분, 줄무늬 꼬리, 검은 머리와 목에서."],
+   ["Vervets rate as good bird-watchers, / because their lives depend on it!","버빗은 훌륭한 조류 관찰자로 평가된다 / 그들의 목숨이 거기에 달려 있기 때문에!"],
+   ["These examples demonstrate / that vervet alarm calls are not involuntary expressions of either fear or intent.","이러한 예시는 보여준다 / 버빗의 경고음이 공포나 의도의 무의식적인 표현이 아니라는 것을."],
+   ["They have an external referent / that may be quite exact.","그것들은 외부 지시 대상을 가진다 / 꽤 정확할 수 있는."]],
+  [["Skeptics go on to dispute proposed analogies / between animal sounds and human speech / on the further grounds / that human speech is learned, / but that many animals are born with the instinctive ability / to utter the sounds characteristic of their species.","회의론자들은 제기된 유추에 계속해서 이의를 제기한다 / 동물의 소리와 인간의 말 사이의 / 추가적인 근거를 들어 / 인간의 말은 학습되지만, / 많은 동물은 본능적인 능력을 가지고 태어난다는 / 자기 종 특유의 소리를 내는."],
+   ["However, young vervets appear to learn / how to utter and respond to sounds appropriately, / just as human infants.","그러나 어린 버빗은 배우는 것처럼 보인다 / 소리를 적절히 내고 반응하는 방법을 / 인간 유아처럼."],
+   ["The grunts of an infant vervet sound different / from those of an adult.","새끼 버빗의 끙끙대는 소리는 다르게 들린다 / 성체의 소리와."],
+   ["“Pronunciation” gradually improves with age.","“발음”은 나이가 듦에 따라 점진적으로 향상된다."],
+   ["Infant vervets don’t learn reliably / to give the correct response to an adult’s call / until the age of six or seven months.","새끼 버빗은 확실하게 배우지 못한다 / 성체의 부름에 올바른 반응을 보이는 것을 / 6~7개월이 되기 전까지는."],
+   ["Not until the age of two years / does the infant consistently emit each alarm call / in the correct context.","두 살이 되어서야 비로소 / 새끼는 각 경고음을 일관되게 낸다 / 올바른 맥락에서."]],
+  [["Unfortunately, / vocal communication by wild chimps and other apes / has never been studied / by the methods applied to vervets, / because of logistical problems.","불행히도, / 야생 침팬지와 다른 유인원의 음성 의사소통은 / 연구된 적이 없다 / 버빗에게 적용된 방법으로 / 실행상의 문제들 때문에."],
+   ["Several groups of scientists / have nevertheless spent years / training captive gorillas, common chimps, and pygmy chimps / to understand and use artificial languages / based on plastic chips of different sizes and colors, / or on hand signs similar to those used by deaf people, / or on consoles like typewriters with each key bearing a different symbol.","몇몇 과학자 집단은 / 그럼에도 수년을 보내 왔다 / 사로잡힌 고릴라, 일반 침팬지, 피그미 침팬지를 훈련시키는 데 / 인공 언어를 이해하고 사용하도록 / 크기와 색깔이 다른 플라스틱 칩에 기반한 / 또는 청각장애인이 쓰는 것과 비슷한 수신호에 기반한 / 또는 키마다 다른 기호가 붙은 타자기 같은 콘솔에 기반한."],
+   ["At a minimum, / these studies of trained apes reveal / that they possess the intellectual capabilities for mastering large vocabularies, / begging the obvious question whether they have evolved such vocabularies in the wild.","최소한, / 훈련된 유인원에 대한 이러한 연구는 드러낸다 / 그들이 방대한 어휘를 숙달할 지적 능력을 가지고 있음을 / 그들이 야생에서도 그런 어휘를 진화시켰는지에 대한 당연한 의문을 불러일으키며."]],
+  [["Humans don’t just have vocabularies of thousands of words with different meanings.","인간은 단지 서로 다른 의미를 가진 수천 개 단어의 어휘를 가진 것이 아니다."],
+   ["We also combine those words / and vary their forms / in ways prescribed by grammatical rules (such as rules of word order) / that determine the meaning of the word combinations.","우리는 또한 그 단어들을 결합하고 / 형태를 변화시킨다 / (어순 규칙 같은) 문법 규칙에 의해 규정된 방식으로 / 단어 조합의 의미를 결정하는."],
+   ["Grammar thereby lets us construct / a potentially infinite number of sentences / from a finite number of words.","문법은 그렇게 해서 우리가 구성하게 한다 / 잠재적으로 무한한 수의 문장을 / 유한한 수의 단어로부터."],
+   ["Most linguists would not dignify / an animal’s system of vocal communication / with the name of language, / no matter how large its vocabulary, / unless it also involved grammatical rules.","대부분의 언어학자는 격을 높여 주지 않을 것이다 / 동물의 음성 의사소통 체계를 / 언어라는 이름으로 / 어휘가 아무리 방대하더라도 / 그것이 문법 규칙까지 수반하지 않는다면."]],
+  [["No hint of syntax has been discovered / in the studies of vervets / to date.","통사(구문)의 조짐은 발견되지 않았다 / 버빗 연구에서 / 지금까지."],
+   ["Most of their grunts and alarm calls are single utterances.","그들의 끙끙거림과 경고음 대부분은 단일 발화이다."],
+   ["In short, / while the gulf between animal and human vocal communication is surely large, / scientists are rapidly gaining understanding / of how that gulf has been partly bridged from the animal side.","요약하자면, / 동물과 인간의 음성 의사소통 사이의 간극이 분명 크지만, / 과학자들은 이해를 빠르게 얻어 가고 있다 / 그 간극이 동물 쪽에서 어떻게 부분적으로 메워져 왔는지에 대해."]]
+ ]
+},
+{
+ id: "machiavelli", title: "The Morals of the Prince", author: "Niccolò Machiavelli", tag: "정치학", subject: "Political Science: The Rulers and the Ruled",
+ summary: "군주는 지위를 지키려면 선하지 않은 법도 알아야 한다. 사랑받기보다 두려움의 대상이 되는 편이 안전하되 미움은 피해야 하며, 약속은 이익이 될 때만 지키고 겉으로는 덕을 갖춘 것처럼 보여야 한다.",
+ heads: {1: ["Whether It Is Better to Be Loved or Feared","사랑받는 것이 나은지, 두려움의 대상이 되는 것이 나은지"], 3: ["The Way Princes Should Keep Their Word","군주가 약속을 지켜야 하는 방식"]},
+ paras: [
+  [["Anyone who tries to follow a perfect standard of goodness / must inevitably be ruined / among the many who are not good.","완벽한 선(善)의 기준을 따르려는 누구든 / 불가피하게 몰락할 수밖에 없다 / 선하지 않은 다수 속에서."],
+   ["Hence, it is essential for a prince who wants to maintain his position to learn how not to be good.","그러므로, 지위를 유지하고자 하는 군주에게는 ‘선하지 않은 법’을 배우는 것이 필수적이다. (it ~ for A to B 구문)"]],
+  [["The question is whether it is better to be loved than feared, / or feared rather than loved.","문제는 사랑받는 것이 두려움의 대상이 되는 것보다 나은지, / 아니면 두려움의 대상이 되는 것이 사랑받는 것보다 나은지이다."],
+   ["We might wish to be both / but since love and fear cannot exist together, / if we must choose, / it is far safer to be feared than loved.","우리는 둘 다 되기를 바랄지도 모르지만 / 사랑과 두려움은 함께 존재할 수 없으므로, / 선택해야 한다면, / 사랑받기보다 두려움의 대상이 되는 것이 훨씬 더 안전하다."],
+   ["Men are generally thankless and fickle, / liars and deceivers, / to avoid danger, / and greedy of gain.","인간은 대체로 고마움을 모르고 변덕스러우며, / 거짓말쟁이에 사기꾼이고, / 위험을 피하려 하고, / 이익에 탐욕스럽다."],
+   ["Men are less careful / how they offend a man who makes himself loved / than a man who makes himself feared.","인간은 덜 조심한다 / 자신을 사랑받게 만드는 사람에게 해를 끼칠 때 / 자신을 두려운 존재로 만드는 사람보다. (즉, 두려운 군주가 해를 입을 위험이 더 적다)"],
+   ["Since men are a sorry breed and love is a tie of obligation, / they will break this tie / every time they see it to be in their own interest.","인간은 비열한 족속이고 사랑은 의무의 끈이기 때문에, / 그들은 이 끈을 끊을 것이다 / 그것이 자신의 이익이 된다고 볼 때마다."],
+   ["But fear is bound by the dread of punishment, / which never relaxes its grasp.","그러나 공포는 처벌에 대한 두려움에 묶여 있으며, / 그 두려움은 결코 움켜쥔 손을 풀지 않는다."]],
+  [["Nevertheless, / a prince should inspire fear / in such a way that if he does not win love he may escape hate.","그럼에도 불구하고, / 군주는 두려움을 불러일으켜야 한다 / 사랑을 얻지 못하더라도 미움은 피할 수 있는 방식으로."],
+   ["For a man may very well be feared and yet not be hated, / and this will be the case / so long as he does not meddle with the property or with the women of his subjects.","사람은 충분히 두려움의 대상이 되면서도 미움받지 않을 수 있으며, / 이는 늘 그러할 것이다 / 신하들의 재산이나 여자에게 간섭하지 않는 한. (may well: 충분히 ~할 수 있다 / so long as = as long as: ~하는 한)"],
+   ["If forced to put anyone to death, / he should do so / only when there is manifest cause or reasonable justification.","누군가를 처형해야만 하더라도, / 그는 그렇게 해야 한다 / 명백한 이유나 합당한 정당성이 있을 때에만."],
+   ["But, above all, / he must abstain from confiscating the property of others.","그러나 무엇보다도, / 그는 타인의 재산을 몰수하는 일을 삼가야 한다."],
+   ["For men will sooner forget the death of their father than the loss of their patrimony.","사람들은 세습 재산을 잃은 것보다 아버지의 죽음을 더 빨리 잊기 때문이다."]],
+  [["We see from what has taken place in our own days / that princes who have set little store by their word, but have known how to manipulate men, / have accomplished great things, / and in the end, / got the better of those who trusted to honest dealing.","우리 시대에 일어난 일로부터 알 수 있다 / 자신의 약속은 거의 중시하지 않았지만 사람을 조종할 줄 알았던 군주들이 / 위대한 일을 이루었고, / 결국에는 / 정직한 처신을 믿었던 사람들을 이겼다는 것을."]],
+  [["Since a prince should know how to use the nature of beasts wisely, / he ought to imitate both the lion and the fox.","군주는 짐승의 본성을 현명하게 쓸 줄 알아야 하므로, / 사자와 여우를 모두 본받아야 한다."],
+   ["The lion cannot guard himself from traps / and the fox cannot protect himself from wolves.","사자는 덫으로부터 자신을 지키지 못하고 / 여우는 늑대로부터 자신을 지키지 못한다."],
+   ["The prince must therefore be a fox to recognize traps / and a lion to drive off wolves.","그러므로 군주는 덫을 알아보기 위해 여우가 되어야 하고 / 늑대를 쫓아내기 위해 사자가 되어야 한다."],
+   ["A prudent prince neither can nor should keep his word / when it is not to his advantage.","신중한 군주는 약속을 지킬 수도 없고 지켜서도 안 된다 / 그것이 자신에게 이익이 되지 않을 때에는."],
+   ["If all men were good, this would not be good advice, / but since they are dishonest and do not keep faith with you, / you in return need not keep faith with them.","만약 모든 사람이 선하다면 이것은 좋은 조언이 아니겠지만, / 사람들은 정직하지 않고 당신에게 신의를 지키지 않기 때문에, / 당신도 그 대가로 그들에게 신의를 지킬 필요가 없다."],
+   ["No prince was ever at a loss to find ways to hide his bad faith and deceitfulness.","자신의 불성실과 기만을 숨길 방법을 찾지 못해 쩔쩔맨 군주는 일찍이 없었다."]],
+  [["The man who plays the fox has the best chance of success.","여우 역할을 하는 사람이 성공할 가능성이 가장 높다."],
+   ["To play this part, / it is necessary to be a good liar and a hypocrite.","이 역할을 하려면, / 거짓말을 잘하고 위선자가 될 필요가 있다."],
+   ["Men are so simple, / and governed so absolutely by their immediate needs, / that the man who wishes to deceive will always find people willing to believe him.","인간은 너무나 단순하고, / 당장의 필요에 철저히 지배되기 때문에, / 속이려는 사람은 항상 기꺼이 믿어 줄 사람을 찾아낼 것이다. (so ~ that 구문)"],
+   ["A new prince is often forced, / in order to preserve the state, / to act in opposition to good faith, charity, humanity, and religion.","새 군주는 종종 ~할 수밖에 없다 / 국가를 보존하기 위해 / 신의, 자비, 인간성, 종교에 어긋나게 행동할 수밖에."],
+   ["He must therefore keep his mind ready / to shift as the winds of Fortune turn.","그러므로 그는 마음의 준비를 해 두어야 한다 / 운명의 바람이 바뀌는 대로 방향을 바꿀 수 있도록."],
+   ["As I have already said, / he should not quit the good way if he can help it, / but should know how to follow evil ways if he must.","내가 이미 말했듯이, / 가능하다면 선한 길을 버려서는 안 되지만, / 어쩔 수 없다면 악한 길을 따를 줄도 알아야 한다."]],
+  [["A prince should appear to be the embodiment of compassion, good faith, integrity, humanity, and religion.","군주는 연민, 신의, 진실성, 인간성, 종교의 화신으로 보여야 한다."],
+   ["There is no virtue more necessary / for him to seem to possess than this last.","더 필요한 덕목은 없다 / 그가 지닌 것처럼 보이기에 이 마지막 것(종교)보다. (= 군주가 종교적으로 보이는 것이 가장 중요하다)"],
+   ["Everyone sees what you seem, / but few know what you are, / and these few dare not oppose themselves to the power of the state.","모든 사람은 당신이 어떻게 ‘보이는지’를 보지만, / 당신이 ‘어떤 사람인지’ 아는 이는 드물고, / 그 소수도 감히 국가의 권력에 맞서지 못한다."],
+   ["In the actions of all men, and most of all princes, / we look to the end result.","모든 사람의 행동에서, 특히 군주의 행동에서, / 우리는 최종 결과를 본다."],
+   ["If a prince succeeds in maintaining his authority over the state, / the means he uses will always be judged honorable and be approved by everyone / because the masses are always taken in by appearances.","군주가 국가에 대한 권위를 유지하는 데 성공하면, / 그가 쓴 수단은 언제나 명예롭다고 평가받고 모두에게 인정받을 것이다 / 대중은 언제나 겉모습에 속기 때문이다."]]
+ ]
+},
+{
+ id: "king", title: "Three Ways to Meet Oppression", author: "Martin Luther King, Jr.", tag: "사회운동", subject: "Chapter 9",
+ summary: "억압에 대처하는 세 가지 방식은 순응, 폭력, 비폭력 저항이다. 순응은 억압 체제에 협력하는 것이고 폭력은 새 문제를 낳으므로, 억압하는 사람이 아니라 억압 자체를 겨냥하는 비폭력 저항이 답이다.",
+ heads: {},
+ paras: [
+  [["Oppressed people deal with their oppression in three characteristic ways.","억압받는 사람들은 자신의 억압에 세 가지 특징적인 방식으로 대처한다."],
+   ["One way is acquiescence: / the oppressed resign themselves to their doom.","한 가지 방법은 순응이다: / 억압받는 사람들은 자신의 운명을 받아들인다(체념한다)."],
+   ["They tacitly adjust themselves to oppression / and thereby become conditioned to it.","그들은 암묵적으로 억압에 적응하며 / 그로 인해 그것에 길들여진다."]],
+  [["There is such a thing as the freedom of exhaustion.","지쳐서 오는 자유라는 것이 있다."],
+   ["Some people are so worn down by oppression that they give up.","어떤 사람들은 억압에 너무 지쳐서 결국 포기해 버린다."],
+   ["A few years ago in the slum areas of Atlanta, / a Negro guitarist used to sing almost daily: / “Been down so long that down don’t bother me.”","몇 년 전 애틀랜타의 빈민가에서, / 한 흑인 기타리스트는 거의 매일 노래하곤 했다: / “너무 오랫동안 바닥에 있었더니 이제 바닥에 있는 게 신경 쓰이지도 않네.”"],
+   ["This is the type of negative freedom and resignation / that often engulfs the life of the oppressed.","이것이 부정적 자유와 체념의 유형이다 / 종종 억압받는 이들의 삶을 집어삼키는."]],
+  [["But this is not the way out.","그러나 이것은 탈출구가 아니다."],
+   ["To accept passively an unjust system is to cooperate with that system; / thereby the oppressed become as evil as the oppressor.","부당한 제도를 수동적으로 받아들이는 것은 그 체제에 협력하는 것이다; / 그로 인해 억압받는 자들은 억압하는 자만큼 악해진다."],
+   ["Non-cooperation with evil is as much a moral obligation as is cooperation with good.","악에 대한 비협력은 선에 대한 협력만큼이나 도덕적 의무이다."],
+   ["The oppressed must never allow the conscience of the oppressor to slumber.","억압받는 자들은 결코 억압하는 자의 양심이 잠들게 해서는 안 된다."]],
+  [["A second way that oppressed people sometimes deal with oppression / is to resort to physical violence and corroding hatred.","억압받는 사람들이 때때로 억압에 대처하는 두 번째 방법은 / 신체적 폭력과 마음을 갉아먹는 증오에 의지하는 것이다."],
+   ["Violence often brings about momentary results.","폭력은 종종 일시적인 결과를 가져온다."],
+   ["Nations have frequently won their independence in battle.","국가는 전쟁에서 빈번하게 독립을 쟁취했다."],
+   ["But in spite of temporary victories, / violence never brings permanent peace.","그러나 일시적인 승리에도 불구하고, / 폭력은 결코 영구적인 평화를 가져오지 못한다."],
+   ["It solves no social problem; / it merely creates new and more complicated ones.","그것은 어떤 사회 문제도 해결하지 못한다; / 단지 새롭고 더 복잡한 문제들을 만들어 낼 뿐이다."]],
+  [["Violence is immoral / because it thrives on hatred rather than love.","폭력은 비도덕적이다 / 사랑보다는 증오를 바탕으로 번성하기 때문이다."],
+   ["It destroys community and makes brotherhood impossible.","그것은 공동체를 파괴하고 형제애를 불가능하게 만든다."],
+   ["It leaves society in monologue rather than dialogue.","그것은 사회를 대화가 아닌 독백 속에 남겨 둔다."],
+   ["Violence ends by defeating itself.","폭력은 결국 스스로를 패배시키며 끝난다."],
+   ["It creates bitterness in the survivors and brutality in the destroyers.","그것은 생존자에게는 쓰라림을, 파괴자에게는 잔혹함을 심어 준다."],
+   ["Violence is not the way.","폭력은 해결책이 아니다."]],
+  [["The third way open to oppressed people in their quest for freedom / is the way of nonviolent resistance.","억압받는 사람들이 자유를 추구하는 데 열려 있는 세 번째 방식은 / 비폭력 저항의 길이다."],
+   ["The nonviolent resister agrees with the person who acquiesces / that one should not be physically aggressive toward his opponent; / but he balances the equation / by agreeing with the person of violence that evil must be resisted.","비폭력 저항자는 순응하는 사람과 동의한다 / 상대에게 신체적으로 공격적이어서는 안 된다는 점에서; / 그러나 균형을 맞춘다 / 악에는 저항해야 한다는 점에서 폭력을 택하는 사람과도 동의함으로써."],
+   ["He avoids the nonresistance of the former and the violent resistance of the latter.","그는 전자의 비저항과 후자의 폭력적 저항을 피한다."],
+   ["With nonviolent resistance, / no individual or group need submit to any wrong, / nor need anyone resort to violence in order to right a wrong.","비폭력 저항을 통해, / 어떤 개인이나 집단도 부당함에 굴복할 필요가 없으며, / 부당함을 바로잡으려고 폭력에 의지할 필요도 없다."]],
+  [["By nonviolent resistance, / the Negro can also enlist all men of good will in his struggle for equality.","비폭력 저항을 통해, / 흑인은 또한 평등을 위한 투쟁에 선의를 가진 모든 사람을 동참시킬 수 있다."],
+   ["The problem is not a purely racial one, / with Negroes set against whites.","이 문제는 순수한 인종 문제가 아니다, / 흑인과 백인이 대립하는."],
+   ["In the end, it is not a struggle between people at all, / but a tension between justice and injustice.","결국, 그것은 사람들 간의 투쟁이 전혀 아니라 / 정의와 불의 사이의 긴장이다."],
+   ["Nonviolent resistance is not aimed against oppressors but against oppression.","비폭력 저항은 억압하는 사람이 아니라 억압 그 자체를 겨냥한다."],
+   ["Under its banner / consciences, not racial groups, are enlisted.","그 깃발 아래에서는 / 인종 집단이 아니라 양심이 동참한다."]]
+ ]
+},
+{
+ id: "cortazar", title: "Continuity of Parks", author: "Julio Cortázar (1964)", tag: "초단편소설", subject: "2026 GSA 고영독 마지막 글",
+ summary: "소설을 읽던 남자는 소설 속 연인의 살인 계획을 따라가다가, 마지막에 칼을 든 소설 속 인물이 자신이 앉은 서재로 들어오는 것을 마주한다. 현실과 허구의 경계가 이어지는(continuity) 액자 구조의 반전.",
+ heads: {},
+ paras: [
+  [["HE HAD BEGUN TO READ THE NOVEL a few days before.","그는 며칠 전부터 그 소설을 읽기 시작했다."],
+   ["He had put it aside / because of some urgent business, / opened it again on his way back to the estate by train; / he allowed himself a slowly growing interest in the plot, in the description of characters.","그는 그것을 한쪽에 치워 두었었다 / 몇 가지 급한 일 때문에, / 기차로 사유지(저택)로 돌아오는 길에 다시 펼쳤다; / 그는 줄거리와 인물 묘사에 서서히 커지는 흥미를 느끼도록 스스로를 내버려 두었다."]],
+  [["That afternoon, / after writing a letter to his agent / and discussing with the manager of his estate a matter of joint ownership, / he returned to the book in the tranquility of his study / which looked out upon the park with its oaks.","그날 오후, / 대리인에게 편지를 쓰고 / 사유지 관리인과 공동 소유권 문제를 논의한 뒤, / 그는 서재의 고요함 속에서 책으로 돌아왔다 / 참나무가 있는 공원이 내다보이는."]],
+  [["Sprawled in his favorite armchair, / with his back to the door, / which would otherwise have bothered him as an irritating possibility for visitors, / he let his left hand touch once and again the green velvet upholstery / and set to reading the final chapters.","좋아하는 안락의자에 깊숙이 몸을 파묻고, / 문을 등지고 앉아 (그렇지 않으면 방문객이 올 수 있다는 성가신 가능성이 그를 방해했을 것이므로), / 그는 왼손으로 초록색 벨벳 덮개를 거듭 쓰다듬으며 / 마지막 장들을 읽기 시작했다."],
+   ["Without effort / his memory retained the names and images of the protagonists; / the illusion took hold of him almost at once.","애쓰지 않아도 / 그의 기억은 주인공들의 이름과 모습을 간직하고 있었다; / 환상은 거의 즉시 그를 사로잡았다."],
+   ["He tasted the almost strong pleasure of disengaging himself line by line from all that surrounded him, / and at the same time, / feeling that his head was relaxing comfortably against the green velvet of the armchair with its high back, / that the cigarettes were still within reach of his hand, / that beyond the great windows the afternoon air danced under the oak trees in the park.","그는 한 줄 한 줄 주변의 모든 것에서 벗어나는 강렬한 기쁨을 맛보았고, / 동시에, / 머리가 등받이 높은 안락의자의 초록 벨벳에 편안히 기대고 있고, / 담배가 여전히 손 닿는 곳에 있으며, / 큰 창문 너머로 오후의 공기가 공원의 참나무 아래에서 일렁이고 있음을 느꼈다."]],
+  [["Word by word, / immersed in the unpleasant dilemma of the hero and heroine, / letting himself go toward where the images came together and took on color and movement, / he was witness to the final encounter in the mountain cabin.","한 단어 한 단어, / 남녀 주인공의 불편한 딜레마에 몰입하여, / 이미지들이 모여 색과 움직임을 얻어 가는 곳으로 몸을 내맡기며, / 그는 산속 오두막에서의 마지막 만남의 목격자가 되었다."],
+   ["The woman arrived first, worried; / now the lover came in, / his face cut by the backlash of a branch.","여자가 걱정하며 먼저 도착했다; / 이제 연인이 들어왔다, / 나뭇가지가 되튕겨 얼굴에 상처가 난 채."],
+   ["She tended to his wound with concern, / but he rebuffed her touch, / firmly reminding her / that he had not come to repeat the private, loving actions of their secret relationship, / which were hidden by the dry leaves and secret paths through the forest.","그녀는 걱정하며 그의 상처를 돌보았지만, / 그는 그녀의 손길을 뿌리쳤다, / 단호하게 상기시키며 / 자신이 그들의 비밀스러운 관계의 사사로운 애정 행위를 되풀이하러 온 것이 아님을, / 그것들은 마른 나뭇잎과 숲속 비밀 길 뒤에 숨겨져 있었던."]],
+  [["The dagger warmed itself against his chest, / and underneath pounded liberty, ready to spring.","단검은 그의 가슴에 닿아 따뜻해졌고, / 그 아래에서는 튀어나갈 준비가 된 자유가 고동쳤다."],
+   ["A tense, determined dialogue raced down the pages like a stream of snakes, / and one felt it had all been decided from eternity.","긴장되고 단호한 대화가 뱀의 물결처럼 페이지를 타고 내달렸고, / 모든 것이 영원 전부터 결정된 것처럼 느껴졌다."],
+   ["Their urgent discussion of the plot, / as though wishing to keep him there, / to dissuade him from it, / sketched abominably the figure of that other body it was necessary to destroy.","그들의 음모에 대한 긴급한 논의는, / 마치 그를 그곳에 붙들어 두려는 듯, / 그가 그것을 포기하도록 만류하려는 듯, / 제거해야 할 그 다른 몸의 모습을 끔찍하게 그려 냈다."],
+   ["Nothing had been forgotten: / alibis, unforeseen hazards, possible mistakes.","아무것도 잊히지 않았다: / 알리바이, 뜻밖의 위험, 있을 수 있는 실수까지."],
+   ["From this hour on, each instant had its use carefully assigned.","이 시각부터, 매 순간은 쓰임이 신중하게 정해졌다."],
+   ["The cold-blooded, double checking of the details was barely interrupted for a hand to touch a cheek.","세부 사항에 대한 냉혹한 이중 확인은 손이 뺨을 어루만지는 순간에도 거의 끊기지 않았다."]],
+  [["It was beginning to get dark.","날이 어두워지기 시작했다."],
+   ["Without looking at each other now, / rigidly fixed upon the task which awaited them, / they separated at the cabin door.","이제는 서로를 바라보지 않은 채, / 기다리고 있는 일에 굳게 집중하여, / 그들은 오두막 문에서 헤어졌다."],
+   ["She was to follow the trail that led north.","그녀는 북쪽으로 이어진 오솔길을 따라가기로 되어 있었다."],
+   ["On the path leading in the opposite direction, / he turned for a moment to watch her running with her hair let loose.","반대 방향으로 난 길에서, / 그는 잠시 돌아보았다 / 머리를 풀어헤치고 달려가는 그녀를."],
+   ["He ran in turn, / crouching among the trees and hedges / until he could distinguish the avenue of trees leading up to the house in the yellowish fog of dusk.","그도 이어서 달렸다, / 나무와 울타리 사이에 웅크린 채 / 땅거미의 누르스름한 안개 속에서 저택으로 이어지는 가로수길을 알아볼 수 있을 때까지."],
+   ["The dogs were not supposed to bark, and they did not bark.","개들은 짖지 않기로 되어 있었고, 짖지 않았다."],
+   ["The estate manager would not be there at this hour, and he was not.","관리인은 이 시각에 거기 없을 것이었고, 실제로 없었다."]],
+  [["He went up the three porch steps and entered.","그는 현관 계단 세 개를 올라가 안으로 들어갔다."],
+   ["Through the blood pounding fast in his ears / came the woman’s words: / first a blue parlor, then a gallery, then a carpeted stairway.","귓속에서 빠르게 고동치는 피 사이로 / 여자의 말이 들려왔다: / 먼저 푸른 응접실, 그다음 화랑(복도), 그다음 카펫이 깔린 계단."],
+   ["At the top, two doors.","맨 위에, 문 두 개."],
+   ["No one in the first bedroom, no one in the second.","첫 번째 침실에는 아무도 없고, 두 번째 침실에도 아무도 없다."],
+   ["The door of the salon, / and then the knife in his hand, / the light from the great windows, / the high back of an armchair covered in green velvet, / the head of the man in the chair reading a novel.","응접실 문, / 그리고 손에 쥔 칼, / 큰 창문에서 들어오는 빛, / 초록 벨벳으로 덮인 안락의자의 높은 등받이, / 의자에 앉아 소설을 읽고 있는 남자의 머리."]]
+ ]
+}
+];
+
+// word, meaning, passage id
+const VOCAB = [
+ ["vocalization","발성, 음성","diamond"],["gulf","간극, 격차","diamond"],["unbridgeable","건널(메울) 수 없는","diamond"],["pelvis","골반","diamond"],["skull","두개골","diamond"],["vanish","사라지다","diamond"],
+ ["ubiquitous","어디에나 있는","diamond"],["imperceptible","감지할 수 없는","diamond"],["unaided","도움을 받지 않은","diamond"],["carrion","썩은 고기, 동물 사체","diamond"],["avian","조류의","diamond"],["predator","포식자","diamond"],
+ ["alarm call","경고음","diamond"],["involuntary","무의식적인, 비자발적인","diamond"],["referent","지시 대상","diamond"],["skeptic","회의론자","diamond"],["dispute","이의를 제기하다","diamond"],["analogy","유추, 비유","diamond"],
+ ["instinctive","본능적인","diamond"],["utter","(소리를) 내다","diamond"],["emit","내보내다, 방출하다","diamond"],["logistical","실행(조직)상의","diamond"],["captive","사로잡힌, 포획된","diamond"],["syntax","통사(구문) 구조","diamond"],
+ ["utterance","발화","diamond"],["finite","유한한","diamond"],["dignify","격(품위)을 높이다","diamond"],["beg the question","(당연한) 의문을 불러일으키다","diamond"],
+ ["charity","자비, 자선","machiavelli"],["compassion","연민","machiavelli"],["confiscate","몰수하다","machiavelli"],["deceiver","기만하는 사람","machiavelli"],["dread","두려움, 공포","machiavelli"],["fickle","변덕스러운","machiavelli"],
+ ["hence","그러므로","machiavelli"],["hypocritical","위선적인","machiavelli"],["integrity","진실성, 고결함","machiavelli"],["manipulate","조종하다","machiavelli"],["patrimony","세습 재산","machiavelli"],["prudent","신중한","machiavelli"],
+ ["thankless","고마움을 모르는","machiavelli"],["embodiment","화신, 구현","machiavelli"],["subject","신하, 백성","machiavelli"],["abstain from","~을 삼가다","machiavelli"],["meddle with","~에 간섭하다","machiavelli"],["obligation","의무","machiavelli"],["manifest","명백한","machiavelli"],
+ ["acquiescence","순응, 묵종","king"],["resign oneself to","~을 체념하고 받아들이다","king"],["doom","(불행한) 운명","king"],["tacitly","암묵적으로","king"],["exhaustion","탈진, 극도의 피로","king"],["engulf","집어삼키다","king"],
+ ["oppressor","억압하는 사람","king"],["oppression","억압","king"],["conscience","양심","king"],["slumber","잠들다, 잠","king"],["corroding","부식시키는, 갉아먹는","king"],["resort to","~에 의지하다","king"],
+ ["momentary","일시적인","king"],["thrive on","~을 바탕으로 번성하다","king"],["monologue","독백","king"],["brutality","잔혹함","king"],["nonviolent resistance","비폭력 저항","king"],["enlist","동참시키다","king"],["submit to","~에 굴복하다","king"],
+ ["urgent","긴급한","cortazar"],["estate","사유지, 저택","cortazar"],["joint ownership","공동 소유권","cortazar"],["tranquility","평온함","cortazar"],["study","서재","cortazar"],["oak","참나무","cortazar"],
+ ["sprawled","벌러덩(대자로) 누운","cortazar"],["irritating","귀찮은, 짜증나는","cortazar"],["upholstery","(소파 등의) 덮개","cortazar"],["retain","보유하다, 간직하다","cortazar"],["protagonist","주인공","cortazar"],["illusion","환상","cortazar"],
+ ["disengage","자유롭게 하다, 떼어 내다","cortazar"],["immersed","몰두한","cortazar"],["encounter","만남, 조우","cortazar"],["cabin","오두막","cortazar"],["backlash","반동, 되튕김","cortazar"],["tend to","돌보다","cortazar"],
+ ["rebuff","거부하다, 뿌리치다","cortazar"],["dagger","단검","cortazar"],["pound","고동치다","cortazar"],["spring","튀어나가다","cortazar"],["eternity","영원","cortazar"],["dissuade","만류하다","cortazar"],
+ ["abominably","끔찍하게","cortazar"],["crouch","웅크리다","cortazar"],["hedge","울타리","cortazar"],["dusk","땅거미, 해질녘","cortazar"],["porch","현관","cortazar"],["parlor","응접실","cortazar"]
+];
+
+const PNAME = {diamond:"Diamond", machiavelli:"Machiavelli", king:"King", cortazar:"Cortázar"};
+
+// 교재 문제 (Close Reading / Main Ideas)
+const TEXTBOOK = [
+ {sec:"Diamond · Close Reading", note:"인용문이 어떤 의미/목적인지 고르기", items:[
+  {quote:"“If you’re a vervet, it’s essential to know the differences between a martial eagle … and a white-backed vulture … It’s essential to act appropriately when the eagle appears, and to tell your relatives.” (para 4)", q:"Acting appropriately means …", opts:["ignoring the eagle and telling others what to do.","realizing it is an eagle and telling others what to do."], ans:1, why:"독수리를 알아보고(realize) 친족에게 알리는 것이 ‘적절한 행동’이다."},
+  {quote:"“Seen from below, black-chested snake eagles look rather similar to martial eagles …” (para 5)", q:"The author’s purpose in writing this statement is …", opts:["to tell you about the characteristics of eagles.","to make you see how carefully vervets must look at eagles."], ans:1, why:"두 새가 비슷해 보인다는 점을 통해, 버빗이 얼마나 주의 깊게 관찰해야 하는지를 강조한다."},
+  {quote:"“These examples demonstrate that vervet alarm calls are not involuntary expressions of either fear or intent. They have an external referent that may be quite exact.” (para 5)", q:"The author’s purpose in writing this statement is …", opts:["to clarify that vervet sounds are very specific and not just the result of emotion or chance.","to clarify that the argument about how vervets have the beginnings of real language is false."], ans:0, why:"경고음은 감정의 무의식적 표출이 아니라 외부 대상을 정확히 가리킨다는 점을 분명히 한다."},
+  {quote:"“Not until the age of two years does the infant consistently emit each alarm call in the correct context.” (para 6)", q:"The author’s purpose in writing this statement is …", opts:["to show that vervet sounds are inborn and instinctive.","to show that vervet sounds are learned like language."], ans:1, why:"두 살이 되어야 올바른 맥락에서 일관되게 낸다 = 학습이 필요하다는 근거."},
+  {quote:"“Most linguists would not dignify an animal’s system of vocal communication with the name of language, no matter how large its vocabulary, unless it also involved grammatical rules.” (para 8)", q:"This statement emphasizes that …", opts:["the essence of human language is the ability to understand and use grammar.","the essence of human language is the ability to understand and use vocabulary."], ans:0, why:"어휘가 아무리 많아도 문법이 없으면 언어로 보지 않는다 → 핵심은 문법."}
+ ]},
+ {sec:"Machiavelli · Close Reading", note:"인용문을 가장 잘 설명하는 진술 고르기", items:[
+  {quote:"“If forced to put anyone to death, he should do so only when there is manifest cause or reasonable justification.” (para 3)", q:"Which best explains the quote?", opts:["Violence is good.","Violence must be avoided.","Violence needs an excuse."], ans:2, why:"처형은 명백한 이유·정당성이 있을 때만 → 폭력에는 ‘구실’이 필요하다."},
+  {quote:"“For men will sooner forget the death of their father than the loss of their patrimony.” (para 3)", q:"Which best explains the quote?", opts:["People love property more than people.","People love their family more than money.","People can forget their losses quickly."], ans:0, why:"아버지의 죽음보다 재산 상실을 더 오래 기억 → 사람은 사람보다 재산을 더 아낀다."},
+  {quote:"“A prudent prince neither can nor should keep his word when to keep it is not to his advantage.” (para 5)", q:"Which best explains the quote?", opts:["A prince should keep his word because it will serve his interests.","A prince should not keep his word.","A prince should think only of his own interests."], ans:1, why:"이익이 되지 않을 때는 약속을 지키지 않아야 한다는 뜻이다. (c는 ‘오직’ 자신의 이익만 생각한다는 과한 일반화)"},
+  {quote:"“In the actions of all men, and most of all princes, we look to the end result.” (para 7)", q:"Which best explains the quote?", opts:["The ends justify the means.","The means justify the ends.","The ends are their own reward."], ans:0, why:"결과(end)만 보므로 수단(means)은 결과가 정당화한다 = 목적이 수단을 정당화한다."},
+  {quote:"“If a prince succeeds in maintaining his authority over the state, the means he uses will always be judged honorable.” (para 7)", q:"Which best explains the quote?", opts:["The primary aim of the prince is to ensure the welfare of his people; as long as he is successful, no matter how he does it, people won’t criticize him.","The primary aim of the prince is to make sure he stays in power; as long as he is successful, no matter how he does it, people won’t criticize him.","The primary aim of the prince is to ensure material prosperity; as long as he is successful, no matter how he does it, people won’t criticize him."], ans:1, why:"군주의 1차 목표는 권력 유지(maintaining his authority)이다."}
+ ]},
+ {sec:"King · Close Reading", note:"인용문을 가장 잘 설명하는 진술 고르기", items:[
+  {quote:"“A few years ago in the slum areas of Atlanta, a Negro guitarist used to sing almost daily: ‘Been down so long that down don’t bother me.’” (para 2)", q:"The guitarist could have said these words:", opts:["“I’ve become so used to my poverty that it doesn’t upset me any more.”","“My poverty is not as bad as it seems.”"], ans:0, why:"오래 바닥에 있어서 무감각해진 것 = 체념/길들여짐(acquiescence)."},
+  {quote:"“The oppressed must never allow the conscience of the oppressor to slumber.” (para 3)", q:"Which best explains the quote?", opts:["The oppressed must not let the oppressors trouble their conscience.","The oppressed must make the oppressors ashamed of what is being done."], ans:1, why:"억압자의 양심이 잠들지 않게, 즉 자신이 하는 일을 부끄러워하게 만들어야 한다."},
+  {quote:"“[Violence] leaves society in monologue rather than dialogue.” (para 5)", q:"Which best explains the quote?", opts:["With violence, there is no discussion or exchange of ideas.","No one listens when violence speaks."], ans:0, why:"monologue vs dialogue = 폭력에는 토론·의견 교환이 없다."},
+  {quote:"“Nonviolent resistance is not aimed against oppressors but against oppression. Under its banner consciences, not racial groups, are enlisted.” (para 7)", q:"Which best explains the quote?", opts:["With nonviolent resistance, there is a moral outcome.","Racial consciousness remains strongest with nonviolence."], ans:0, why:"인종 집단이 아니라 양심이 동참 → 도덕적 결과/연대를 낳는다."}
+ ]}
+];
+
+const TF = [
+ {s:"The author cannot understand how the oppressed can resign themselves to their fate.", a:false, fix:"The author understands it: some people are so worn down by oppression (“freedom of exhaustion”) that they give up."},
+ {s:"The author sees nothing good about violence.", a:false, fix:"The author admits violence often brings momentary results and nations have won independence in battle, but it never brings permanent peace."},
+ {s:"Nonviolence allows the oppressed minority to appeal to the majority’s moral conscience.", a:true, fix:"By nonviolent resistance, the oppressed can enlist all men of good will; consciences are enlisted."},
+ {s:"Violence leaves a chance for the oppressors to change their minds and see the error of their ways.", a:false, fix:"Violence creates bitterness and brutality and leaves society in monologue; it is nonviolence that keeps the oppressor’s conscience awake."},
+ {s:"According to the author, hatred is part of the struggle to change society.", a:false, fix:"Violence thrives on hatred, which destroys community; nonviolent resistance is aimed against oppression, not against people."}
+];
+
+const MACH_CHART = {
+ do: [
+  ["Make himself feared rather than loved.","Love is a tie of obligation that fickle, self-interested men break whenever it suits them, but fear of punishment never relaxes its grasp."],
+  ["Inspire fear in such a way that he escapes hatred.","A man can be feared without being hated as long as he does not meddle with his subjects’ property or women."],
+  ["Imitate both the fox and the lion (and mostly play the fox).","The fox recognizes traps and the lion drives off wolves; the fox has the best chance of success."],
+  ["Break his word when it is not to his advantage, and learn how not to be good if necessary.","Men are dishonest and do not keep faith, so a prince who keeps perfect goodness will be ruined."],
+  ["Appear compassionate, faithful, humane and religious.","Everyone sees what you seem, few know what you are, and the masses are taken in by appearances."]
+ ],
+ dont: [
+  ["Not confiscate the property of others (his subjects).","Men will sooner forget the death of their father than the loss of their patrimony, so they will never forgive it."],
+  ["Not put anyone to death without manifest cause or reasonable justification.","Needless killing makes the prince hated, and hatred endangers his rule."],
+  ["Not meddle with his subjects’ women.","It makes him hated, and a prince should be feared but not hated."]
+ ],
+ skim: {q:"Does Machiavelli think a ruler should be a moral person?", a:"그렇지 않다. 군주는 지위를 지키기 위해 ‘선하지 않은 법’을 배워야 하며, 필요하면 악한 길도 따를 줄 알아야 한다고 본다. 다만 겉으로는 덕을 갖춘 것처럼 보이는 것이 중요하다고 말한다."}
+};
+
+const SYN = [
+ {w:"charity", opts:["generosity","intolerance","love"], odd:1},
+ {w:"compassion", opts:["empathy","kindness","modesty"], odd:2},
+ {w:"confiscate", opts:["appropriate","seize","contribute"], odd:2},
+ {w:"deceiver", opts:["debater","manipulator","liar"], odd:0},
+ {w:"dread", opts:["refusal","horror","fear"], odd:0},
+ {w:"fickle", opts:["disloyal","fun-loving","changeable"], odd:1},
+ {w:"hence", opts:["thus","because","so"], odd:1},
+ {w:"hypocritical", opts:["frank","lying","insincere"], odd:0},
+ {w:"integrity", opts:["honesty","morality","sympathy"], odd:2},
+ {w:"manipulate", opts:["mislead","mishandle","fool"], odd:1},
+ {w:"patrimony", opts:["estate","economy","money"], odd:1},
+ {w:"prudent", opts:["devious","careful","cautious"], odd:0}
+];
+
+const CORT_Q = [
+ {p:"Paragraph 2~3", q:"서재는 어떤 모습인가요? 서재 묘사에 자주 등장하는 소재는 무엇인가요?", a:"참나무가 늘어선 공원이 내다보이는 고요하고 안락한 서재다. 문을 등지고 앉은 안락의자, 초록색 벨벳 덮개, 높은 등받이, 손이 닿는 곳의 담배, 큰 창문 너머 오후의 공기가 반복해서 나온다. 이 소재들이 마지막 문단에서 그대로 다시 등장하며 ‘읽는 남자’가 소설 속 살해 대상이 된다는 반전의 복선이 된다. 특히 ‘문을 등지고 앉음’은 뒤에서 다가오는 침입자에게 무방비라는 점에서 중요하다."},
+ {p:"Paragraph 4", q:"소설 속 남자 주인공과 여자 주인공(the hero and heroine)은 어떤 관계로 보이나요?", a:"‘비밀스러운 관계(secret relationship)’, 마른 나뭇잎과 숲속 비밀 길 등으로 보아 몰래 만나 온 연인(불륜 관계)이다. 둘은 애정 어린 만남이 아니라 누군가를 제거하려는 음모를 마지막으로 점검하러 오두막에서 만났다."},
+ {p:"Paragraph 5", q:"남자의 모습에서 앞으로 어떤 행동을 할 것이라고 예측할 수 있나요?", a:"단검을 품고, 알리바이·뜻밖의 위험·실수까지 냉철하게 이중 확인하며 매 순간의 용도를 정해 두었다. 그래서 계획대로 ‘제거해야 할 그 다른 몸(the other body)’, 즉 여자와 얽힌 상대(남편)를 살해하러 갈 것이라고 예측할 수 있다. 손이 뺨을 어루만지는 순간에도 점검이 끊기지 않는다는 점에서 감정보다 계획을 앞세우는 인물이다."},
+ {p:"Paragraph 6", q:"마지막 두 문장 “The dogs were not supposed to bark, and they did not bark. The estate manager would not be there at this hour, and he was not.”은 어떤 의미인가요?", a:"모든 것이 사전에 짠 계획대로 한 치의 어긋남 없이 진행되고 있다는 뜻이다. 개가 짖지 않고 관리인이 없는 것은 우연이 아니라 계획된 조건이며, 살인이 성공으로 향한다는 긴장감을 높인다. 또한 관리인은 2번 문단에서 서재 남자가 논의하던 인물이므로, 소설 속 저택이 독자(남자)의 저택과 같다는 사실을 암시한다."},
+ {p:"전체 구조", q:"제목 ‘Continuity of Parks’는 무엇을 뜻하나요?", a:"서재 창밖의 공원과 소설 속 공원·저택이 끊김 없이 이어진다는 뜻이다. 소설 속 살인자가 소설을 읽던 남자의 서재까지 이어져 들어오며, 현실과 허구의 경계가 무너지는 액자(이야기 속 이야기) 구조의 반전을 만든다. 마지막 문장은 칼을 든 인물이 마주한 ‘소설을 읽는 남자의 머리’가 곧 처음의 그 남자임을 독자가 깨닫게 한다."}
+];
+
+const EXAM = [
+/* ===== Diamond ===== */
+{t:"단답형",pts:2,src:"Diamond",q:"[Diamond, para 6] Based on the context, write down the most appropriate meaning of the underlined word (a) in Korean.",
+ ctx:"…many animals are born with the instinctive ability to <u>(a) utter</u> the sounds characteristic of their species.",
+ box:"utter — 1. adj. complete or total: utter silence / 2. v. to make a sound with your voice or say something / 3. v. to put a document or coin into circulation",
+ fields:["답"],ans:["(소리를) 내다, 발성하다 (사전 정의 2번)"],rub:["‘(소리를) 내다/말하다’ 계열이면 정답","1번(완전한)으로 쓰면 0점"]},
+{t:"단답형",pts:3,src:"Diamond",q:"[Diamond] Choose the underlined word among ①–④ that is inappropriate in context, and change it to the correct word.",
+ ctx:"About three quarters of wild vervet deaths are caused by ① predators. A white-backed vulture eats carrion and is ② a danger to live monkeys. Infant vervets don’t learn ③ reliably to give the correct response until six or seven months. Alarm calls have an ④ external referent that may be quite exact.",
+ fields:["답 (번호 → 고친 말)"],ans:["② a danger → no danger"],rub:["번호(②)와 고친 표현(no danger) 모두 맞아야 만점","흰등독수리는 사체를 먹어 살아 있는 원숭이에게는 위험이 아니라는 문맥"]},
+{t:"단답형",pts:4,src:"Diamond",q:"[Diamond] Determine whether each statement is True(T) or False(F). If false, rewrite the incorrect part to make it true.",
+ ctx:"(1) Vervets use the eagle call whenever they see any large soaring bird.<br>(2) Infant vervets give each alarm call in the correct context by six or seven months.<br>(3) Vocal communication of wild apes has been studied by the same methods as vervets.<br>(4) Most linguists require grammatical rules before calling a system of communication a language.",
+ fields:["(1)","(2)","(3)","(4)"],ans:["(1) F — only when it is a martial eagle or crowned eagle","(2) F — six or seven months → two years (7개월은 ‘반응’을 올바르게 배우는 시기, ‘경고음을 일관되게 내는’ 시기는 두 살)","(3) F — has never been studied / because of logistical problems","(4) T"],rub:["각 1점: T/F와 고친 부분이 모두 맞아야 함"]},
+{t:"단답형",pts:4,src:"Diamond",q:"[Diamond] Fill in each blank to complete the gist of the passage. Write at least two words in each blank.",
+ ctx:"Vervet alarm calls are not mere emotional reactions but refer to <b>(A)</b> ________, and they are <b>(B)</b> ________ over about two years. However, they show no sign of <b>(C)</b> ________, which linguists regard as essential for language.",
+ fields:["(A)","(B)","(C)"],ans:["(A) specific external things (predators) / an external referent","(B) learned gradually / acquired through learning","(C) grammatical rules / syntax"],rub:["(A) 외부 지시 대상 (B) 학습으로 습득 (C) 문법(통사) — 핵심 의미가 맞으면 정답"]},
+{t:"서술형",pts:4,src:"Diamond",q:"[Diamond, para 5] Explain in Korean why the author says that vervet alarm calls are not “involuntary expressions of either fear or intent.” Use the example of the black-chested snake eagle.",
+ conds:["버빗 경고음이 반응하는 대상과 반응하지 않는 대상을 모두 언급할 것"],
+ ans:["버빗은 마샬 독수리·관머리 독수리처럼 자신을 잡아먹는 새에게는 독수리 경고음을 내지만, 아래에서 보면 마샬 독수리와 매우 비슷해 보이는 검은가슴뱀독수리처럼 위협이 아닌 새에게는 반응하지 않는다. 즉, 단순히 두려움 때문에 무조건 내는 소리가 아니라 특정한 대상을 정확히 구분해 가리키는 소리이다."],rub:["위협이 되는 새에게만 반응 (1)","비슷하게 생긴 위협 아닌 새에게는 반응 안 함 (1)","그래서 감정의 무의식적 표현이 아니라 정확한 외부 지시 대상이 있다는 결론 (2)"]},
+{t:"서술형",pts:4,src:"Diamond",q:"[Diamond, para 8] Write in English one sentence within 20 words that explains why most linguists would not call animal communication a language. Must include: vocabulary, grammatical.",
+ conds:["Must include: vocabulary, grammatical (형태 변화 가능)","Write one complete sentence within 20 words"],
+ ans:["No matter how large its vocabulary is, animal communication is not language unless it involves grammatical rules."],rub:["필수어 2개 포함 (1)","문법이 없으면 어휘가 아무리 많아도 언어가 아니라는 내용 (2)","완전한 문장, 20단어 이내 (1)"]},
+{t:"서술형",pts:3,src:"Diamond",q:"[Diamond, para 6] Rewrite the sentence in standard word order, without using “Not until.”",
+ ctx:"Not until the age of two years does the infant consistently emit each alarm call in the correct context.",
+ conds:["Use standard word order (도치 없이)"],
+ ans:["The infant does not consistently emit each alarm call in the correct context until the age of two years."],rub:["does not … until 구조 (1)","평서문 어순 (1)","의미 유지 (1)"]},
+{t:"서술형",pts:4,src:"Diamond",q:"[Diamond, para 7] Explain in Korean why the author says that the studies of trained apes ‘beg the obvious question.’ Use the contrast with the vervet studies.",
+ conds:["야생 유인원 연구가 어려운 이유와 훈련된 유인원 연구 결과를 모두 포함할 것"],
+ ans:["야생 침팬지와 유인원의 음성 소통은 실행상의 문제로 버빗처럼 연구된 적이 없다. 대신 훈련된 유인원 연구는 이들이 방대한 어휘를 익힐 지적 능력이 있음을 보여 주므로, 야생에서도 그런 어휘를 발전시켰는지 하는 당연한 의문이 생긴다."],rub:["야생 연구가 안 된 이유(logistical problems) (1)","훈련된 유인원이 대규모 어휘 숙달 능력을 가짐 (1)","야생에서도 진화시켰는지에 대한 의문 (2)"]},
+/* ===== Machiavelli ===== */
+{t:"단답형",pts:2,src:"Machiavelli",q:"[Machiavelli] Choose the most appropriate meaning from the box for each underlined word ①–④.",
+ ctx:"Men are generally thankless and ① <u>fickle</u>. … he must abstain from ② <u>confiscating</u> the property of others. … A ③ <u>prudent</u> prince neither can nor should keep his word … fear is bound by the ④ <u>dread</u> of punishment.",
+ box:"a. seizing something officially / b. very great fear / c. changing often and suddenly / d. careful and sensible about the future / e. making a speech / f. honest and sincere",
+ fields:["①","②","③","④"],ans:["① c","② a","③ d","④ b"],rub:["각 0.5점"]},
+{t:"단답형",pts:3,src:"Machiavelli",q:"[Machiavelli] Choose the underlined word among ①–④ that is inappropriate in context, and change it to the correct word.",
+ ctx:"It is far ① safer to be feared than loved. Men are generally ② thankless and fickle, liars and deceivers. Men are ③ more careful how they offend a man who makes himself loved than a man who makes himself feared. Fear is bound by the ④ dread of punishment.",
+ fields:["답 (번호 → 고친 말)"],ans:["③ more careful → less careful"],rub:["사랑받는 군주에게는 해를 끼치는 데 덜 조심한다는 문맥"]},
+{t:"단답형",pts:4,src:"Machiavelli",q:"[Machiavelli] Determine whether each statement is True(T) or False(F). If false, rewrite the incorrect part to make it true.",
+ ctx:"(1) If a prince must choose, it is safer for him to be loved than feared.<br>(2) A prince must truly possess every virtue, such as compassion and good faith.<br>(3) Men will sooner forget the loss of their patrimony than the death of their father.<br>(4) A prince may put someone to death only when there is manifest cause or reasonable justification.",
+ fields:["(1)","(2)","(3)","(4)"],ans:["(1) F — loved than feared → feared than loved","(2) F — truly possess → appear to be (seem to possess)","(3) F — 순서 뒤바꾸기: forget the death of their father sooner than the loss of their patrimony","(4) T"],rub:["각 1점"]},
+{t:"단답형",pts:3,src:"Machiavelli",q:"[Machiavelli, paras 5–7] Fill in the blanks with one word each.",
+ ctx:"The prince must be a <b>(A)</b> ____ to recognize traps and a <b>(B)</b> ____ to drive off wolves. Among all virtues, the one it is most necessary for him to <i>seem</i> to possess is <b>(C)</b> ____.",
+ fields:["(A)","(B)","(C)"],ans:["(A) fox","(B) lion","(C) religion"],rub:["각 1점"]},
+{t:"서술형",pts:4,src:"Machiavelli",q:"[Machiavelli, para 7] Explain in Korean what “In the actions of all men, and most of all princes, we look to the end result” implies about how people judge a prince. Include the words ‘수단’ and ‘결과’.",
+ conds:["‘수단’과 ‘결과’를 반드시 포함할 것","대중이 겉모습에 속는다는 점과 연결할 것"],
+ ans:["사람들은 군주의 행동을 평가할 때 과정이나 수단보다 최종 결과를 본다. 그래서 군주가 권위를 유지하는 데 성공하면 어떤 수단을 썼더라도 훌륭하다고 인정받는데, 대중은 늘 겉모습에 속기 때문이다. (결과가 수단을 정당화한다)"],rub:["결과 중심으로 평가 (1)","성공하면 수단은 명예롭다고 평가 (2)","대중이 겉모습에 속는다는 이유 (1)"]},
+{t:"서술형",pts:4,src:"Machiavelli",q:"[Machiavelli, para 3] Write in English one sentence within 20 words that states the condition under which a prince can be feared but not hated. Must include: property, subjects.",
+ conds:["Must include: property, subjects","Write one complete sentence within 20 words"],
+ ans:["A prince can be feared without being hated as long as he does not seize his subjects’ property."],rub:["필수어 포함 (1)","두려움은 받되 미움은 피하는 조건(재산 침해 금지) (2)","문장 완성, 20단어 이내 (1)"]},
+{t:"서술형",pts:3,src:"Machiavelli",q:"[Machiavelli, para 7] Rewrite the sentence using “more necessary … than any other virtue.”",
+ ctx:"There is no virtue more necessary for him to seem to possess than this last.",
+ conds:["Use “It is more necessary for him to … than any other virtue.”"],
+ ans:["It is more necessary for him to seem to possess religion (this last virtue) than any other virtue."],rub:["It is more necessary for him to seem to possess 구조 (2)","than any other virtue (1)"]},
+{t:"서술형",pts:5,src:"Machiavelli",q:"[Machiavelli, para 5] Explain in Korean why the author claims that “a prudent prince neither can nor should keep his word.” Include what would be true if all men were good.",
+ conds:["모든 사람이 선하다면 어떻게 달라지는지 포함할 것","‘그 대가로(in return)’ 약속을 지킬 필요가 없다는 논리를 포함할 것"],
+ ans:["약속을 지키는 것이 자신의 이익이 되지 않을 때는 지키지 않는 것이 신중한 군주이다. 모든 사람이 선하다면 나쁜 조언이겠지만, 사람들은 정직하지 않고 군주에게 신의를 지키지 않으므로 군주도 그 대가로 그들에게 신의를 지킬 필요가 없다."],rub:["이익이 되지 않으면 약속을 지키지 않음 (1)","모두가 선하다면 좋은 조언이 아님 (1)","사람들이 정직하지 않다는 현실 (1)","그에 대한 대가로 신의를 지킬 필요 없음 (2)"]},
+/* ===== King ===== */
+{t:"단답형",pts:2,src:"King",q:"[King, para 4] Based on the context, write down the most appropriate meaning of the underlined phrase in Korean.",
+ ctx:"…is to <u>resort to</u> physical violence and corroding hatred.",
+ box:"resort — 1. n. a place where many people go on holiday / 2. v. to turn to something, often something undesirable, because nothing else works / 3. n. a person or thing you choose as a last chance",
+ fields:["답"],ans:["~에 의지하다, ~에 호소하다 (사전 정의 2번)"],rub:["‘~에 의지하다/기대다’ 계열이면 정답"]},
+{t:"단답형",pts:3,src:"King",q:"[King, para 4] Choose the underlined word among ①–④ that is inappropriate in context, and change it to the correct word.",
+ ctx:"Violence often brings about ① momentary results. But in spite of ② temporary victories, violence never brings ③ temporary peace. It solves no social problem; it merely creates new and ④ more complicated ones.",
+ fields:["답 (번호 → 고친 말)"],ans:["③ temporary → permanent"],rub:["‘일시적 승리에도 불구하고 영구적인 평화는 가져오지 못한다’는 대비 구조"]},
+{t:"단답형",pts:4,src:"King",q:"[King] Determine whether each statement is True(T) or False(F). If false, rewrite the incorrect part to make it true.",
+ ctx:"(1) The author says violence brings permanent peace once a nation wins its independence.<br>(2) The nonviolent resister agrees with the person who acquiesces that one should not be physically aggressive.<br>(3) Nonviolent resistance is aimed against oppressors, not against oppression.<br>(4) By accepting an unjust system passively, the oppressed remain innocent of it.",
+ fields:["(1)","(2)","(3)","(4)"],ans:["(1) F — brings permanent peace → never brings permanent peace (it creates new problems)","(2) T","(3) F — against oppressors, not against oppression → against oppression, not against oppressors","(4) F — remain innocent → become as evil as the oppressor (cooperate with the system)"],rub:["각 1점"]},
+{t:"단답형",pts:3,src:"King",q:"[King] Match each way of meeting oppression with the description that fits it. (a) leaves society in monologue rather than dialogue, (b) means becoming conditioned to oppression, (c) enlists the consciences of all people of good will.",
+ fields:["Acquiescence","Violence","Nonviolent resistance"],ans:["Acquiescence — (b)","Violence — (a)","Nonviolent resistance — (c)"],rub:["각 1점"]},
+{t:"서술형",pts:4,src:"King",q:"[King, para 2] Explain in Korean what ‘the freedom of exhaustion’ means, using the guitarist’s song as an example.",
+ conds:["기타리스트의 노래가 의미하는 바를 설명할 것","‘부정적 자유’라고 부르는 이유를 포함할 것"],
+ ans:["억압에 너무 지쳐서 저항을 포기하고 억압에 무감각해진 상태를 뜻한다. 오랫동안 바닥에 있어서 더 이상 신경 쓰이지 않는다는 기타리스트의 노래처럼 억압에 길들여진 체념이다. 이는 진정한 해방이 아니라 억압을 받아들이는 상태이므로 부정적 자유이다."],rub:["지쳐서 포기함 (1)","노래 = 억압에 길들여져 무감각해짐 (2)","진정한 자유가 아닌 체념이라 ‘부정적’ (1)"]},
+{t:"서술형",pts:4,src:"King",q:"[King, para 7] Write in English one sentence within 20 words stating what nonviolent resistance is aimed at. Must include: oppression, consciences.",
+ conds:["Must include: oppression, consciences","Write one complete sentence within 20 words"],
+ ans:["Nonviolent resistance targets oppression, not oppressors, and enlists the consciences of people of good will."],rub:["필수어 포함 (1)","억압 자체가 목표이며 사람이 아님 (2)","문장 완성, 20단어 이내 (1)"]},
+{t:"서술형",pts:5,src:"King",q:"[King, para 6] Explain in Korean what ‘balances the equation’ means. State what the nonviolent resister agrees with in each of the other two ways, following the contrast structure.",
+ conds:["순응하는 사람과 동의하는 점, 폭력을 택하는 사람과 동의하는 점을 각각 쓸 것","두 방식의 한계를 피한다는 결론을 포함할 것"],
+ ans:["비폭력 저항자는 순응하는 사람과는 상대에게 신체적으로 공격적이어서는 안 된다는 점에서 동의하고, 폭력을 택하는 사람과는 악에 저항해야 한다는 점에서 동의한다. 그래서 순응의 비저항과 폭력적 저항을 모두 피하며 균형을 맞춘다."],rub:["순응자와 동의: 신체적 공격 안 함 (1)","폭력자와 동의: 악에 저항해야 함 (1)","두 입장의 균형 (1)","전자의 비저항과 후자의 폭력적 저항을 피함 (2)"]},
+{t:"서술형",pts:4,src:"King",q:"[King, para 5] Explain in Korean why ‘Violence ends by defeating itself.’ Use the words ‘쓰라림’ and ‘잔혹함’.",
+ conds:["‘쓰라림’과 ‘잔혹함’을 반드시 포함할 것"],
+ ans:["폭력은 사랑이 아닌 증오를 바탕으로 번성해 공동체를 파괴하고 대화를 불가능하게 만든다. 또한 생존자에게는 쓰라림을, 파괴하는 쪽에는 잔혹함을 남겨 새로운 갈등을 낳으므로 결국 스스로를 패배시킨다."],rub:["증오 기반, 공동체 파괴 (1)","생존자의 쓰라림, 파괴자의 잔혹함 (2)","결국 스스로를 패배시킴 (1)"]},
+/* ===== Cortázar ===== */
+{t:"단답형",pts:2,src:"Cortázar",q:"[Cortázar, para 4] Based on the context, write down the most appropriate meaning of the underlined word in Korean.",
+ ctx:"She <u>tended</u> to his wound with concern, but he rebuffed her touch.",
+ box:"tend — 1. v. to be likely to do something / 2. v. to care for someone or something / 3. v. to go in a particular direction",
+ fields:["답"],ans:["(~를) 돌보다 (사전 정의 2번)"],rub:["‘돌보다/보살피다’ 계열이면 정답"]},
+{t:"단답형",pts:3,src:"Cortázar",q:"[Cortázar, para 3] Choose the underlined word among ①–④ that is inappropriate in context, and change it to the correct word.",
+ ctx:"…he returned to the book in the ① tranquility of his study … with his back to the door, which would otherwise have ② bothered him … the illusion took ③ hold of him almost at once. He tasted the almost strong pleasure of ④ engaging himself line by line from all that surrounded him.",
+ fields:["답 (번호 → 고친 말)"],ans:["④ engaging → disengaging"],rub:["주변의 모든 것에서 벗어나는 기쁨이라는 문맥"]},
+{t:"단답형",pts:4,src:"Cortázar",q:"[Cortázar] Determine whether each statement is True(T) or False(F). If false, rewrite the incorrect part to make it true.",
+ ctx:"(1) The man sat facing the door so he could see any visitors.<br>(2) The lovers met in the cabin to repeat their loving actions.<br>(3) The dogs barked and the estate manager was at the house.<br>(4) In the novel, the lover enters the house following the woman’s directions.",
+ fields:["(1)","(2)","(3)","(4)"],ans:["(1) F — facing the door → with his back to the door","(2) F — repeat their loving actions → to go over the plan to kill the other man (they were not there to repeat their loving actions)","(3) F — barked / was at the house → did not bark / was not there","(4) T"],rub:["각 1점"]},
+{t:"단답형",pts:3,src:"Cortázar",q:"[Cortázar] Arrange the events in the correct order.",
+ ctx:"(a) The lover climbs the porch steps and enters the house.<br>(b) The two separate at the cabin door.<br>(c) A man reads a novel in his study.<br>(d) The lovers check the details of their plan in the cabin.",
+ fields:["순서 (예: a → b → c → d)"],ans:["(c) → (d) → (b) → (a)"],rub:["전부 맞아야 3점, 한 칸 어긋나면 1점"]},
+{t:"서술형",pts:5,src:"Cortázar",q:"[Cortázar, paras 3 & 7] Explain in Korean how the repeated details of the study in the last paragraph work as foreshadowing and prepare the ending.",
+ conds:["반복되는 소재 두 가지 이상을 들 것","마지막 반전과 연결할 것"],
+ ans:["3문단의 서재 묘사(초록 벨벳으로 덮인 높은 등받이 안락의자, 큰 창문의 빛, 문을 등지고 앉은 모습)가 7문단에서 소설 속 살인자의 시점으로 그대로 반복된다. 이를 통해 소설 속에서 살해당할 남자가 소설을 읽던 그 남자임이 드러나며, 앞부분의 묘사가 결말의 복선 역할을 한다."],rub:["반복 소재 2개 이상 (2)","7문단에서 그대로 재등장 (1)","살해 대상이 독자 남자임이 드러나는 반전과 연결 (2)"]},
+{t:"서술형",pts:4,src:"Cortázar",q:"[Cortázar] Write in English one sentence within 20 words explaining how the ending blurs fiction and reality. Must include: novel, reader.",
+ conds:["Must include: novel, reader","Write one complete sentence within 20 words"],
+ ans:["The murderer in the novel enters the reader’s own study, so the boundary between novel and reality disappears."],rub:["필수어 포함 (1)","소설 속 인물이 독자의 현실로 이어진다는 내용 (2)","문장 완성, 20단어 이내 (1)"]},
+{t:"서술형",pts:4,src:"Cortázar",q:"[Cortázar, para 6] Explain in Korean what the last two sentences, “The dogs were not supposed to bark, and they did not bark. The estate manager would not be there at this hour, and he was not,” show about the plan and the mood.",
+ conds:["계획이 어떻게 진행되는지 설명할 것","독자가 느끼는 분위기를 포함할 것"],
+ ans:["개가 짖지 않고 관리인이 없는 것은 우연이 아니라 미리 짜 놓은 계획대로 모든 조건이 어긋남 없이 맞아떨어지고 있음을 보여 준다. 이는 살인이 실행으로 다가가는 긴장감을 높이고 서늘하고 냉혹한 분위기를 만든다."],rub:["계획대로 진행됨 (2)","긴장감·냉혹한 분위기 (2)"]},
+{t:"서술형",pts:4,src:"Cortázar",q:"[Cortázar] Explain in Korean the meaning of the title ‘Continuity of Parks’ in terms of the story’s structure.",
+ conds:["‘공원’이 이어진다는 의미를 설명할 것","액자(이야기 속 이야기) 구조를 포함할 것"],
+ ans:["남자가 서재에서 내다보는 공원과 그가 읽는 소설 속 공원·저택이 끊김 없이 이어진다는 뜻이다. 소설 속 이야기가 액자처럼 현실 속에 들어 있다가 결말에서 소설 속 인물이 현실의 서재까지 이어져 들어오면서 허구와 현실의 경계가 무너진다."],rub:["공원(공간)이 현실과 소설에서 이어짐 (2)","액자 구조(이야기 속 이야기) (1)","결말의 경계 붕괴 (1)"]}
+];
+
+</script>
+<script>
+const $ = (s, r=document) => r.querySelector(s);
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const store = { get(k,d){ try { const v = localStorage.getItem("gyd2:"+k); return v==null?d:JSON.parse(v); } catch(e){ return d; } }, set(k,v){ try { localStorage.setItem("gyd2:"+k, JSON.stringify(v)); } catch(e){} } };
+
+const TABS = [["read","지문"],["vocab","어휘"],["book","교재 문제"],["story","초단편 Q&A"],["exam","예상문제"],["quiz","종합 퀴즈"]];
+let state = { tab: store.get("tab","read"), pid: store.get("pid","diamond") };
+
+function renderNav(){
+  const nav = $("#nav"); nav.innerHTML = "";
+  TABS.forEach(([id,label]) => {
+    const b = el("button", "tab" + (state.tab===id?" on":""), label);
+    b.onclick = () => { state.tab = id; store.set("tab", id); renderNav(); renderMain(); window.scrollTo(0,0); };
+    nav.appendChild(b);
+  });
+}
+function renderMain(){
+  const m = $("#main"); m.innerHTML = "";
+  ({read:viewRead, vocab:viewVocab, book:viewBook, story:viewStory, exam:viewExam, quiz:viewQuiz})[state.tab](m);
+}
+
+/* ---------- 지문 ---------- */
+function viewRead(m){
+  const sw = el("div","seg");
+  PASSAGES.forEach(p => {
+    const b = el("button","segb"+(p.id===state.pid?" on":""), `<b>${p.title}</b><small>${p.author.split(" (")[0]}</small>`);
+    b.onclick = () => { state.pid = p.id; store.set("pid", p.id); renderMain(); };
+    sw.appendChild(b);
+  });
+  m.appendChild(sw);
+  const p = PASSAGES.find(x => x.id === state.pid);
+  const head = el("div","card");
+  head.innerHTML = `<div class="chip">${p.tag}</div><h2>${p.title}</h2><div class="muted">${p.author} · ${p.subject}</div><p class="sum"><b>한 줄 요지</b> ${p.summary}</p>`;
+  m.appendChild(head);
+
+  const mode = store.get("mode","click");
+  const showSlash = store.get("slash", true);
+  const bar = el("div","bar");
+  bar.innerHTML = `
+    <label><input type="radio" name="mode" value="click" ${mode==="click"?"checked":""}> 문장 눌러서 해석</label>
+    <label><input type="radio" name="mode" value="all" ${mode==="all"?"checked":""}> 해석 모두 보기</label>
+    <label><input type="radio" name="mode" value="recall" ${mode==="recall"?"checked":""}> 영작 연습(해석만 보기)</label>
+    <label class="sl"><input type="checkbox" id="slash" ${showSlash?"checked":""}> 끊어 읽기( / )</label>`;
+  m.appendChild(bar);
+  bar.querySelectorAll("input[name=mode]").forEach(r => r.onchange = () => { store.set("mode", r.value); renderMain(); });
+  $("#slash", bar).onchange = e => { store.set("slash", e.target.checked); renderMain(); };
+
+  p.paras.forEach((para, i) => {
+    if (p.heads[i]) m.appendChild(el("h3","sec", `${p.heads[i][0]}<small>${p.heads[i][1]}</small>`));
+    const box = el("div","para");
+    box.appendChild(el("div","pn", String(i+1)));
+    const body = el("div","pbody");
+    para.forEach(([en, ko]) => {
+      const row = el("div","sent");
+      const enHtml = showSlash ? esc(en).replace(/ \/ /g, ' <span class="sl">/</span> ') : esc(en).replace(/ \/ /g, " ");
+      const koHtml = showSlash ? esc(ko) : esc(ko).replace(/ \/ /g, " ");
+      const e = el("div","en", enHtml), k = el("div","ko", koHtml);
+      row.appendChild(e); row.appendChild(k);
+      if (mode === "all") { row.classList.add("open"); }
+      else if (mode === "recall") { row.classList.add("recall"); }
+      else { row.classList.add("click"); }
+      row.onclick = () => row.classList.toggle("open");
+      body.appendChild(row);
+    });
+    box.appendChild(body); m.appendChild(box);
+  });
+}
+
+/* ---------- 어휘 ---------- */
+let vState = { f: "all", i: 0, flip: false, deck: null, mode: "cards" };
+function vocabPool(){ return VOCAB.filter(v => vState.f==="all" || v[2]===vState.f); }
+function viewVocab(m){
+  const bar = el("div","bar");
+  [["all","전체"],["diamond","Diamond"],["machiavelli","Machiavelli"],["king","King"],["cortazar","Cortázar"]].forEach(([id,l]) => {
+    const b = el("button","pill"+(vState.f===id?" on":""), l);
+    b.onclick = () => { vState.f = id; vState.deck = null; vState.i = 0; vState.flip = false; renderMain(); };
+    bar.appendChild(b);
+  });
+  m.appendChild(bar);
+  const bar2 = el("div","bar");
+  [["cards","플래시카드"],["list","목록"],["syn","교재 Synonyms"]].forEach(([id,l]) => {
+    const b = el("button","pill alt"+(vState.mode===id?" on":""), l);
+    b.onclick = () => { vState.mode = id; renderMain(); };
+    bar2.appendChild(b);
+  });
+  m.appendChild(bar2);
+  if (vState.mode === "list") return vocabList(m);
+  if (vState.mode === "syn") return vocabSyn(m);
+  vocabCards(m);
+}
+function vocabList(m){
+  const pool = vocabPool();
+  m.appendChild(el("div","muted", `${pool.length}개 단어 · 뜻 부분을 누르면 가려집니다`));
+  const t = el("div","vlist");
+  pool.forEach(([w,k,p]) => {
+    const r = el("div","vrow", `<span class="vw">${w}</span><span class="vk">${k}</span><span class="vp">${PNAME[p]}</span>`);
+    $(".vk", r).onclick = e => e.currentTarget.classList.toggle("hide");
+    t.appendChild(r);
+  });
+  m.appendChild(t);
+}
+function vocabCards(m){
+  const pool = vocabPool();
+  if (!vState.deck) vState.deck = pool.slice();
+  const deck = vState.deck;
+  if (!deck.length) { m.appendChild(el("div","card","모든 카드를 외웠어요! 🎉")); const b = el("button","btn","처음부터 다시"); b.onclick=()=>{vState.deck=null;vState.i=0;renderMain();}; m.appendChild(b); return; }
+  if (vState.i >= deck.length) vState.i = 0;
+  const [w,k,p] = deck[vState.i];
+  m.appendChild(el("div","muted", `남은 카드 ${deck.length}장 · 전체 ${pool.length}장`));
+  const c = el("div","flash"+(vState.flip?" flip":""), `<div class="fw">${vState.flip? k : w}</div><div class="fp">${PNAME[p]}${vState.flip?"":" · 눌러서 뜻 보기"}</div>`);
+  c.onclick = () => { vState.flip = !vState.flip; renderMain(); };
+  m.appendChild(c);
+  const row = el("div","row");
+  const ok = el("button","btn ok","외웠어요"); ok.onclick = () => { deck.splice(vState.i,1); vState.flip=false; renderMain(); };
+  const no = el("button","btn no","다시 볼래요"); no.onclick = () => { vState.i = (vState.i+1)%deck.length; vState.flip=false; renderMain(); };
+  const sh = el("button","btn ghost","섞기"); sh.onclick = () => { vState.deck = shuffle(deck); vState.i=0; vState.flip=false; renderMain(); };
+  row.append(ok,no,sh); m.appendChild(row);
+}
+function vocabSyn(m){
+  m.appendChild(el("div","muted","Machiavelli 교재 Vocabulary A: 유의어가 아닌 단어를 고르세요."));
+  SYN.forEach(q => {
+    const card = el("div","card");
+    card.appendChild(el("div","qt", `<b>${q.w}</b> — NOT a synonym`));
+    const box = el("div","opts");
+    q.opts.forEach((o,i) => {
+      const b = el("button","opt", o);
+      b.onclick = () => {
+        if (card.dataset.done) return; card.dataset.done = 1;
+        box.querySelectorAll(".opt").forEach((x,j) => { if (j===q.odd) x.classList.add("right"); });
+        if (i!==q.odd) b.classList.add("wrong");
+      };
+      box.appendChild(b);
+    });
+    card.appendChild(box); m.appendChild(card);
+  });
+}
+
+/* ---------- 교재 문제 ---------- */
+function mcCard(it, idx){
+  const card = el("div","card");
+  card.appendChild(el("div","quote", esc(it.quote)));
+  card.appendChild(el("div","qt", `<b>${idx}.</b> ${esc(it.q)}`));
+  const box = el("div","opts");
+  const letters = "abcdef";
+  const why = el("div","why hidden", `<b>정답 ${letters[it.ans]}.</b> ${esc(it.why)}`);
+  it.opts.forEach((o,i) => {
+    const b = el("button","opt", `<span class="lt">${letters[i]}</span>${esc(o)}`);
+    b.onclick = () => {
+      if (card.dataset.done) return; card.dataset.done = 1;
+      box.querySelectorAll(".opt").forEach((x,j) => { if (j===it.ans) x.classList.add("right"); });
+      if (i!==it.ans) b.classList.add("wrong");
+      why.classList.remove("hidden");
+    };
+    box.appendChild(b);
+  });
+  card.appendChild(box); card.appendChild(why);
+  return card;
+}
+function viewBook(m){
+  m.appendChild(el("div","muted","교재 발췌본의 문제를 직접 풀어 보세요. 선택하면 정답과 이유가 나옵니다."));
+  TEXTBOOK.forEach(sec => {
+    m.appendChild(el("h3","sec", `${sec.sec}<small>${sec.note}</small>`));
+    sec.items.forEach((it,i) => m.appendChild(mcCard(it, i+1)));
+  });
+
+  m.appendChild(el("h3","sec","Machiavelli · Main Ideas<small>군주가 해야 할 일 / 하지 말아야 할 일과 그 이유</small>"));
+  const skim = el("div","card");
+  skim.innerHTML = `<div class="qt"><b>Reading Strategy.</b> ${MACH_CHART.skim.q}</div>`;
+  const sb = el("button","btn ghost","내 생각 정리한 뒤 답 보기");
+  const sa = el("div","why hidden", esc(MACH_CHART.skim.a));
+  sb.onclick = () => sa.classList.toggle("hidden");
+  skim.append(sb, sa); m.appendChild(skim);
+  [["do","WHAT A PRINCE SHOULD DO","do"],["dont","WHAT A PRINCE SHOULD NOT DO","dont"]].forEach(([k,label,cls]) => {
+    const t = el("div","card chart " + cls);
+    t.innerHTML = `<div class="ct">${label}<small>WHY는 눌러서 확인</small></div>`;
+    MACH_CHART[k].forEach(([what, why]) => {
+      const r = el("div","crow"); r.appendChild(el("div","cwhat", esc(what)));
+      const w = el("div","cwhy hide", esc(why)); w.onclick = () => w.classList.toggle("hide");
+      r.appendChild(w); t.appendChild(r);
+    });
+    m.appendChild(t);
+  });
+
+  m.appendChild(el("h3","sec","King · Main Ideas (True / False)<small>False라면 맞게 고쳐 보기</small>"));
+  TF.forEach((q,i) => {
+    const card = el("div","card");
+    card.appendChild(el("div","qt", `<b>${i+1}.</b> ${esc(q.s)}`));
+    const row = el("div","row");
+    const fix = el("div","why hidden", `<b>${q.a?"True":"False"}.</b> ${esc(q.fix)}`);
+    [["True",true],["False",false]].forEach(([l,v]) => {
+      const b = el("button","opt tf", l);
+      b.onclick = () => {
+        if (card.dataset.done) return; card.dataset.done = 1;
+        row.querySelectorAll(".opt").forEach(x => { if ((x.textContent==="True")===q.a) x.classList.add("right"); });
+        if (v!==q.a) b.classList.add("wrong");
+        fix.classList.remove("hidden");
+      };
+      row.appendChild(b);
+    });
+    card.append(row, fix); m.appendChild(card);
+  });
+}
+
+/* ---------- 초단편 ---------- */
+function viewStory(m){
+  m.appendChild(el("div","muted","Continuity of Parks 학교 활동지 질문입니다. 먼저 스스로 답을 써 본 뒤 예시 답안을 확인하세요."));
+  CORT_Q.forEach(q => {
+    const card = el("div","card");
+    card.innerHTML = `<div class="chip">${q.p}</div><div class="qt">${esc(q.q)}</div>`;
+    const ta = el("textarea","ta"); ta.placeholder = "내 답 써 보기 (이 기기에만 저장돼요)";
+    ta.value = store.get("ans:"+q.p, ""); ta.oninput = () => store.set("ans:"+q.p, ta.value);
+    const b = el("button","btn ghost","예시 답안 보기");
+    const a = el("div","why hidden", esc(q.a));
+    b.onclick = () => a.classList.toggle("hidden");
+    card.append(ta, b, a); m.appendChild(card);
+  });
+  const note = el("div","card note", `<b>구조 포인트</b><br>① 독자(남자)가 소설을 읽는 현실 층과, 소설 속 살인 계획 층이 하나로 이어진다.<br>② 서재 묘사(초록 벨벳 안락의자·문을 등짐·큰 창문·공원)가 마지막에 소설 속 살해 장면에서 반복된다.<br>③ 계획이 어긋남 없이 진행됨(개·관리인)으로 긴장을 높이다가 마지막 문장에서 반전을 터뜨린다.`);
+  m.appendChild(note);
+}
+
+/* ---------- 종합 퀴즈 ---------- */
+let qz = null;
+function buildQuiz(kind, n){
+  const out = [];
+  if (kind === "vocab" || kind === "mix") {
+    const dir = () => Math.random() < .5;
+    shuffle(VOCAB).slice(0, kind==="mix"? Math.ceil(n/2) : n).forEach(v => {
+      const toKo = dir();
+      const others = shuffle(VOCAB.filter(x => x[0]!==v[0])).slice(0,3);
+      const opts = shuffle([v, ...others]);
+      out.push({ q: toKo ? `<b>${v[0]}</b> 의 뜻은?` : `“${v[1]}” 에 해당하는 영어는?`, opts: opts.map(o => toKo? o[1] : o[0]), ans: opts.indexOf(v), why: `${v[0]} = ${v[1]} (${PNAME[v[2]]})` });
+    });
+  }
+  if (kind === "book" || kind === "mix") {
+    const items = []; TEXTBOOK.forEach(s => s.items.forEach(i => items.push({q: `<span class="quote">${esc(i.quote)}</span><br>${esc(i.q)}`, opts: i.opts, ans: i.ans, why: i.why})));
+    TF.forEach(t => items.push({q: `[King T/F] ${esc(t.s)}`, opts: ["True","False"], ans: t.a?0:1, why: t.fix}));
+    out.push(...shuffle(items).slice(0, kind==="mix"? Math.floor(n/2) : n));
+  }
+  return shuffle(out);
+}
+function viewQuiz(m){
+  if (!qz) {
+    const c = el("div","card");
+    c.innerHTML = `<h2>종합 퀴즈</h2><p class="muted">끝까지 풀면 점수와 틀린 문제를 알려 줘요.</p>`;
+    [["vocab","어휘 퀴즈 (10문항)",10],["book","교재 문제 (전체에서 10문항)",10],["mix","어휘 + 교재 섞어서 (12문항)",12]].forEach(([k,l,n]) => {
+      const b = el("button","btn block", l);
+      b.onclick = () => { qz = { list: buildQuiz(k,n), i: 0, score: 0, wrong: [], kind:k, n }; renderMain(); };
+      c.appendChild(b);
+    });
+    m.appendChild(c); return;
+  }
+  if (qz.i >= qz.list.length) {
+    const c = el("div","card");
+    c.innerHTML = `<h2>결과 ${qz.score} / ${qz.list.length}</h2>`;
+    if (qz.wrong.length) { c.appendChild(el("div","qt","<b>틀린 문제</b>")); qz.wrong.forEach(w => c.appendChild(el("div","wr", `${w.q}<div class="why"><b>정답:</b> ${esc(w.opts[w.ans])} — ${esc(w.why)}</div>`))); }
+    else c.appendChild(el("p","","전부 맞혔어요! 🎉"));
+    const b = el("button","btn","다시 풀기"); b.onclick = () => { qz = null; renderMain(); };
+    c.appendChild(b); m.appendChild(c); return;
+  }
+  const it = qz.list[qz.i];
+  m.appendChild(el("div","muted", `${qz.i+1} / ${qz.list.length} · 현재 ${qz.score}점`));
+  const card = el("div","card");
+  card.appendChild(el("div","qt", it.q));
+  const box = el("div","opts"); const why = el("div","why hidden", esc(it.why));
+  it.opts.forEach((o,i) => {
+    const b = el("button","opt", esc(o));
+    b.onclick = () => {
+      if (card.dataset.done) return; card.dataset.done = 1;
+      box.querySelectorAll(".opt").forEach((x,j) => { if (j===it.ans) x.classList.add("right"); });
+      if (i===it.ans) qz.score++; else { b.classList.add("wrong"); qz.wrong.push(it); }
+      why.classList.remove("hidden"); nx.classList.remove("hidden");
+    };
+    box.appendChild(b);
+  });
+  const nx = el("button","btn hidden", qz.i+1===qz.list.length ? "결과 보기" : "다음");
+  nx.onclick = () => { qz.i++; renderMain(); };
+  card.append(box, why, nx); m.appendChild(card);
+}
+
+
+/* ---------- 예상문제 ---------- */
+let exFilter = "all";
+function examScore(){
+  const g = store.get("exgrade", {}); let got = 0, tot = 0, done = 0;
+  EXAM.forEach((q,i) => { tot += q.pts; const v = g[i]; if (v != null) { done++; got += q.pts * v; } });
+  return {got, tot, done};
+}
+function viewExam(m){
+  const intro = el("div","card note", `<b>2차 예상문제 (총 ${EXAM.length}문항 · 단답형 ${EXAM.filter(e=>e.t==="단답형").length} / 서술형 ${EXAM.filter(e=>e.t==="서술형").length})</b><br>1차 정기시험과 같은 형식으로 만든 연습 문제예요. 답을 먼저 쓰고 모범 답안과 채점 기준을 본 뒤, 스스로 채점하면 점수가 합산돼요. 실제 출제 문항이 아니니 형식과 사고 과정을 익히는 용도로 쓰세요.`);
+  m.appendChild(intro);
+  const sc = el("div","scorebar"); m.appendChild(sc);
+  const upd = () => { const s = examScore(); sc.innerHTML = `채점한 문항 ${s.done} / ${EXAM.length} · 점수 <b>${s.got % 1 ? s.got.toFixed(1) : s.got}</b> / ${s.tot}`; };
+  const bar = el("div","bar");
+  [["all","전체"],["Diamond","Diamond"],["Machiavelli","Machiavelli"],["King","King"],["Cortázar","Cortázar"],["단답형","단답형"],["서술형","서술형"]].forEach(([id,l]) => {
+    const b = el("button","pill"+(exFilter===id?" on":""), l);
+    b.onclick = () => { exFilter = id; renderMain(); };
+    bar.appendChild(b);
+  });
+  const reset = el("button","pill alt","채점 초기화");
+  reset.onclick = () => { store.set("exgrade", {}); renderMain(); };
+  bar.appendChild(reset); m.appendChild(bar);
+  EXAM.forEach((q,i) => {
+    if (exFilter!=="all" && exFilter!==q.src && exFilter!==q.t) return;
+    const card = el("div","card exq");
+    card.appendChild(el("div","exh", `<span class="qn">${i+1}</span><span class="chip">${q.t}</span><span class="chip g">${q.src}</span><span class="pts">[${q.pts}점]</span>`));
+    card.appendChild(el("div","qt", esc(q.q)));
+    if (q.ctx) card.appendChild(el("div","quote", q.ctx));
+    if (q.box) card.appendChild(el("div","exbox", esc(q.box)));
+    if (q.conds) card.appendChild(el("div","conds", "<b>&lt; Conditions &gt;</b><ol>" + q.conds.map(c => `<li>${esc(c)}</li>`).join("") + "</ol>"));
+    const fields = q.fields || ["답"];
+    const inputs = [];
+    fields.forEach((f,j) => {
+      const wrap = el("div","fld");
+      if (fields.length > 1 || f !== "답") wrap.appendChild(el("label","", esc(f)));
+      const inp = el(q.t==="서술형" ? "textarea" : "input", q.t==="서술형" ? "ta" : "inp");
+      if (inp.tagName === "INPUT") inp.type = "text";
+      inp.placeholder = "내 답";
+      inp.value = store.get(`ex:${i}:${j}`, "");
+      inp.oninput = () => store.set(`ex:${i}:${j}`, inp.value);
+      wrap.appendChild(inp); card.appendChild(wrap); inputs.push(inp);
+    });
+    const ansBox = el("div","why hidden");
+    ansBox.innerHTML = `<b>모범 답안</b><ul>${q.ans.map(a => `<li>${esc(a)}</li>`).join("")}</ul><b>채점 기준</b><ul>${q.rub.map(a => `<li>${esc(a)}</li>`).join("")}</ul>`;
+    const gr = el("div","grade hidden");
+    const cur = store.get("exgrade", {})[i];
+    gr.appendChild(el("span","muted","내 채점:"));
+    [["맞음",1],["부분 점수",0.5],["틀림",0]].forEach(([l,v]) => {
+      const b = el("button","pill"+(cur===v?" on":""), l);
+      b.onclick = () => { const g = store.get("exgrade", {}); g[i] = v; store.set("exgrade", g); gr.querySelectorAll(".pill").forEach(x => x.classList.remove("on")); b.classList.add("on"); upd(); };
+      gr.appendChild(b);
+    });
+    const show = el("button","btn ghost","답안·채점 기준 보기");
+    show.onclick = () => { ansBox.classList.toggle("hidden"); gr.classList.toggle("hidden"); };
+    if (cur != null) { ansBox.classList.remove("hidden"); gr.classList.remove("hidden"); }
+    card.append(show, ansBox, gr); m.appendChild(card);
+  });
+  upd();
+}
+
+renderNav(); renderMain();
+
+</script>
+</body>
+</html>
