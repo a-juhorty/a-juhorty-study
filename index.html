@@ -744,10 +744,10 @@ function render(){
     <div class="meta"><span class="tag">${esc(Q.ch)}</span><span>${pos+1} / ${order.length}</span></div>
     <p class="q">${esc(qlang==="en" && Q.qe ? Q.qe : Q.q)}</p>
     <textarea id="ans" placeholder="여기에 서술형 답안을 써 보세요.">${esc(draft)}</textarea>
-    <div class="row"><button class="btn" id="check">채점하기 <small style="opacity:.7;font-weight:500">(Shift+Enter)</small></button><button class="btn ghost" id="clear">지우기</button></div>
+    <div class="row"><button class="btn" id="check">채점하기 <small style="opacity:.7;font-weight:500">(Ctrl+Enter)</small></button><button class="btn ghost" id="clear">지우기</button></div>
     <div id="out"></div>`;
   $("ans").oninput = e => { store.__draft = store.__draft || {}; store.__draft[key(i)] = e.target.value; save(); };
-  $("ans").onkeydown = e => { if(e.key==="Enter" && e.shiftKey){ e.preventDefault(); showResult(i); } };
+  $("ans").onkeydown = e => { if(e.key==="Enter" && (e.ctrlKey||e.metaKey)){ e.preventDefault(); showResult(i); } };
   $("clear").onclick = () => { $("ans").value=""; $("ans").oninput({target:$("ans")}); $("out").innerHTML=""; revealed=false; };
   $("check").onclick = () => showResult(i);
   if(revealed) showResult(i);
