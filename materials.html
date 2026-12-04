@@ -59,8 +59,21 @@ function render(){
   var rows=FILES.filter(function(f){return cur==="전체"||f[3]===cur});
   if(!rows.length){L.innerHTML='<p class="empty">아직 올라온 자료가 없어요.</p>';return}
   L.innerHTML=rows.map(function(f,i){var isP=/\.html(#.*)?$/.test(f[0]);var u=isP?f[0]:"files/"+encodeURIComponent(f[0]);var r=[-1.6,1.2,-.8,1.8][i%4];
-    return '<div class="fold" style="--r:'+r+'deg"><span class="ftab">'+esc(f[3])+'</span><div class="fbody"><div class="meta"><p class="title">'+esc(f[1])+'</p><p class="desc">'+esc(f[2])+'</p></div><a class="dl" href="'+u+'"'+(isP?'':' download="'+esc(f[0])+'"')+'>'+(isP?'열기 →<small>'+esc(f[4])+'</small>':'다운로드 ↓<small>PDF · '+esc(f[4])+'</small>')+'</a></div></div>'}).join("");
+    return '<div class="fold" style="--r:'+r+'deg"><span class="ftab">'+esc(f[3])+'</span><div class="fbody"><div class="meta"><p class="title">'+esc(f[1])+'</p><p class="desc">'+esc(f[2])+'</p></div><a class="dl" href="'+u+'"'+(isP?'':' download="'+esc(f[0])+'"')+'>'+(isP?'열기 →<small>'+esc(f[4])+'</small>':'저장 ↓<small>PDF · '+esc(f[4])+'</small>')+'</a></div></div>'}).join("");
 }
 render();
+L.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest("a.dl[download]");if(!a)return;
+  e.preventDefault();
+  var name=a.getAttribute("download"),url=a.getAttribute("href"),small=a.querySelector("small"),old=small.textContent;
+  small.textContent="준비 중…";
+  fetch(url).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){
+    var f=new File([b],name,{type:"application/pdf"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){
+      return navigator.share({files:[f],title:name}).catch(function(){});
+    }
+    var u=URL.createObjectURL(b),t=document.createElement("a");t.href=u;t.download=name;document.body.appendChild(t);t.click();t.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);
+  }).catch(function(){location.href=url}).then(function(){small.textContent=old});
+});
 })();
 </script></body></html>
