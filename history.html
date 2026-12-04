@@ -75,7 +75,7 @@ body.memo mark.kw.on{color:inherit;background:linear-gradient(transparent 38%,va
 .mk{font-size:13px;margin-left:6px}.mk.g{color:var(--ok)}.mk.r{color:var(--no)}
 .toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.authbox{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:8px}.authbox .abtn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.authbox .abtn.fill{background:var(--ink);color:#fff}
 @media (max-width:520px){.top{padding:18px 14px 0}.topic,.qc{padding-left:14px;padding-right:14px}}
-.subh{margin:22px 0 2px;font-size:1.05rem;color:var(--accent,#3B6AA3);border-left:4px solid var(--red,#A5271D);padding-left:8px}.subx{margin:0 0 8px}.ptools{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:6px}.b.wob.on{background:var(--no);color:#fff;border-color:var(--no)}</style></head><body>
+.subh{margin:22px 0 2px;font-size:1.05rem;color:var(--accent,#3B6AA3);border-left:4px solid var(--red,#A5271D);padding-left:8px}.subx{margin:0 0 8px}.ptools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}.b.wob.on{background:var(--no);color:#fff;border-color:var(--no)}</style></head><body>
 <div class="top"><div class="wrap">
 <p class="crumb"><a href="index.html">← 주하연 공부방</a></p>
 <div class="toprow"><h1><span class="tag">한국사</span>정리본 <span>· 서술형 연습</span></h1><div class="authbox" id="authbox"></div></div>
@@ -94,7 +94,7 @@ body.memo mark.kw.on{color:inherit;background:linear-gradient(transparent 38%,va
 </div>
 
 <div id="prac" hidden>
-<div class="chips" id="chips"></div><div class="stat" id="stat"></div><div id="list"></div>
+<div class="chips" id="chips"></div><div class="ptools" id="ptools"></div><div class="stat" id="stat"></div><div id="list"></div>
 </div>
 </div></main>
 <script>
@@ -219,7 +219,7 @@ var sec=-1,wrongOnly=false,rec={};try{rec=JSON.parse(load('rec')||'{}')}catch(e)
 function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function norm(s){return s.replace(/\s+/g,'')}
 function hl(text,kws){var h=esc(text);kws.forEach(function(k){var e=esc(k).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');h=h.replace(new RegExp(e,'g'),function(m){return '\u0001'+m+'\u0002'})});return h.replace(/\u0001/g,'<mark class="kw" style="cursor:auto">').replace(/\u0002/g,'</mark>')}
-function chips(){var el=$('#chips');el.innerHTML='';['전체'].concat(SECS).forEach(function(n,i){var b=document.createElement('button');b.className='chip'+(sec===i-1?' on':'');b.textContent=n;b.onclick=function(){sec=i-1;renderP()};el.appendChild(b)});var wc=0;Q.forEach(function(_,i){if(rec['n'+i]==='r')wc++});var tb=document.createElement('div');tb.className='ptools';var w=document.createElement('button');w.className='b wob'+(wrongOnly?' on':'');w.textContent=(wrongOnly?'전체 문제 보기':'틀린 문제만 보기 ('+wc+')');w.onclick=function(){wrongOnly=!wrongOnly;renderP();window.scrollTo(0,0)};var rs=document.createElement('button');rs.className='b';rs.textContent='↺ 기록 초기화';rs.onclick=function(){var n=Object.keys(rec).length;if(!n){alert('초기화할 기록이 없어요.');return}if(!confirm('맞음·틀림 기록 '+n+'개를 모두 지울까요? 되돌릴 수 없어요.'))return;rec={};store('rec','{}');push();wrongOnly=false;renderP()};tb.appendChild(w);tb.appendChild(rs);el.appendChild(tb)}
+function chips(){var el=$('#chips');el.innerHTML='';['전체'].concat(SECS).forEach(function(n,i){var b=document.createElement('button');b.className='chip'+(sec===i-1?' on':'');b.textContent=n;b.onclick=function(){sec=i-1;renderP()};el.appendChild(b)});var wc=0;Q.forEach(function(_,i){if(rec['n'+i]==='r')wc++});var tb=$('#ptools');tb.innerHTML='';var w=document.createElement('button');w.className='b wob'+(wrongOnly?' on':'');w.textContent=(wrongOnly?'전체 문제 보기':'틀린 문제만 보기 ('+wc+')');w.onclick=function(){wrongOnly=!wrongOnly;renderP();window.scrollTo(0,0)};var rs=document.createElement('button');rs.className='b';rs.textContent='↺ 기록 초기화';rs.onclick=function(){var n=Object.keys(rec).length;if(!n){alert('초기화할 기록이 없어요.');return}if(!confirm('맞음·틀림 기록 '+n+'개를 모두 지울까요? 되돌릴 수 없어요.'))return;rec={};store('rec','{}');push();wrongOnly=false;renderP()};tb.appendChild(w);tb.appendChild(rs)}
 function renderP(){chips();var L=$('#list');L.innerHTML='';var g=0,r=0,shown=0;
 var ord=Q.map(function(_,i){return i});
 ord.forEach(function(i,pos){var q=Q[i];var m=rec['n'+i];if(m==='g')g++;if(m==='r')r++;if(sec>=0&&q[0]!==sec)return;if(wrongOnly&&m!=='r')return;shown++;
