@@ -75,7 +75,7 @@ body.memo mark.kw.on{color:inherit;background:linear-gradient(transparent 38%,va
 .mk{font-size:13px;margin-left:6px}.mk.g{color:var(--ok)}.mk.r{color:var(--no)}
 .toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.authbox{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:8px}.authbox .abtn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.authbox .abtn.fill{background:var(--ink);color:#fff}
 @media (max-width:520px){.top{padding:18px 14px 0}.topic,.qc{padding-left:14px;padding-right:14px}}
-.subh{margin:22px 0 2px;font-size:1.05rem;color:var(--accent,#3B6AA3);border-left:4px solid var(--red,#A5271D);padding-left:8px}.subx{margin:0 0 8px}</style></head><body>
+.subh{margin:22px 0 2px;font-size:1.05rem;color:var(--accent,#3B6AA3);border-left:4px solid var(--red,#A5271D);padding-left:8px}.subx{margin:0 0 8px}.ptools{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:6px}.b.wob.on{background:var(--no);color:#fff;border-color:var(--no)}</style></head><body>
 <div class="top"><div class="wrap">
 <p class="crumb"><a href="index.html">← 주하연 공부방</a></p>
 <div class="toprow"><h1><span class="tag">한국사</span>정리본 <span>· 서술형 연습</span></h1><div class="authbox" id="authbox"></div></div>
@@ -100,7 +100,7 @@ body.memo mark.kw.on{color:inherit;background:linear-gradient(transparent 38%,va
 <script>
 const SECS=["주제 10 일제의 식민지 통치 정책","주제 11 일제의 식민지 경제 정책","주제 12 일제 강점기 민족 운동의 전개","주제 9 한국의 경제 성장과 문제점","주제 8 5·18 민주화 운동과 6월 민주 항쟁"];
 const Q=[
-[0,"조선 총독의 명칭, 임명 주체와 출신, 권한을 쓰시오.","조선 총독은 일본 왕이 직접 임명했고, 일본의 육군·해군 대장 출신 중에서 임명되었다. 행정권·사법권·입법권과 군 통수권을 모두 가진 식민지 조선의 최고 권력자였다.",["조선 총독", "일본 왕", "육군", "해군 대장", "행정권", "사법권", "입법권", "군 통수권"]],
+[0,"조선 총독의 임명 주체와 출신, 권한을 쓰시오.","조선 총독은 일본 왕이 직접 임명했고, 일본의 육군·해군 대장 출신 중에서 임명되었다. 행정권·사법권·입법권과 군 통수권을 모두 가진 식민지 조선의 최고 권력자였다.",["조선 총독", "일본 왕", "육군", "해군 대장", "행정권", "사법권", "입법권", "군 통수권"]],
 [0,"조선 총독부의 조직 구성(정무 총감·경무 총감, 중추원)과 중추원의 성격을 쓰시오.","조선 총독 밑에서 행정 사무를 총괄하는 직책은 정무 총감이고, 치안을 총괄하는 직책은 경무 총감이다. 총독의 자문 기구는 중추원인데, 한국인을 정치에 참여시킨다는 명분을 내세웠으나 실제로는 이완용·송병준 등 친일파 인물로 주로 구성되었다.",["정무 총감", "경무 총감", "중추원", "명분", "이완용", "송병준", "친일파"]],
 [0,"일제의 식민지 지배 정책을 시기별(1910년대·1920년대·1930년대 이후)로 구분하고, 각 시기의 경제 수탈 정책을 쓰시오.","1910년대에는 헌병 경찰을 앞세운 무단 통치를 했고, 1920년대에는 문화 통치(민족 분열 통치)로 바꾸었으며, 1930년대 이후에는 민족 말살 통치를 했다. 경제 수탈 정책은 1910년대에 토지 조사 사업과 회사령, 1920년대에 산미 증식 계획, 1930년대 이후에는 병참 기지화 정책과 전시 동원 체제(인적·물적 자원 수탈)로 전개되었다.",["무단 통치", "문화 통치", "민족 말살 통치", "토지 조사 사업", "회사령", "산미 증식 계획", "병참 기지화", "전시 동원"]],
 [0,"무단 통치(헌병 경찰 통치)의 내용과 일제가 이렇게 통치한 이유를 쓰시오.","무단 통치에서는 군인인 헌병이 치안뿐 아니라 행정, 세금 징수, 언론 지도, 위생 점검 등 일반 행정 사무까지 맡았다. 일제는 우리 민족의 저항을 무력을 앞세워 억압하기 위해 이렇게 통치했다.",["헌병", "행정", "세금 징수", "언론 지도", "위생 점검", "저항", "무력"]],
@@ -219,16 +219,15 @@ var sec=-1,wrongOnly=false,rec={};try{rec=JSON.parse(load('rec')||'{}')}catch(e)
 function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function norm(s){return s.replace(/\s+/g,'')}
 function hl(text,kws){var h=esc(text);kws.forEach(function(k){var e=esc(k).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');h=h.replace(new RegExp(e,'g'),function(m){return '\u0001'+m+'\u0002'})});return h.replace(/\u0001/g,'<mark class="kw" style="cursor:auto">').replace(/\u0002/g,'</mark>')}
-function chips(){var el=$('#chips');el.innerHTML='';['전체'].concat(SECS).forEach(function(n,i){var b=document.createElement('button');b.className='chip'+(sec===i-1?' on':'');b.textContent=n;b.onclick=function(){sec=i-1;renderP()};el.appendChild(b)});var w=document.createElement('button');w.className='chip'+(wrongOnly?' on':'');w.textContent='틀린 문제만';w.onclick=function(){wrongOnly=!wrongOnly;renderP()};el.appendChild(w)}
+function chips(){var el=$('#chips');el.innerHTML='';['전체'].concat(SECS).forEach(function(n,i){var b=document.createElement('button');b.className='chip'+(sec===i-1?' on':'');b.textContent=n;b.onclick=function(){sec=i-1;renderP()};el.appendChild(b)});var wc=0;Q.forEach(function(_,i){if(rec['n'+i]==='r')wc++});var tb=document.createElement('div');tb.className='ptools';var w=document.createElement('button');w.className='b wob'+(wrongOnly?' on':'');w.textContent=(wrongOnly?'전체 문제 보기':'틀린 문제만 보기 ('+wc+')');w.onclick=function(){wrongOnly=!wrongOnly;renderP();window.scrollTo(0,0)};var rs=document.createElement('button');rs.className='b';rs.textContent='↺ 기록 초기화';rs.onclick=function(){var n=Object.keys(rec).length;if(!n){alert('초기화할 기록이 없어요.');return}if(!confirm('맞음·틀림 기록 '+n+'개를 모두 지울까요? 되돌릴 수 없어요.'))return;rec={};store('rec','{}');push();wrongOnly=false;renderP()};tb.appendChild(w);tb.appendChild(rs);el.appendChild(tb)}
 function renderP(){chips();var L=$('#list');L.innerHTML='';var g=0,r=0,shown=0;
 var ord=Q.map(function(_,i){return i});
 ord.forEach(function(i,pos){var q=Q[i];var m=rec['n'+i];if(m==='g')g++;if(m==='r')r++;if(sec>=0&&q[0]!==sec)return;if(wrongOnly&&m!=='r')return;shown++;
 var c=document.createElement('div');c.className='qc';
-c.innerHTML='<p class="qq"><span class="qn">Q'+(pos+1)+'.</span> '+esc(q[1]).replace(/\n/g,'<br>')+'<span class="mk '+(m==='g'?'g">✓ 맞음':m==='r'?'r">✗ 틀림':'">')+'</span></p><textarea placeholder="답안을 써 보세요"></textarea><div class="btns"><button class="b chk">핵심어 확인 (Shift+Enter)</button><button class="b show">정답 보기</button></div><div class="out"></div>';
+c.innerHTML='<p class="qq"><span class="qn">Q'+(pos+1)+'.</span> '+esc(q[1]).replace(/\n/g,'<br>')+'<span class="mk '+(m==='g'?'g">✓ 맞음':m==='r'?'r">✗ 틀림':'">')+'</span></p><textarea placeholder="답안을 써 보세요"></textarea><div class="btns"><button class="b chk">채점하기 (Shift+Enter)</button></div><div class="out"></div>';
 var ta=c.querySelector('textarea'),out=c.querySelector('.out');
 ta.onkeydown=function(e){if(e.key==='Enter'&&e.shiftKey){e.preventDefault();c.querySelector('.chk').click()}};
-c.querySelector('.chk').onclick=function(){var t=norm(ta.value);var hits=q[3].map(function(k){return[k,t.indexOf(norm(k))>=0]});var n=hits.filter(function(x){return x[1]}).length;out.innerHTML='<div style="margin-top:8px"><b>'+n+' / '+q[3].length+'</b> '+hits.map(function(x){return'<span class="hit '+(x[1]?'y':'n')+'">'+(x[1]?'✓ ':'')+esc(x[0])+'</span>'}).join('')+'</div>'};
-c.querySelector('.show').onclick=function(){out.innerHTML='<div class="ans">'+hl(q[2],q[3]).replace(/\n/g,'<br>')+'<div class="btns"><button class="b ok" data-v="g">맞았어</button><button class="b no" data-v="r">틀렸어</button></div></div>';[].slice.call(out.querySelectorAll('[data-v]')).forEach(function(b){b.onclick=function(){rec['n'+i]=b.dataset.v;store('rec',JSON.stringify(rec));push();renderP()}})};
+c.querySelector('.chk').onclick=function(){var t=norm(ta.value);var hits=q[3].map(function(k){return[k,t.indexOf(norm(k))>=0]});var n=hits.filter(function(x){return x[1]}).length;out.innerHTML='<div style="margin-top:8px"><b>'+n+' / '+q[3].length+'</b> '+hits.map(function(x){return'<span class="hit '+(x[1]?'y':'n')+'">'+(x[1]?'✓ ':'')+esc(x[0])+'</span>'}).join('')+'</div><div class="ans">'+hl(q[2],q[3]).replace(/\n/g,'<br>')+'<div class="btns"><button class="b ok" data-v="g">맞았어</button><button class="b no" data-v="r">틀렸어</button></div></div>';[].slice.call(out.querySelectorAll('[data-v]')).forEach(function(bt){bt.onclick=function(){rec['n'+i]=bt.dataset.v;store('rec',JSON.stringify(rec));push();renderP()}})};
 L.appendChild(c)});
 $('#stat').textContent='총 '+Q.length+'문항 · 맞음 '+g+' · 틀림 '+r+(shown?'':' · 해당 문제가 없습니다')}
 var remote=null,saveT=null,dirty=false,saving=false;
