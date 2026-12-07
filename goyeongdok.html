@@ -138,6 +138,11 @@ h3.sec small{margin-top:2px;color:var(--mut)}
 .gram .gout{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--acc2);font-size:14.5px;line-height:1.7}
 .gram .gout>div+div{margin-top:6px}
 .gram .gmine{color:var(--mut)}
+.gram.think{border-left-color:#7c5cbf}
+.gram .tchk{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+.gram .tchkl{display:flex;gap:6px;align-items:flex-start;cursor:pointer;font-size:14.5px;line-height:1.5}
+.gram .tchkl input{margin-top:4px}
+
 .gram textarea.tr{width:100%;display:block}
 </style>
 </head>
@@ -546,6 +551,12 @@ const GRAM = {
   {n:5, key:"Seen from below", q:"위 문장의 분사구문 'Seen from below'를 접속사+절로 풀어서 쓰면?",
    a:"When (If / As) they are seen from below, (또는: When black-chested snake eagles are seen from below,)",
    e:"과거분사로 시작하는 수동 분사구문(Being seen from below)입니다. 주절의 주어(black-chested snake eagles / they)와 시제(현재 수동태 are seen), 조건이나 때를 나타내는 접속사(When, If, As 등)를 살려 절로 전환할 수 있습니다."},
+  {n:"6-1", key:"to give the correct response to an adult", q:"5번 문장을 Not until이 문두에 오는 도치문으로 다시 쓰면?",
+   a:"Not until the age of six or seven months do infant vervets learn reliably to give the correct response to an adult's call.",
+   e:"부정어구 [Not until + 시간부사구(the age of six or seven months)]가 문두로 나가면 주절은 의문문 어순으로 도치됩니다. 일반동사 현재 시제(don't learn)이므로 [조동사(do) + 주어(infant vervets) + 동사원형(learn reliably)] 순으로 도치됩니다."},
+  {n:"6-2", key:"does the infant consistently emit", q:"6번 문장을 올바른 word order로 다시 쓰면?",
+   a:"The infant does not consistently emit each alarm call in the correct context until the age of two years.",
+   e:"부정어구인 'Not until the age of two years'가 문두로 도치되면서 [조동사(does) + 주어(the infant) + 동사원형(consistently emit)]의 도치 구문이 쓰였습니다. 정상적인 [주어 + 동사 + 목적어 + 부사구] 어순으로 바꾸면 [not ... until] 구문인 \"The infant does not consistently emit each alarm call in the correct context until the age of two years.\"가 됩니다."},
   {n:8, key:"no matter how large its vocabulary", q:"위 문장에서 'no matter how large its vocabulary ( )'의 괄호에 들어갈 생략된 단어는?",
    a:"is (또는 may be)",
    e:"양보의 부사절을 이끄는 「no matter how + 형용사/부사 + 주어 + (동사)」 구문에서 주어 뒤의 be동사(is 또는 may be)는 자주 생략됩니다. 따라서 'no matter how large its vocabulary (is)'의 형태로 be동사 'is'가 생략된 구문입니다."}
@@ -578,6 +589,51 @@ function gramCard(g, sentEn, pid){
     card.appendChild(ta); const act = el("div","tract"); act.appendChild(bt); card.appendChild(act);
   }
   card.appendChild(out);
+  return card;
+}
+
+/* ---------- 생각 질문 (피클 문제) ---------- */
+const THINK = {
+ machiavelli: [
+  {n:1, key:"Anyone who tries to follow", parts:[{t:"\"선하지 않은 것\"과 \"악한 것\"은 다른가?"}]},
+  {n:2, key:"But fear is bound by the dread", parts:[{t:"마지막 단어인 \"grasp(움켜쥔 손아귀)\"가 의미하는 바는 무엇일까? 처벌에 대한 두려움으로 꽉 붙잡을 수 있는 것은?"}]},
+  {n:3, key:"For men will sooner forget", parts:[{t:"군주가 해서는 안되는 일에 모두 체크하시오.", opts:["두려움의 대상이 되기","미움의 대상이 되기","신하의 재산이나 여자에 간섭하기","명백한 이유가 있을 때만 처형하기","타인의 재산 몰수하기"]}]},
+  {n:4, key:"We see from what has taken place", refs:[["","We see from what has taken place"]], parts:[{t:"이 문장으로부터 알 수 있는 사실은?", opts:["군주는 사람들을 속여서 조종해야 함이 마땅하다는 권장 행동을 드러내는 주장.","군주가 어떠해야 한다는 주장이라기보다는 정치 세계에서 벌어지는 일에 대한 서술."]}]},
+  {n:5, key:"No prince was ever at a loss", parts:[{t:"상대가 정직하지 않으면 나도 정직하지 않아도 되는가?"}]},
+  {n:6, key:"There is no virtue more necessary", refs:[["","There is no virtue more necessary"]], parts:[{t:"두번째 문장(There is no virtue more necessary for him to seem to possess than this last)에서 \"this last\"가 가리키는 것은 무엇일까? 이 문장을 It - for -to 구문을 사용해서 다시 쓴다면?"}]}
+ ],
+ king: [
+  {n:1, key:"The oppressed must never allow", refs:[["③","Non-cooperation with evil"],["④","The oppressed must never allow"]], parts:[{t:"③번 문장의 뒷부분 'is cooperation with good'은 도치되어있습니다. (원급비교에서 흔히 발생) 주격보어를 포함하여 도치를 없애봅시다."},{t:"④번 문장에서 'slumber'는 무슨 의미일까? 억압하는 자의 양심이 '잠든다'?"}]},
+  {n:2, key:"nor need anyone resort to violence", refs:[["④","no individual or group need submit"]], parts:[{t:"④번 문장에서 'need'는 문법적으로 어떤 역할을 하고 있는것으로 보이나요?"},{t:"④번 문장에서 뒷부분 nor 이하는 도치문입니다. nor부터 평서문으로 바꾸어 써 봅시다."}]},
+  {n:3, key:"Under its banner", refs:[["②","The problem is not a purely racial one"]], parts:[{t:"②번 문장의 with이하는 분사구문입니다. Negroes와 set 사이에 생략된 것은 무엇일까요?"}]}
+ ]
+};
+function thinkCard(t, para, pid){
+  const card = el("div","gram think");
+  card.innerHTML = `<div class="gh">💭 생각 질문 ${t.n}</div>`;
+  (t.refs||[]).forEach(r => {
+    const si = para.findIndex(x => x[0].replace(/ \/ /g," ").includes(r[1]));
+    if (si >= 0) { const d = el("div","gs"); d.innerHTML = `대상 문장${r[0]?" "+r[0]:""}: <i>${esc(para[si][0].replace(/ \/ /g," "))}</i>`; card.appendChild(d); }
+  });
+  t.parts.forEach((pt, i) => {
+    const key = "tq:" + pid + ":" + t.n + ":" + i;
+    const q = el("div","gq"); q.textContent = pt.t; card.appendChild(q);
+    if (pt.opts) {
+      let sel = store.get(key, []); if (!Array.isArray(sel)) sel = [];
+      const box = el("div","tchk");
+      pt.opts.forEach(o => {
+        const lb = document.createElement("label"); lb.className = "tchkl";
+        const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = sel.includes(o);
+        cb.onchange = () => { sel = cb.checked ? sel.concat(o) : sel.filter(x => x !== o); store.set(key, sel); };
+        lb.appendChild(cb); lb.appendChild(document.createTextNode(" " + o)); box.appendChild(lb);
+      });
+      card.appendChild(box);
+    } else {
+      const ta = document.createElement("textarea"); ta.className = "tr"; ta.rows = 3; ta.placeholder = "내 생각을 적어 보세요…"; ta.value = store.get(key, "");
+      ta.oninput = () => store.set(key, ta.value);
+      card.appendChild(ta);
+    }
+  });
   return card;
 }
 
@@ -641,6 +697,7 @@ function viewRead(m){
     });
     box.appendChild(body); m.appendChild(box);
     (GRAM[p.id]||[]).forEach(g => { const si = para.findIndex(x => x[0].replace(/ \/ /g," ").includes(g.key)); if (si >= 0) m.appendChild(gramCard(g, para[si][0], p.id)); });
+    (THINK[p.id]||[]).forEach(t => { if (para.some(x => x[0].replace(/ \/ /g," ").includes(t.key))) m.appendChild(thinkCard(t, para, p.id)); });
   });
 }
 
