@@ -129,6 +129,16 @@ h3.sec small{margin-top:2px;color:var(--mut)}
 .scorebar{border-radius:0;background:var(--ink);color:#fff}
 .quote{border-left-color:var(--red)}
 @media (max-width:520px){header.top{padding:18px 14px 12px}.card{padding:16px 14px}.tab{padding:10px 12px}}
+
+.gram{margin:10px 0 18px 38px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;background:var(--card)}
+.gram .gh{font-weight:800;color:var(--acc);margin-bottom:4px}
+.gram .gs{font-size:13.5px;color:var(--mut);margin-bottom:6px}
+.gram .gq{font-weight:700;margin-bottom:8px}
+.gram .gch{display:flex;gap:8px;flex-wrap:wrap}
+.gram .gout{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--acc2);font-size:14.5px;line-height:1.7}
+.gram .gout>div+div{margin-top:6px}
+.gram .gmine{color:var(--mut)}
+.gram textarea.tr{width:100%;display:block}
 </style>
 </head>
 <body>
@@ -517,6 +527,60 @@ function renderMain(){
   ({read:viewRead, vocab:viewVocab, book:viewBook, story:viewStory, exam:viewExam, quiz:viewQuiz})[state.tab](m);
 }
 
+
+/* ---------- 문법 확인 (피클 문제) ---------- */
+const GRAM = {
+ diamond: [
+  {n:1, key:"Between human language and the vocalizations", q:"위 문장을 올바른 word order로 다시 쓰면?",
+   a:"A seemingly unbridgeable gulf lies between human language and the vocalizations of any animal.",
+   e:"장소 부사구(Between human language and the vocalizations of any animal)가 문두로 이동하면서 주어(a seemingly unbridgeable gulf)와 동사(lies)가 도치된 구문입니다. 정상적인 [주어 + 동사 + 부사구] 어순으로 쓰면 위와 같습니다."},
+  {n:2, key:"of which bird songs", q:"위 문장의 'of which ~' 부분을 완전한 문장으로 다시 쓰면?",
+   a:"(버전1) [Out of / Of / Among] these sounds, bird songs and the barking of dogs are especially familiar to us.\n(버전2) Bird songs and the barking of dogs are especially familiar to us among these sounds.\n*주의: of는 문두에서만 자연스럽고, 문미에서는 among으로 바꿔야 한다.",
+   e:"of which는 계속적 용법의 [전치사 + 관계대명사]이고, 선행사는 앞의 sounds입니다. 선행사가 장소·시간·이유·방법이 아니므로 관계부사(where 등)로 바꿀 수 없고, [전치사 + 관계대명사]로 남겨 두어야 합니다. 이때 of는 부분(범위)을 나타내 “~중에서”로 해석합니다. 관계대명사를 풀어 쓰면 [접속사 + 대명사]이므로, 문두에는 (out) of나 among을, 문미에는 among을 써서 of these sounds의 뜻을 살려 다시 씁니다."},
+  {n:3, key:"Equally at home in trees", q:"위 문장의 'Equally at home ~ and rain forest'를 접속사+절의 형태로 풀어서 쓰면?",
+   a:"As (Since / Because) they are equally at home in trees and on the ground of savanna and rain forest,",
+   e:"앞에 분사 'Being'이 생략된 분사구문입니다. 주절의 주어인 vervets(they)와 시제(현재 are), 이유를 나타내는 접속사(As, Since, Because 등)를 살려 절로 전환할 수 있습니다."},
+  {n:4, key:"no danger to", q:"위 문장의 맨 끝쪽 'no danger to'의 'to'는 전치사일까 to부정사일까?", choices:["전치사","to부정사"],
+   a:"전치사",
+   e:"뒤에 이어지는 'live'는 동사가 아니라 형용사 [laɪv](살아있는)로, 뒤의 명사 'monkeys'를 꾸며줍니다. 즉 'live monkeys(살아있는 원숭이들)'라는 명사구 앞에 오는 'to'는 전치사입니다. (no danger to ~ : ~에게 아무런 위험이 되지 않음)"},
+  {n:5, key:"Seen from below", q:"위 문장의 분사구문 'Seen from below'를 접속사+절로 풀어서 쓰면?",
+   a:"When (If / As) they are seen from below, (또는: When black-chested snake eagles are seen from below,)",
+   e:"과거분사로 시작하는 수동 분사구문(Being seen from below)입니다. 주절의 주어(black-chested snake eagles / they)와 시제(현재 수동태 are seen), 조건이나 때를 나타내는 접속사(When, If, As 등)를 살려 절로 전환할 수 있습니다."},
+  {n:8, key:"no matter how large its vocabulary", q:"위 문장에서 'no matter how large its vocabulary ( )'의 괄호에 들어갈 생략된 단어는?",
+   a:"is (또는 may be)",
+   e:"양보의 부사절을 이끄는 「no matter how + 형용사/부사 + 주어 + (동사)」 구문에서 주어 뒤의 be동사(is 또는 may be)는 자주 생략됩니다. 따라서 'no matter how large its vocabulary (is)'의 형태로 be동사 'is'가 생략된 구문입니다."}
+ ]
+};
+function gramCard(g, sentEn, pid){
+  const card = el("div","gram");
+  const key = "gm:" + pid + ":" + g.n;
+  const clean = sentEn.replace(/ \/ /g," ");
+  card.innerHTML = `<div class="gh">✏️ 문법 확인 ${g.n}</div><div class="gs">대상 문장: <i>${esc(clean)}</i></div><div class="gq">${esc(g.q)}</div>`;
+  const out = el("div","gout"); out.hidden = true;
+  const show = (mine) => {
+    out.hidden = false;
+    out.innerHTML = `${mine?`<div class="gmine"><b>내 답</b> ${esc(mine)}</div>`:""}<div class="gans"><b>정답</b> ${esc(g.a).replace(/\n/g,"<br>")}</div><div class="gexp"><b>해설</b> ${esc(g.e)}</div>`;
+  };
+  if (g.choices) {
+    const row = el("div","gch");
+    g.choices.forEach(c => {
+      const b = el("button","pill", esc(c)); b.type="button";
+      b.onclick = () => { store.set(key, c); [...row.children].forEach(x=>x.classList.remove("on")); b.classList.add("on"); show(c + (c===g.a ? "  ✓ 정답" : "  ✗ 오답")); };
+      if (store.get(key,"") === c) { b.classList.add("on"); setTimeout(()=>show(c + (c===g.a ? "  ✓ 정답" : "  ✗ 오답")),0); }
+      row.appendChild(b);
+    });
+    card.appendChild(row);
+  } else {
+    const ta = document.createElement("textarea"); ta.className="tr"; ta.rows=2; ta.placeholder="직접 써 보세요…"; ta.value = store.get(key,"");
+    ta.oninput = () => store.set(key, ta.value);
+    const bt = el("button","pill alt","💡 정답 및 해설 확인"); bt.type="button";
+    bt.onclick = () => { if (out.hidden) { show(ta.value.trim()); bt.textContent="정답 및 해설 숨기기"; } else { out.hidden = true; bt.textContent="💡 정답 및 해설 확인"; } };
+    card.appendChild(ta); const act = el("div","tract"); act.appendChild(bt); card.appendChild(act);
+  }
+  card.appendChild(out);
+  return card;
+}
+
 /* ---------- 지문 ---------- */
 function viewRead(m){
   const sw = el("div","seg");
@@ -576,6 +640,7 @@ function viewRead(m){
       body.appendChild(row);
     });
     box.appendChild(body); m.appendChild(box);
+    (GRAM[p.id]||[]).forEach(g => { const si = para.findIndex(x => x[0].replace(/ \/ /g," ").includes(g.key)); if (si >= 0) m.appendChild(gramCard(g, para[si][0], p.id)); });
   });
 }
 
