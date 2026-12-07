@@ -392,6 +392,12 @@ const SYN = [
  {w:"prudent", opts:["devious","careful","cautious"], odd:0}
 ];
 
+const FRAME_Q = [
+ {p:"Level 1: Outer Story", q:"Level 1. What happens in the outer story?", a:"A man returns to his country house, sits down in his green velvet armchair in the study, and goes back to reading a novel that he had put aside because of urgent business."},
+ {p:"Level 2: Inner Story", q:"Level 2. What happens in the inner story?", a:"In the novel, a woman and her lover meet in a mountain cabin to go over their plan, then separate; the man walks to a house and enters it, following the woman's directions, carrying a knife to kill the man who sits in the armchair."},
+ {p:"Boundary", q:"When does the boundary between the two narrative levels collapse? Describe the specific moment in the story where the inner and outer worlds merge.", a:"It collapses in the last sentence. The lover in the novel opens the door of the salon and sees the high back of an armchair covered in green velvet and the head of the man reading a novel. That description matches the outer story, so the man he is going to kill is the reader himself."}
+];
+
 const CORT_Q = [
  {p:"Paragraph 2~3", q:"서재는 어떤 모습인가요? 서재 묘사에 자주 등장하는 소재는 무엇인가요?", a:"참나무가 늘어선 공원이 내다보이는 고요하고 안락한 서재다. 문을 등지고 앉은 안락의자, 초록색 벨벳 덮개, 높은 등받이, 손이 닿는 곳의 담배, 큰 창문 너머 오후의 공기가 반복해서 나온다. 이 소재들이 마지막 문단에서 그대로 다시 등장하며 ‘읽는 남자’가 소설 속 살해 대상이 된다는 반전의 복선이 된다. 특히 ‘문을 등지고 앉음’은 뒤에서 다가오는 침입자에게 무방비라는 점에서 중요하다."},
  {p:"Paragraph 4", q:"소설 속 남자 주인공과 여자 주인공(the hero and heroine)은 어떤 관계로 보이나요?", a:"‘비밀스러운 관계(secret relationship)’, 마른 나뭇잎과 숲속 비밀 길 등으로 보아 몰래 만나 온 연인(불륜 관계)이다. 둘은 애정 어린 만남이 아니라 누군가를 제거하려는 음모를 마지막으로 점검하러 오두막에서 만났다."},
@@ -516,7 +522,7 @@ const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;
 const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 const store = { get(k,d){ try { const v = localStorage.getItem("gyd2:"+k); return v==null?d:JSON.parse(v); } catch(e){ return d; } }, set(k,v){ try { localStorage.setItem("gyd2:"+k, JSON.stringify(v)); } catch(e){} } };
 
-const TABS = [["read","지문"],["vocab","어휘"],["book","교재 문제"],["story","초단편 Q&A"],["exam","예상문제"],["quiz","종합 퀴즈"]];
+const TABS = [["info","시험 안내"],["read","지문"],["vocab","어휘"],["book","교재 문제"],["story","초단편 Q&A"],["exam","예상문제"],["quiz","종합 퀴즈"]];
 let state = { tab: store.get("tab","read"), pid: store.get("pid","diamond") };
 
 function renderNav(){
@@ -529,7 +535,7 @@ function renderNav(){
 }
 function renderMain(){
   const m = $("#main"); m.innerHTML = "";
-  ({read:viewRead, vocab:viewVocab, book:viewBook, story:viewStory, exam:viewExam, quiz:viewQuiz})[state.tab](m);
+  ({info:viewInfo, read:viewRead, vocab:viewVocab, book:viewBook, story:viewStory, exam:viewExam, quiz:viewQuiz})[state.tab](m);
 }
 
 
@@ -635,6 +641,18 @@ function thinkCard(t, para, pid){
     }
   });
   return card;
+}
+
+/* ---------- 시험 안내 ---------- */
+function viewInfo(m){
+  const sec = (h, items) => { const c = el("div","card"); c.innerHTML = `<h3 style="margin:0 0 8px">${h}</h3><ul style="margin:0;padding-left:20px;line-height:1.9">${items.map(i=>`<li>${i}</li>`).join("")}</ul>`; m.appendChild(c); };
+  sec("1. 발문 or 조건의 용어 참고 <small class='muted'>(중간고사 때 알려준 것 제외)</small>", ["parentheses: 괄호 ( )","conjunction: 접속사","premise: 전제"]);
+  sec("2. 공부의 방향", ["각 지문의 내용 숙지","피클, 교재에서 다룬 문제"]);
+  sec("3. 기타 사항", ["문항 수: 27문항 (단답형 40점, 서술형 60점)","마지막 문제는 8점짜리 (새끼문항 4점 × 2개)","단복수, 수일치 등 영어로 답변하는 문항에서 감점되지 않도록 작성 시 늘 유의할 것!"]);
+  const h = el("div","card note"); h.innerHTML = `<h3 style="margin:0 0 8px">4. 대왕힌트 👑 👑</h3><div style="line-height:1.8">마지막으로 다룬 단편소설 <b>Continuity of Parks</b>의 Analysis – <b>1. Visualizing Frame Narrative Structure</b> 영어로 답변 연습을 해보든가…… 😉</div>`;
+  const go = el("button","btn","✍️ 영어 답변 연습하러 가기 (초단편 Q&A)"); go.type="button"; go.style.marginTop="10px";
+  go.onclick = () => { state.tab = "story"; store.set("tab","story"); renderNav(); renderMain(); window.scrollTo(0,0); };
+  h.appendChild(go); m.appendChild(h);
 }
 
 /* ---------- 지문 ---------- */
@@ -844,6 +862,18 @@ function viewStory(m){
     card.innerHTML = `<div class="chip">${q.p}</div><div class="qt">${esc(q.q)}</div>`;
     const ta = el("textarea","ta"); ta.placeholder = "내 답 써 보기 (이 기기에만 저장돼요)";
     ta.value = store.get("ans:"+q.p, ""); ta.oninput = () => store.set("ans:"+q.p, ta.value);
+    const b = el("button","btn ghost","예시 답안 보기");
+    const a = el("div","why hidden", esc(q.a));
+    b.onclick = () => a.classList.toggle("hidden");
+    card.append(ta, b, a); m.appendChild(card);
+  });
+  const eh = el("div","card"); eh.innerHTML = `<div class="chip">👑 대왕힌트</div><h3 style="margin:6px 0">Analysis 1. Visualizing Frame Narrative Structure</h3><div class="muted">영어로 답을 써 보세요. 단복수·수일치·시제에서 감점되지 않게 확인하세요. (피클 활동지 질문, 예시 답안은 참고용)</div>`; m.appendChild(eh);
+  FRAME_Q.forEach((q,i) => {
+    const card = el("div","card");
+    card.innerHTML = `<div class="chip">${q.p}</div><div class="qt">${esc(q.q)}</div>`;
+    const key = "fr:" + i;
+    const ta = el("textarea","ta"); ta.placeholder = "Write your answer in English…";
+    ta.value = store.get(key, ""); ta.oninput = () => store.set(key, ta.value);
     const b = el("button","btn ghost","예시 답안 보기");
     const a = el("div","why hidden", esc(q.a));
     b.onclick = () => a.classList.toggle("hidden");
