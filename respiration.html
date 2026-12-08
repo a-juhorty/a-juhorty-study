@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>10장 세포호흡 이해하기 · 주하연 공부방</title>
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#3B6AA3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#F6F5F1;--card:#fff;--ink:#14213A;--mute:#6A7080;--line:#D9D7CF;--ac:#3B6AA3;--acb:#E6EDF6;--red:#A5271D;--ok:#1F7A45;--okb:#E4F2EA;--warn:#7a5a10;--warnb:#F7ECC4;--redb:#F8E8E6;--mito:#F3E9D2;--font:'Noto Sans KR','Apple SD Gothic Neo',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.75;font-size:15.5px}
+b{font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.top{background:var(--bg);border-bottom:1px solid var(--line);padding:22px 20px 14px}
+.wrap{max-width:820px;margin:0 auto}
+.crumb{margin:0 0 10px;font-size:14px;font-weight:600}.crumb a{color:var(--ink);text-decoration:none}
+.top h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}.top h1 span:not(.tag){color:var(--red)}
+.tag{display:inline-block;background:var(--red);color:#fff;border-radius:6px;padding:1px 9px;font-size:13px;font-weight:800;margin-right:8px;vertical-align:2px}
+.psub{color:var(--mute);font-size:14px;margin:0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a8f8b"/></marker>
+<marker id="mko" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
+<marker id="mkg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker>
+</defs></svg>
+
+<style>
+#bar{position:sticky;top:0;z-index:10;background:rgba(246,245,241,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+#bar .in{max-width:820px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px}
+#bar button{font:inherit;font-weight:800;font-size:18px;line-height:1;width:36px;height:36px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;flex:none}
+#bar button:disabled{opacity:.3;cursor:default}
+#bar .hide{visibility:hidden}
+#crumb{flex:1;min-width:0;font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#crumb a{color:var(--mute);font-weight:500;cursor:pointer}
+#app{max-width:820px;margin:0 auto;padding:0 16px 60px;overflow-x:hidden}
+.view{display:none;padding-top:14px}
+.view.on{display:block}
+.view.zin{animation:zin .4s cubic-bezier(.2,.8,.2,1)}
+.view.zout{animation:zout .36s cubic-bezier(.2,.8,.2,1)}
+@keyframes zin{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+@keyframes zout{from{opacity:0;transform:scale(1.4)}to{opacity:1;transform:none}}
+h2{margin:0;font-size:20px;font-weight:800}
+h3{margin:16px 0 6px;font-size:15.5px;font-weight:700}
+p{margin:6px 0}ul,ol{margin:6px 0;padding-left:20px}li{margin:3px 0}
+.sub{margin:0 0 8px;color:var(--mute);font-size:14px}
+.vh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.vh .n{min-width:30px;height:30px;border-radius:6px;display:grid;place-items:center;background:var(--red);color:#fff;font-size:15px;font-weight:800}
+.vh h2{border-left:4px solid var(--red);padding-left:10px}
+.vh .loc{font-size:12px;font-weight:700;color:var(--ac);background:var(--acb);padding:2px 10px;border-radius:999px}
+.one{font-size:15.5px;font-weight:500;margin:4px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:0;padding:16px 18px 10px;margin-top:16px}
+.eq{margin:10px 0;padding:11px 14px;background:var(--acb);border-radius:8px;font-weight:700;text-align:center;font-size:14.5px}
+.hint{margin:8px 0 0;padding:8px 12px;border-radius:8px;background:var(--okb);color:var(--ok);font-size:13.5px;font-weight:500}
+.more{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.more button{font:inherit;font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.more button:hover{background:var(--ink);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--acb);font-weight:700}
+.tw{overflow-x:auto}
+details{border-top:1px dashed var(--line);margin-top:10px;padding-top:6px}
+summary{cursor:pointer;font-weight:700;color:var(--ac);padding:6px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";font-weight:900}
+details[open]>summary::before{content:"− "}
+.exam{margin:12px 0 4px;padding:9px 12px;border-radius:8px;background:var(--warnb);color:var(--warn);font-size:13.5px}
+.exam b{margin-right:6px}
+.io{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;margin:8px 0}
+.io>div{padding:8px 10px;border-radius:8px;font-size:13px;line-height:1.55}
+.io .in{background:var(--okb)}.io .out{background:var(--acb)}
+.io .ar{display:grid;place-items:center;font-weight:900;color:var(--mute);padding:0}
+.io .t{display:block;font-size:11px;font-weight:700;color:var(--mute)}
+@media (max-width:480px){.io{grid-template-columns:1fr}.io .ar{transform:rotate(90deg);height:16px}}
+.cap{min-height:96px;margin-top:8px;padding:10px 13px;border-radius:8px;background:var(--card);border:1.5px solid var(--line);border-left:4px solid var(--red);font-size:14px;line-height:1.65}
+.cap b{display:block;font-size:14.5px;color:var(--red);margin-bottom:2px}
+.cap .ph{color:var(--mute)}
+.stp{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}
+.stp button{font:inherit;font-weight:700;font-size:13.5px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.stp button:hover{background:var(--ink);color:#fff}
+.stp .cnt{font-weight:700;color:var(--mute);font-size:13px}
+.leg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:12px}
+.leg span{padding:2px 9px;border-radius:999px;font-weight:700}
+.l-r{background:#fbd5d5;color:#7f1d1d}.l-g{background:#cdeedb;color:#14532d}.l-o{background:#ffe0c7;color:#7c2d0a}.l-p{background:#e3dcfa;color:#3b2a85}.l-y{background:#fbe9a6;color:#5a4200}.l-b{background:#d6e6fb;color:#123a6b}.l-x{background:#e5e7e3;color:#333}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.seg button{font:inherit;font-weight:700;font-size:12.5px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff}
+.res{width:100%;font-size:13.5px}
+.res td:first-child{font-weight:700;width:34%;background:var(--acb)}
+.res .dn{color:#b91c1c;font-weight:700}.res .up{color:#15803d;font-weight:700}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:8px 0;font-size:12px;font-weight:700}
+.bar div{display:grid;place-items:center;white-space:nowrap;overflow:hidden;transition:width .4s}
+.bar .y{background:#fbe9a6;color:#5a4200}.bar .o{background:#ffd2b0;color:#7c2d0a}.bar .p{background:#d9cff7;color:#3b2a85}
+code{font-family:inherit;background:var(--acb);padding:1px 6px;border-radius:6px}
+</style>
+
+<style>
+/* 그림 공통 */
+.dia svg{width:100%;height:auto;display:block;max-width:560px;margin:0 auto}
+.dia .t{font:700 12px var(--font);fill:var(--ink)}
+.dia .tw2{font:700 12px var(--font);fill:#fff}
+.dia .s{font:500 10.5px var(--font);fill:var(--mute)}
+.dia .sw{font:500 10.5px var(--font);fill:#fff;opacity:.93}
+.dia .ag{stroke:#8a8f8b;stroke-width:2;fill:none}
+.dia .ao{stroke:#ea580c;stroke-width:2.2;fill:none}
+.dia .agr{stroke:#16a34a;stroke-width:2.4;fill:none}
+.dia .pill{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.dia .cn{fill:#1f7f8c}.dia .cnn{font:900 10px var(--font);fill:#fff;text-anchor:middle}
+.dia .hs{cursor:pointer;outline:none}
+.dia .bd{fill:var(--card);stroke:var(--red);stroke-width:2}
+.dia .bt{font:900 11px var(--font);fill:var(--red);text-anchor:middle}
+.dia .hs.sel .bd{fill:var(--red);stroke:var(--red)}
+.dia .hs.sel .bt{fill:#fff}
+.dia .hs.sel .shape,.dia .hs:focus-visible .shape{stroke:var(--ink);stroke-width:3.5}
+.dia .hs:hover .shape{filter:brightness(1.1)}
+.dia g[class^=c] rect{stroke-width:1}
+.dia g[class^=c] text{font:700 10px var(--font)}
+.dia .cr rect{fill:#fbd5d5;stroke:#c0392b}.dia .cr text{fill:#7f1d1d}
+.dia .cg rect{fill:#cdeedb;stroke:#16a34a}.dia .cg text{fill:#14532d}
+.dia .co rect{fill:#ffe0c7;stroke:#ea580c}.dia .co text{fill:#7c2d0a}
+.dia .cp rect{fill:#e3dcfa;stroke:#7c6bc0}.dia .cp text{fill:#3b2a85}
+.dia .cy rect{fill:#fbe9a6;stroke:#c58a00}.dia .cy text{fill:#5a4200}
+.dia .cb rect{fill:#d6e6fb;stroke:#3b82f6}.dia .cb text{fill:#123a6b}
+.dia .cx rect{fill:#e5e7e3;stroke:#8a8f8b}.dia .cx text{fill:#333}
+.dia .mito{fill:var(--line);opacity:.55}
+.dia .cx2{fill:#4b3a8f}.dia .cx3{fill:#7c6bc0}
+.dia .fl{stroke-dasharray:6 5;animation:fl 1.2s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-22}}
+.dia .hide{display:none}
+#etc[data-st=kcn] .fl,#etc[data-st=kcn] .syn{opacity:.15;animation:none}
+#etc[data-st=kcn] .x-iv{display:inline}
+#etc[data-st=oligo] .syn{opacity:.15;animation:none}
+#etc[data-st=oligo] .fl{opacity:.4;animation-duration:3.2s}
+#etc[data-st=oligo] .x-f0{display:inline}
+#etc[data-st=unc] .syn{opacity:.15;animation:none}
+#etc[data-st=unc] .fl{animation-duration:.45s}
+#etc[data-st=unc] .leak{display:inline}
+.x-iv,.x-f0,.leak{display:none}
+</style>
+
+<div class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">← 주하연 공부방</a></p>
+<h1><span class="tag">생명</span>10장 <span>세포호흡 이해하기</span></h1>
+<p class="psub">해당과정 · 피루브산 산화 · TCA cycle · 산화적 인산화 · 그림에서 단계를 눌러 안으로 들어가 보세요</p>
+</div></div>
+
+<header id="bar"><div class="in">
+<button id="back" class="hide" aria-label="큰 그림으로">←</button>
+<div id="crumb">큰 그림</div>
+<button id="prev" class="hide" aria-label="이전 단계">‹</button><button id="next" class="hide" aria-label="다음 단계">›</button>
+</div></header>
+
+<main id="app">
+
+<!-- ============ 큰 그림 ============ -->
+<section class="view on" id="v-map">
+<div class="card" style="margin-top:8px">
+<p class="one" style="margin-top:0">세포호흡은 포도당 같은 유기물을 산화해 얻은 에너지로 ATP를 만드는 과정이다.</p>
+<div class="eq">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP(약 30~32분자) + 열</div>
+<style>
+#map .m-mito{fill:var(--mito);stroke:#d9b97a;stroke-width:2}
+#map .m-s{font:500 12px 'Noto Sans KR',sans-serif;fill:var(--mute)}
+#map .m-l{font:500 11px 'Noto Sans KR',sans-serif;fill:var(--mute)}
+#map .m-o{font:700 11px 'Noto Sans KR',sans-serif;fill:#ea580c}
+#map .m-b{font:900 14px 'Noto Sans KR',sans-serif;fill:#fff;text-anchor:middle}
+#map .m-w{font:500 11.5px 'Noto Sans KR',sans-serif;fill:#fff;opacity:.93;text-anchor:middle}
+#map .m-e{stroke:#ea580c;stroke-width:2;fill:none}
+#map .m-g{stroke:#8a8f8b;stroke-width:2;fill:none}
+#map .b1{fill:#1f7f8c}#map .b2{fill:#b4491f}#map .b3{fill:#a11f1f}#map .b4{fill:#4b3a8f}
+#map .atp{fill:#f6c23e;stroke:#c58a00;stroke-width:1.5}
+#map .atp-t{font:900 12.5px 'Noto Sans KR',sans-serif;fill:#3b2a00;text-anchor:middle}
+#map .hit{cursor:pointer;outline:none}
+#map .hit:hover .shape{filter:brightness(1.13)}
+#map .hit:focus-visible .shape{stroke:var(--ink);stroke-width:4}
+#map .pulse{animation:pls 1.8s ease-in-out infinite}
+@keyframes pls{50%{stroke:var(--ink);stroke-width:3.5}}
+</style>
+<svg id="map" viewBox="0 0 360 600" role="group" aria-label="세포호흡 4단계 지도. 각 단계를 누르면 세부 내용이 열린다" style="width:100%;max-width:520px;height:auto;display:block;margin:10px auto 0">
+<defs>
+<marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a8f8b"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
+</defs>
+<text class="m-s" x="34" y="18">세포질</text>
+<rect class="m-mito" x="4" y="150" width="352" height="440" rx="60"/>
+<text class="m-s" x="344" y="172" text-anchor="end">미토콘드리아</text>
+
+<!-- electron rail -->
+<path class="m-e" d="M34 59H18V475H32" marker-end="url(#ao)"/>
+<path class="m-e" d="M34 216H18"/>
+<path class="m-e" d="M69 340H18"/>
+<text class="m-o" transform="translate(11 305) rotate(-90)" text-anchor="middle">NADH · FADH₂ 의 전자</text>
+
+<!-- flow arrows -->
+<path class="m-g" d="M127 90V183" marker-end="url(#ak)"/><text class="m-l" x="135" y="142">피루브산 2분자</text>
+<path class="m-g" d="M127 247V280" marker-end="url(#ak)"/><text class="m-l" x="135" y="268">아세틸 CoA</text>
+<path class="m-g" d="M220 216H262" marker-end="url(#ak)"/><text class="m-l" x="268" y="220">CO₂</text>
+<path class="m-g" d="M185 322H262" marker-end="url(#ak)"/><text class="m-l" x="268" y="326">CO₂</text>
+
+<!-- step 1 -->
+<g class="hit" data-go="step1" tabindex="0" role="button" aria-label="해당과정 자세히 보기">
+<rect class="shape b1" x="34" y="28" width="186" height="62" rx="12"/>
+<text class="m-b" x="127" y="55">① 해당과정</text><text class="m-w" x="127" y="75">포도당 → 피루브산</text>
+</g>
+<path class="m-g" d="M220 59H262" marker-end="url(#ak)"/>
+<g class="hit" data-go="step1" tabindex="0" role="button" aria-label="해당과정 ATP 자세히 보기">
+<circle class="shape atp" cx="290" cy="59" r="26"/><text class="atp-t" x="290" y="63">ATP</text>
+</g>
+<text class="m-l" x="290" y="102" text-anchor="middle">기질 수준 인산화</text><text class="m-l" x="290" y="116" text-anchor="middle">순 2ATP</text>
+
+<!-- step 2 -->
+<g class="hit" data-go="step2" tabindex="0" role="button" aria-label="피루브산 산화 자세히 보기">
+<rect class="shape b2" x="34" y="185" width="186" height="62" rx="12"/>
+<text class="m-b" x="127" y="212">② 피루브산 산화</text><text class="m-w" x="127" y="232">피루브산 → 아세틸 CoA</text>
+</g>
+
+<!-- step 3 -->
+<g class="hit" data-go="step3" tabindex="0" role="button" aria-label="TCA cycle 자세히 보기">
+<circle class="shape b3" cx="127" cy="340" r="58"/>
+<text class="m-b" x="127" y="336">③ 시트르산</text><text class="m-w" x="127" y="355">회로 (TCA)</text>
+</g>
+<path class="m-g" d="M183 362L262 374" marker-end="url(#ak)"/>
+<g class="hit" data-go="step3" tabindex="0" role="button" aria-label="TCA cycle ATP 자세히 보기">
+<circle class="shape atp" cx="290" cy="378" r="26"/><text class="atp-t" x="290" y="382">ATP</text>
+</g>
+<text class="m-l" x="290" y="420" text-anchor="middle">기질 수준 인산화</text><text class="m-l" x="290" y="434" text-anchor="middle">2ATP</text>
+
+<!-- step 4 -->
+<g class="hit" data-go="step4" tabindex="0" role="button" aria-label="산화적 인산화 자세히 보기">
+<rect class="shape b4" x="34" y="445" width="306" height="68" rx="12"/>
+<text class="m-b" x="187" y="473">④ 산화적 인산화</text><text class="m-w" x="187" y="494">전자 전달 + 화학삼투 (mt 내막)</text>
+</g>
+<path class="m-g" d="M290 513V530" marker-end="url(#ak)"/>
+<g class="hit" data-go="step4" tabindex="0" role="button" aria-label="산화적 인산화 ATP 자세히 보기">
+<circle class="shape atp" cx="290" cy="556" r="24"/><text class="atp-t" x="290" y="560">ATP</text>
+</g>
+<text class="m-l" x="42" y="552">산화적 인산화로</text><text class="m-l" x="42" y="568">약 26~28ATP</text>
+</svg>
+<p class="hint">네모와 원을 누르면 그 단계 안으로 들어가요. 주황 선은 NADH와 FADH₂가 전자를 ④로 가져가는 경로예요.</p>
+<div class="more"><button data-go="step5" type="button">⑤ 발효 (O₂ 없을 때)</button><button data-go="step6" type="button">⑥ ATP 계산</button><button data-go="step7" type="button">⑦ 다른 영양소</button><button data-go="check" type="button">문제 풀 때 체크</button></div>
+</div>
+<div class="card">
+<h2>기본 원리와 요약표</h2>
+<h3>핵심 원리 3가지</h3>
+<ol>
+<li><b>산화환원.</b> 포도당은 전자(와 수소)를 잃으므로 산화되고, O₂는 전자를 얻어 H₂O가 되므로 환원된다. 전자가 에너지가 높은 분자에서 낮은 분자로 이동할 때 에너지가 방출되고, 세포는 이 에너지를 ATP 합성에 쓴다.</li>
+<li><b>전자 운반체.</b> 포도당에서 떼어낸 전자는 NAD⁺나 FAD가 받는다. NAD⁺는 NADH로, FAD는 FADH₂로 환원되며, 이 분자들이 전자를 전자 전달계로 가져간다.</li>
+<li><b>ATP를 만드는 방법은 두 가지다.</b></li>
+</ol>
+<div class="tw"><table>
+<tr><th></th><th>기질 수준 인산화</th><th>산화적 인산화</th></tr>
+<tr><td>방식</td><td>효소가 기질의 인산기를 ADP에 직접 옮겨 ATP를 만든다.</td><td>전자 전달계가 만든 H⁺ 농도 기울기를 이용해 ATP 합성효소가 ATP를 만든다.</td></tr>
+<tr><td>위치</td><td>해당과정(세포질), TCA cycle(mt기질)</td><td>mt내막</td></tr>
+<tr><td>양</td><td>포도당 1분자당 4ATP</td><td>약 26~28ATP (대부분)</td></tr>
+</table></div>
+
+<h3>단계별 요약표 (포도당 1분자 기준)</h3>
+<p>① ~ ③을 거치면 포도당의 탄소 6개는 모두 CO₂로 나가고, 전자는 NADH 10분자와 FADH₂ 2분자에 모인다. ④에서 그 전자가 O₂로 전달되며 ATP 대부분이 만들어진다.</p>
+<div class="tw"><table>
+<tr><th>단계</th><th>장소</th><th>포도당 1분자당 생성물</th></tr>
+<tr><td>① 해당과정</td><td>세포질</td><td>피루브산 2, 순 2ATP, 2NADH</td></tr>
+<tr><td>② 피루브산 산화</td><td>mt기질</td><td>아세틸 CoA 2, 2CO₂, 2NADH</td></tr>
+<tr><td>③ TCA cycle</td><td>mt기질</td><td>4CO₂, 6NADH, 2FADH₂, 2ATP</td></tr>
+<tr><td>④ 산화적 인산화</td><td>mt내막</td><td>약 26~28ATP, H₂O</td></tr>
+</table></div>
+<p>②와 ③은 O₂를 직접 쓰지 않는다. 그러나 NADH와 FADH₂를 NAD⁺와 FAD로 되돌리는 ④가 O₂ 없이는 멈추므로 ②와 ③도 함께 멈춘다. ①은 O₂ 없이도 진행된다.</p>
+
+<details><summary>미토콘드리아 구조와 단계별 위치</summary>
+<ul>
+<li><b>외막:</b> 작은 분자를 비교적 잘 통과시킨다.</li>
+<li><b>막 사이 공간:</b> 외막과 내막 사이. 전자 전달계가 H⁺를 이곳으로 퍼낸다.</li>
+<li><b>내막:</b> 안쪽으로 접혀 크리스타를 이룬다. 전자 전달계 복합체와 ATP 합성효소가 박혀 있고, H⁺를 거의 통과시키지 않는다.</li>
+<li><b>기질:</b> 내막 안쪽 공간. 피루브산 산화와 TCA cycle의 효소가 있다.</li>
+</ul>
+</details>
+<details><summary>용어 정리</summary>
+<ul>
+<li><b>NAD⁺ / NADH:</b> 전자를 받는 조효소(산화형) / 전자를 가진 조효소(환원형). 탈수소효소가 기질에서 전자 2개와 H⁺를 떼어 NAD⁺에 전달한다.</li>
+<li><b>FAD / FADH₂:</b> NAD⁺와 같은 역할의 조효소. TCA cycle의 숙신산 산화 단계에서 FADH₂가 만들어진다.</li>
+<li><b>아세틸 CoA:</b> 아세틸기(탄소 2개)에 조효소 A가 붙은 분자. TCA cycle의 입력 물질이다.</li>
+<li><b>탈탄산:</b> 분자에서 CO₂가 떨어져 나가는 반응. <b>탈수소:</b> 분자에서 전자와 H⁺를 떼어 NAD⁺나 FAD에 주는 반응(산화).</li>
+<li><b>양성자 구동력(pmf):</b> 내막 양쪽의 H⁺ 농도 차이(화학적)와 전하 차이(전기적)가 만드는 힘.</li>
+</ul>
+</details>
+</div>
+</section>
+
+<!-- ============ ① 해당과정 ============ -->
+<section class="view" id="v-step1">
+<div class="vh"><span class="n">1</span><h2>해당과정</h2><span class="loc">세포질 · O₂ 불필요</span></div>
+<p class="one">포도당(C₆) 1분자를 피루브산(C₃) 2분자로 분해한다. ATP 2분자를 쓰고 4분자를 얻어 순 2ATP와 NADH 2분자가 남는다.</p>
+<div class="dia"><svg id="g1" viewBox="0 0 360 430" role="group" aria-label="해당과정 10단계"></svg></div>
+<div class="leg"><span class="l-r">−ATP 소비</span><span class="l-g">+ATP 생성 (기질 수준 인산화)</span><span class="l-o">NADH 생성 (탈수소)</span></div>
+<div class="cap"></div>
+<div class="stp"><button data-d="-1" type="button">◀ 이전</button><span class="cnt"></span><button data-d="1" type="button">다음 ▶</button></div>
+<div class="exam"><b>시험 포인트</b>투자 2ATP, 회수 4ATP, 순 2ATP. NADH는 탈수소 단계(6번)에서, ATP는 기질 수준 인산화(7, 10번)에서 생긴다. 6~10번은 G3P 2분자에 대해 각각 일어난다.</div>
+</section>
+
+<!-- ============ ② 피루브산 산화 ============ -->
+<section class="view" id="v-step2">
+<div class="vh"><span class="n">2</span><h2>피루브산 산화</h2><span class="loc">mt기질</span></div>
+<p class="one">피루브산(C₃)이 아세틸 CoA(C₂)가 되며 CO₂ 1분자와 NADH 1분자가 생긴다. 포도당 1분자당 2회 일어난다.</p>
+<div class="dia"><svg id="g2" viewBox="0 0 360 390" role="group" aria-label="피루브산 산화 3단계"></svg></div>
+<div class="leg"><span class="l-x">C = 탄소 원자</span><span class="l-o">NADH</span><span class="l-b">조효소 A</span></div>
+<div class="cap"></div>
+<div class="stp"><button data-d="-1" type="button">◀ 이전</button><span class="cnt"></span><button data-d="1" type="button">다음 ▶</button></div>
+<div class="io"><div class="in"><span class="t">포도당 1분자당 입력</span>피루브산 2, NAD⁺ 2, CoA 2</div><div class="ar">→</div><div class="out"><span class="t">출력</span>아세틸 CoA 2, CO₂ 2, NADH 2</div></div>
+<div class="exam"><b>시험 포인트</b>반응 유형 3가지(탈탄산, 탈수소, CoA 결합)와, TCA cycle에서 같은 유형이 일어나는 단계(α-케토글루타르산 → 숙시닐 CoA)를 연결해서 묻는다.</div>
+</section>
+
+<!-- ============ ③ TCA ============ -->
+<section class="view" id="v-step3">
+<div class="vh"><span class="n">3</span><h2>TCA cycle</h2><span class="loc">mt기질</span></div>
+<p class="one">아세틸 CoA의 아세틸기(C₂)를 CO₂ 2분자로 완전히 분해하고, 전자를 NADH 3분자와 FADH₂ 1분자에 옮긴다. 옥살로아세트산이 재생되어 회로가 반복된다.</p>
+<div class="dia"><svg id="g3" viewBox="0 0 360 400" role="group" aria-label="TCA cycle 8단계"></svg></div>
+<div class="leg"><span class="l-x">CO₂ 방출</span><span class="l-o">NADH</span><span class="l-p">FADH₂</span><span class="l-y">ATP</span></div>
+<div class="cap"></div>
+<div class="stp"><button data-d="-1" type="button">◀ 이전</button><span class="cnt"></span><button data-d="1" type="button">다음 ▶</button></div>
+<div class="io"><div class="in"><span class="t">한 바퀴</span>CO₂ 2, NADH 3, FADH₂ 1, ATP 1</div><div class="ar">×2</div><div class="out"><span class="t">포도당 1분자당 (두 바퀴)</span>CO₂ 4, NADH 6, FADH₂ 2, ATP 2</div></div>
+<div class="exam"><b>시험 포인트</b>CO₂ 방출 3, 4 · NADH 3, 4, 8 · FADH₂ 6 · 기질 수준 인산화 5. 탄소 수는 C₆ → C₅ → C₄로 줄어든다.</div>
+</section>
+
+<!-- ============ ④ 산화적 인산화 ============ -->
+<section class="view" id="v-step4">
+<div class="vh"><span class="n">4</span><h2>산화적 인산화</h2><span class="loc">mt내막</span></div>
+<p class="one">전자가 전자 전달계를 따라 O₂까지 이동하는 동안 H⁺를 막 사이 공간으로 퍼내 농도 기울기를 만들고, 이 기울기로 ATP 합성효소가 ATP를 만든다.</p>
+<div class="dia"><svg id="etc" data-st="normal" viewBox="0 0 360 330" role="group" aria-label="전자 전달계와 ATP 합성효소"></svg></div>
+<div class="leg"><span class="l-x">회색 점선 = 전자 이동</span><span class="l-o">주황 = H⁺ 능동수송</span><span class="l-g">초록 = H⁺ 촉진 확산</span></div>
+<div class="cap"></div>
+<div class="stp"><button data-d="-1" type="button">◀ 이전</button><span class="cnt"></span><button data-d="1" type="button">다음 ▶</button></div>
+<h3>약물을 넣으면 어떻게 될까</h3>
+<div class="seg" id="stseg"><button class="on" data-st="normal" type="button">정상</button><button data-st="kcn" type="button">KCN</button><button data-st="oligo" type="button">Oligomycin</button><button data-st="unc" type="button">짝풀림제 (약물 X)</button></div>
+<div class="tw"><table class="res" id="stres"></table></div>
+<p id="stnote" style="font-size:13.5px"></p>
+<div class="exam"><b>시험 포인트</b>복합체의 H⁺ 이동 = 능동수송, ATP 합성효소의 H⁺ 이동 = 촉진 확산. 복합체 I, III, IV만 H⁺를 퍼낸다. NADH는 I로, FADH₂는 II로 들어가므로 NADH가 H⁺를 한 곳 더 퍼낸다.</div>
+</section>
+
+<!-- ============ ⑤ 발효 ============ -->
+<section class="view" id="v-step5">
+<div class="vh"><span class="n">5</span><h2>발효</h2><span class="loc">세포질 · O₂ 없을 때</span></div>
+<p class="one">O₂가 없으면 NADH를 NAD⁺로 되돌릴 수 없어 해당과정이 멈춘다. 발효는 피루브산(또는 그 유도체)에 NADH의 전자를 넘겨 NAD⁺를 재생하고 해당과정을 계속 돌게 한다.</p>
+<div class="dia"><svg id="g5" viewBox="0 0 360 410" role="group" aria-label="호기 호흡과 발효 비교"></svg></div>
+<div class="cap"></div>
+<div class="stp"><button data-d="-1" type="button">◀ 이전</button><span class="cnt"></span><button data-d="1" type="button">다음 ▶</button></div>
+<details><summary>호기 호흡과 발효 비교표</summary>
+<div class="tw"><table>
+<tr><th></th><th>호기 호흡</th><th>발효</th></tr>
+<tr><td>최종 전자 수용체</td><td>O₂</td><td>유기물(피루브산, 아세트알데하이드)</td></tr>
+<tr><td>NAD⁺ 재생 장소</td><td>전자 전달계(mt내막)</td><td>세포질</td></tr>
+<tr><td>포도당 1분자당 ATP</td><td>약 30~32</td><td>2</td></tr>
+<tr><td>포도당 분해</td><td>CO₂까지 완전 분해</td><td>불완전 분해(젖산, 에탄올이 남음)</td></tr>
+</table></div>
+<p>격렬한 운동 중에는 근수축에서 myosin head가 ATP를 계속 필요로 하는데, 산소 공급이 부족하면 젖산 발효로 NAD⁺를 재생해 해당과정을 유지하며 ATP를 지속적으로 공급한다.</p>
+</details>
+<div class="exam"><b>시험 포인트</b>발효의 역할은 ATP를 직접 더 만드는 것이 아니라 NAD⁺ 재생이다. 알코올 발효에서 CO₂가 나가는 단계는 피루브산 → 아세트알데하이드이다.</div>
+</section>
+
+<!-- ============ ⑥ ATP 계산 ============ -->
+<section class="view" id="v-step6">
+<div class="vh"><span class="n">6</span><h2>ATP 계산</h2><span class="loc">포도당 1분자</span></div>
+<p class="one">NADH 10분자, FADH₂ 2분자, 기질 수준 인산화 4ATP를 합쳐 약 32ATP이다.</p>
+<div class="seg" id="atpseg"><button class="on" data-m="1" type="button">NADH 2.5 · FADH₂ 1.5 (교재)</button><button data-m="2" type="button">NADH 3 · FADH₂ 2</button></div>
+<div id="atpbox"></div>
+<details><summary>2.5와 1.5는 어디서 나온 값인가</summary>
+<ul>
+<li>NADH 1분자의 전자가 전자 전달계를 지나는 동안 H⁺ 약 10개가 막 사이 공간으로 퍼내진다. ATP 1분자를 합성하는 데 H⁺ 약 4개가 필요하므로 NADH 1분자당 약 2.5ATP이다.</li>
+<li>FADH₂는 H⁺를 약 6개 퍼내므로 약 1.5ATP이다.</li>
+<li>해당과정의 NADH 2분자는 세포질에서 만들어져 mt 안으로 전자를 들여보내야 한다. 이 수송 방식에 따라 약 30~32ATP가 된다(전자가 FADH₂처럼 들어가면 약 30).</li>
+</ul>
+</details>
+<div class="exam"><b>시험 포인트</b>수업에서 쓴 계산 기준(NADH 3·FADH₂ 2 또는 2.5·1.5)을 먼저 확인한다. 산화적 인산화로 얻는 ATP는 25 + 3 = 28(교재 기준)이다.</div>
+</section>
+
+<!-- ============ ⑦ 다른 영양소 ============ -->
+<section class="view" id="v-step7">
+<div class="vh"><span class="n">7</span><h2>다른 영양소의 이용</h2><span class="loc">대사 연결</span></div>
+<p class="one">탄수화물 외의 영양소도 분해되어 해당과정이나 TCA cycle의 중간 물질로 들어가 같은 경로를 따른다.</p>
+<div class="dia"><svg id="g7" viewBox="0 0 360 380" role="group" aria-label="영양소별 진입 위치"></svg></div>
+<div class="cap"></div>
+<div class="stp"><button data-d="-1" type="button">◀ 이전</button><span class="cnt"></span><button data-d="1" type="button">다음 ▶</button></div>
+<h3>호흡률 (RQ) = 방출한 CO₂ ÷ 소비한 O₂</h3>
+<div class="tw"><table>
+<tr><th>영양소</th><th>RQ</th><th>계산</th></tr>
+<tr><td>탄수화물(포도당)</td><td><b>1.0</b></td><td>C₆H₁₂O₆ + 6O₂ → 6CO₂, 6/6</td></tr>
+<tr><td>지방</td><td><b>약 0.7</b></td><td>문제의 식 18/26 ≈ 0.69. 분자 안의 산소가 적고 수소가 많아 산화에 O₂가 더 필요하다.</td></tr>
+<tr><td>단백질</td><td><b>약 0.8</b></td><td>문제의 식 5/6 ≈ 0.83</td></tr>
+</table></div>
+</section>
+
+<!-- ============ 문제 체크 ============ -->
+<section class="view" id="v-check">
+<div class="card" style="margin-top:0">
+<h2>문제 풀 때 체크</h2>
+<ul>
+<li><b>위치를 물으면:</b> 해당과정 = 세포질, 피루브산 산화와 TCA = mt기질, 산화적 인산화 = mt내막(전자 전달계는 내막, H⁺가 쌓이는 곳은 막 사이 공간).</li>
+<li><b>개수를 물으면:</b> 포도당 1분자 기준인지 피루브산(아세틸 CoA) 1분자 기준인지 먼저 확인한다. TCA cycle은 한 바퀴와 포도당 1분자(두 바퀴)의 값이 다르다.</li>
+<li><b>반응 유형을 물으면:</b> 탈탄산은 CO₂ 방출, 탈수소는 NAD⁺나 FAD의 환원, 기질 수준 인산화는 ATP가 효소 반응에서 직접 생성.</li>
+<li><b>H⁺ 이동 방식:</b> 전자 전달계 복합체는 능동수송, ATP 합성효소는 촉진 확산.</li>
+<li><b>저해제나 약물이 나오면:</b> 어디를 막는지 → H⁺ 기울기에 미치는 영향 → ATP 합성과 O₂ 소비 변화 순서로 쓴다.</li>
+<li><b>NAD⁺ 재생이 나오면:</b> 호기 상태는 전자 전달계, 무산소 상태는 발효.</li>
+</ul>
+</div>
+</section>
+
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+
+/* ---------- 그림 도구 ---------- */
+function chip(cx,cy,w,t,c){return '<g class="'+c+'"><rect x="'+(cx-w/2)+'" y="'+(cy-9)+'" width="'+w+'" height="18" rx="9"/><text x="'+cx+'" y="'+(cy+3.8)+'" text-anchor="middle">'+t+'</text></g>';}
+function badge(x,y,n){return '<circle class="bd" cx="'+x+'" cy="'+y+'" r="10.5"/><text class="bt" x="'+x+'" y="'+(y+4)+'">'+n+'</text>';}
+function line(x1,y1,x2,y2,c,m){return '<line class="'+c+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"'+(m?' marker-end="url(#'+m+')"':'')+'/>';}
+function hit(x1,y1,x2,y2){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="transparent" stroke-width="30"/>';}
+function hs(k,inner,label){return '<g class="hs" data-k="'+k+'" tabindex="0" role="button" aria-label="'+label+'">'+inner+'</g>';}
+function carb(x,y,n){return '<circle class="cn" cx="'+x+'" cy="'+y+'" r="9"/><text class="cnn" x="'+x+'" y="'+(y+3.5)+'">'+n+'</text>';}
+
+/* ---------- 해당과정 ---------- */
+(function(){
+  var L=[['포도당',6],['포도당 6-인산',6],['과당 6-인산',6],['과당 1,6-2인산',6],['G3P',3]];
+  var R=[['1,3-BPG',3],['3-PG',3],['2-PG',3],['PEP',3],['피루브산',3]];
+  var Y=[96,168,240,312,384],PH=38,PW=124,cl=90,cr=270,s='';
+  s+='<rect x="6" y="14" width="168" height="408" rx="14" fill="var(--redb)"/><rect x="186" y="14" width="168" height="408" rx="14" fill="var(--okb)"/>';
+  s+='<text class="t" x="90" y="35" text-anchor="middle">에너지 투자기</text><text class="s" x="90" y="50" text-anchor="middle">1~5단계 · ATP 2분자 소비</text>';
+  s+='<text class="t" x="270" y="35" text-anchor="middle">에너지 회수기</text><text class="s" x="270" y="50" text-anchor="middle">6~10단계 · 분자 2개씩 진행</text>';
+  function pill(cx,y,name,n,st){return '<rect class="pill" x="'+(cx-PW/2)+'" y="'+(y-PH/2)+'" width="'+PW+'" height="'+PH+'" rx="12"'+(st?' style="stroke:'+st+';stroke-width:2.5"':'')+'/>'+carb(cx-PW/2+17,y,n)+'<text class="t" x="'+(cx-PW/2+32)+'" y="'+(y+4)+'" style="font-size:11.5px">'+name+'</text>';}
+  for(var i=0;i<5;i++){s+=pill(cl,Y[i],L[i][0],L[i][1],i===0?'#16a34a':null);}
+  for(var j=0;j<5;j++){s+=pill(cr,Y[4-j],R[j][0],R[j][1],j===4?'#ea580c':null);}
+  s+='<text class="s" x="12" y="'+(Y[0]-27)+'" style="font-size:9.5px">시작</text>';
+  var chipsL={1:['−ATP','cr'],3:['−ATP','cr'],4:['쪼갬','cx']};
+  for(var a=0;a<4;a++){
+    var y1=Y[a]+PH/2+1,y2=Y[a+1]-PH/2-5,mid=(y1+y2+4)/2,k=a+1;
+    var inner=hit(cl,y1,cl,y2)+line(cl,y1,cl,y2,'ag','mk')+badge(cl,mid,k);
+    if(chipsL[k]){inner+=chip(cl+40,mid,46,chipsL[k][0],chipsL[k][1]);}
+    s+=hs(k,inner,'해당과정 '+k+'단계');
+  }
+  s+=hs(5,'<circle class="shape" cx="'+(cl-PW/2+4)+'" cy="'+(Y[4]-PH/2-2)+'" r="1" fill="none"/>'+badge(cl-PW/2+6,Y[4]-PH/2-3,5)+chip(cl+34,Y[4]+PH/2+13,70,'DHAP → G3P','cx'),'해당과정 5단계');
+  s+=hs(6,hit(cl+PW/2,Y[4],cr-PW/2-2,Y[4])+line(cl+PW/2,Y[4],cr-PW/2-2,Y[4],'ag','mk')+badge(180,Y[4],6)+chip(180,Y[4]-24,44,'NADH','co'),'해당과정 6단계');
+  var chipsR={7:['+ATP','cg'],10:['+ATP','cg'],8:['','']};
+  for(var b=0;b<4;b++){
+    var ya=Y[4-b]-PH/2-1,yb=Y[3-b]+PH/2+5,midr=(ya+yb-4)/2,kk=7+b;
+    var in2=hit(cr,ya,cr,yb)+line(cr,ya,cr,yb,'ag','mk')+badge(cr,midr,kk);
+    if(chipsR[kk]&&chipsR[kk][0]){in2+=chip(cr-42,midr,46,chipsR[kk][0],chipsR[kk][1]);}
+    s+=hs(kk,in2,'해당과정 '+kk+'단계');
+  }
+  s+='<text class="s" x="270" y="'+(Y[0]-27)+'" text-anchor="middle" style="font-size:9.5px">끝 → 피루브산 2분자</text>';
+  $('#g1').innerHTML=s;
+})();
+var C1=[
+ {t:'1단계 · 포도당 → 포도당 6-인산',d:'ATP 1분자를 소비해 포도당에 인산기를 붙인다(hexokinase).'},
+ {t:'2단계 · 포도당 6-인산 → 과당 6-인산',d:'같은 원자로 구조만 바뀌는 이성질화이다. ATP나 NADH는 관여하지 않는다.'},
+ {t:'3단계 · 과당 6-인산 → 과당 1,6-2인산',d:'ATP 1분자를 소비해 두 번째 인산기를 붙인다(phosphofructokinase). 이 단계가 해당과정의 속도를 조절하는 핵심이다. 여기까지 투자한 ATP는 2분자이다.'},
+ {t:'4단계 · 과당 1,6-2인산 → G3P + DHAP',d:'6탄당 2인산이 3탄당 인산 2개로 쪼개진다(aldolase). C₆가 C₃ 2개로 나뉘는 단계이다.'},
+ {t:'5단계 · DHAP → G3P',d:'이성질화로 DHAP가 G3P가 된다. 그 결과 G3P가 2분자가 되고, 이후 6~10단계는 G3P 2분자에 대해 각각 일어난다.'},
+ {t:'6단계 · G3P → 1,3-BPG (탈수소)',d:'G3P가 산화되며 NAD⁺가 NADH로 환원되고 무기인산(Pi)이 붙는다(G3P dehydrogenase). 포도당 1분자당 NADH 2분자가 생긴다. 이 단계에 NAD⁺가 필요하다.'},
+ {t:'7단계 · 1,3-BPG → 3-PG (ATP 생성)',d:'기질에 붙은 인산기를 ADP에 옮겨 ATP를 만든다(기질 수준 인산화, phosphoglycerate kinase). G3P 2분자이므로 ATP 2분자이다.'},
+ {t:'8단계 · 3-PG → 2-PG',d:'인산기 위치만 옮겨 가는 반응이다(mutase).'},
+ {t:'9단계 · 2-PG → PEP',d:'물이 떨어져 나가며(enolase) 인산기가 ATP를 만들 수 있는 고에너지 상태가 된다.'},
+ {t:'10단계 · PEP → 피루브산 (ATP 생성)',d:'인산기를 ADP에 옮겨 ATP를 만든다(기질 수준 인산화, pyruvate kinase). 2분자이므로 ATP 2분자이다. 7번과 합쳐 ATP 4분자를 회수했고, 투자 2분자를 빼면 순 2ATP이다.'}
+];
+
+/* ---------- 피루브산 산화 ---------- */
+(function(){
+  var s='';
+  s+='<text class="s" x="180" y="14" text-anchor="middle">세포질 → mt기질로 수송</text>';
+  function row(y,xs,lbl,orange,extra){var o='';xs.forEach(function(x,i){o+='<circle cx="'+x+'" cy="'+y+'" r="13" fill="'+((i===0&&orange)?'#ea580c':'#1f7f8c')+'"/><text class="cnn" x="'+x+'" y="'+(y+4)+'" style="font-size:11px">C</text>';});return o+'<text class="t" x="170" y="'+(y+4)+'">'+lbl+'</text>'+(extra||'');}
+  s+=row(48,[44,76,108],'피루브산 (C₃)',true);
+  s+=hs(1,hit(76,64,76,118)+line(76,66,76,114,'ag','mk')+badge(76,92,1)+line(112,92,200,92,'ao','mko')+'<circle cx="228" cy="92" r="19" fill="#ffe0c7" stroke="#ea580c" stroke-width="1.5"/><text class="t" x="228" y="96" text-anchor="middle" style="font-size:11px">CO₂</text><text class="s" x="104" y="84" style="font-size:10px">탈탄산</text>','피루브산 산화 1단계');
+  s+=row(136,[44,76],'2탄소 분자');
+  s+=hs(2,hit(60,152,60,206)+line(60,154,60,202,'ag','mk')+badge(60,180,2)+chip(150,180,100,'NAD⁺ → NADH','co')+'<text class="s" x="206" y="184" style="font-size:10px">탈수소(산화)</text>','피루브산 산화 2단계');
+  s+=row(224,[44,76],'산화된 아세틸기');
+  s+=hs(3,hit(60,240,60,294)+line(60,242,60,290,'ag','mk')+badge(60,268,3)+chip(140,268,80,'+ CoA','cb')+'<text class="s" x="190" y="272" style="font-size:10px">CoA 결합</text>','피루브산 산화 3단계');
+  s+='<circle cx="44" cy="312" r="13" fill="#1f7f8c"/><text class="cnn" x="44" y="316" style="font-size:11px">C</text><circle cx="76" cy="312" r="13" fill="#1f7f8c"/><text class="cnn" x="76" y="316" style="font-size:11px">C</text>';
+  s+='<rect x="96" y="298" width="46" height="28" rx="8" fill="#d6e6fb" stroke="#3b82f6" stroke-width="1.5"/><text class="t" x="119" y="316" text-anchor="middle" style="font-size:11px">CoA</text>';
+  s+='<text class="t" x="154" y="316">아세틸 CoA (C₂)</text>';
+  s+=line(110,332,110,362,'ag','mk')+'<text class="t" x="120" y="376" style="fill:var(--red)">→ TCA cycle로</text>';
+  $('#g2').innerHTML=s;
+})();
+var C2=[
+ {t:'1단계 · 탈탄산',d:'피루브산의 카복실기가 CO₂로 떨어져 나간다. 3탄소 분자가 2탄소 분자가 된다. 이 반응은 피루브산 탈수소효소 복합체가 맡는다.'},
+ {t:'2단계 · 탈수소(산화)',d:'남은 2탄소 분자가 산화되고, 떼어낸 전자와 H⁺가 NAD⁺에 전달되어 NADH가 된다.'},
+ {t:'3단계 · CoA 결합',d:'산화된 아세틸기에 조효소 A(CoA)가 결합해 아세틸 CoA가 된다. 아세틸 CoA는 TCA cycle로 들어간다.'}
+];
+
+/* ---------- TCA ---------- */
+(function(){
+  var cx=170,cy=222,R=95,N=[['옥살로아세트산',4],['시트르산',6],['이소시트르산',6],['α-케토글루타르산',5],['숙시닐 CoA',4],['숙신산',4],['푸마르산',4],['말산',4]];
+  function P(a,r){var t=a*Math.PI/180;return [cx+r*Math.cos(t),cy+r*Math.sin(t)];}
+  var s='';
+  var tags={3:['CO₂ · NADH','co',64,55],4:['CO₂ · NADH','co',58,55],5:['ATP','cy',34,66],6:['FADH₂','cp',48,55],7:['+ H₂O','cb',50,55],8:['NADH','co',44,55]};
+  for(var k=1;k<=8;k++){
+    var a0=-90+45*(k-1),a1=a0+45,p0=P(a0+14,R),p1=P(a1-14,R),pm=P(a0+22.5,R);
+    var inner='<path d="M'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+' A'+R+' '+R+' 0 0 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+'" class="ag" marker-end="url(#mk)"/>';
+    inner+='<path d="M'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+' A'+R+' '+R+' 0 0 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+'" fill="none" stroke="transparent" stroke-width="30"/>';
+    inner+=badge(pm[0].toFixed(1),pm[1].toFixed(1),k);
+    if(tags[k]){var tg=tags[k],pt=P(a0+22.5,tg[3]);inner+=chip(pt[0],pt[1],tg[2],tg[0],tg[1]);}
+    if(k===1){var pa=P(-67.5,R+13);inner+=line(246,84,pa[0]+2,pa[1]-4,'agr','mkg')+chip(272,68,92,'아세틸 CoA (C₂)','cg');}
+    s+=hs(k,inner,'TCA cycle '+k+'단계');
+  }
+  N.forEach(function(nm,i){
+    var a=-90+45*i,p=P(a,R),c=Math.cos(a*Math.PI/180),sn=Math.sin(a*Math.PI/180);
+    s+='<circle class="pill" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="17" style="stroke:var(--red);stroke-width:1.8"/><text class="t" x="'+p[0].toFixed(1)+'" y="'+(p[1]+4).toFixed(1)+'" text-anchor="middle" style="font-size:11px">C'+nm[1]+'</text>';
+    var lp=P(a,R+25),anc=c>0.3?'start':(c<-0.3?'end':'middle'),ly=lp[1]+(sn>0.5?8:(sn<-0.5?0:4));
+    s+='<text class="t" x="'+lp[0].toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+anc+'" style="font-size:10.5px">'+nm[0]+'</text>';
+  });
+  $('#g3').innerHTML=s;
+})();
+var C3=[
+ {t:'1단계 · 시트르산 생성',d:'아세틸 CoA(C₂)가 옥살로아세트산(C₄)과 결합해 시트르산(C₆)이 된다. CoA는 떨어져 나간다.'},
+ {t:'2단계 · 이소시트르산',d:'시트르산이 이소시트르산으로 이성질화된다.'},
+ {t:'3단계 · 이소시트르산 → α-케토글루타르산',d:'CO₂가 한 분자 나가고 NAD⁺가 NADH로 환원된다. C₆가 C₅가 된다.'},
+ {t:'4단계 · α-케토글루타르산 → 숙시닐 CoA',d:'CO₂가 한 분자 더 나가고 NADH가 생긴다. C₅가 C₄가 된다. 피루브산 산화와 같은 유형(탈탄산, 탈수소, CoA 결합)의 반응이다.'},
+ {t:'5단계 · 숙시닐 CoA → 숙신산',d:'ATP 1분자가 생성된다(기질 수준 인산화).'},
+ {t:'6단계 · 숙신산 → 푸마르산',d:'FAD가 FADH₂로 환원된다. FADH₂가 만들어지는 유일한 단계이다.'},
+ {t:'7단계 · 푸마르산 → 말산',d:'물이 첨가된다.'},
+ {t:'8단계 · 말산 → 옥살로아세트산',d:'NAD⁺가 NADH로 환원되며 옥살로아세트산이 재생된다. 회로가 처음으로 돌아가 다음 아세틸 CoA를 받는다.'}
+];
+
+/* ---------- 전자 전달계 ---------- */
+(function(){
+  var s='';
+  s+='<text class="s" x="8" y="14">막 사이 공간 (H⁺ 많음 · pH 낮음)</text>';
+  s+='<rect class="mito" x="0" y="128" width="360" height="62"/>';
+  s+='<text class="s" x="8" y="322">기질 (H⁺ 적음 · pH 높음)</text>';
+  s+=hs(7,'<rect class="shape" x="64" y="22" width="232" height="26" rx="13" fill="var(--okb)" stroke="var(--line)" stroke-width="1.5"/><text class="t" x="180" y="39" text-anchor="middle" style="font-size:11px">H⁺ 농도 기울기 (양성자 구동력)</text>','H⁺ 농도 기울기');
+  s+='<g class="fl" style="stroke:#8a8f8b;stroke-width:2;fill:none"><path d="M60 158H125" marker-end="url(#mk)"/><path d="M116 176L128 168" marker-end="url(#mk)"/><path d="M149 158H159" marker-end="url(#mk)"/><path d="M200 116L221 102" marker-end="url(#mk)"/><path d="M243 102L258 114" marker-end="url(#mk)"/><path d="M35 258V204" marker-end="url(#mk)"/><path d="M95 258V204" marker-end="url(#mk)"/><path d="M262 258V204" marker-end="url(#mk)"/></g>';
+  s+='<g class="fl" style="stroke:#ea580c;stroke-width:2.5;fill:none"><path d="M30 112V62" marker-end="url(#mko)"/><path d="M190 112V62" marker-end="url(#mko)"/><path d="M272 112V62" marker-end="url(#mko)"/></g>';
+  s+='<text class="t" x="38" y="86" style="fill:#ea580c">H⁺</text><text class="t" x="198" y="86" style="fill:#ea580c">H⁺</text><text class="t" x="280" y="86" style="fill:#ea580c">H⁺</text>';
+  s+='<g class="syn"><path class="fl" d="M328 62V112" style="stroke:#16a34a;stroke-width:2.5;fill:none" marker-end="url(#mkg)"/></g><text class="t" x="338" y="86" style="fill:#16a34a">H⁺</text>';
+  s+='<g class="leak"><path class="fl" d="M126 62V232" style="stroke:#ea580c;stroke-width:2.5;fill:none" marker-end="url(#mko)"/><text class="t" x="132" y="226" style="fill:#ea580c;font-size:11px">H⁺ 누출</text></g>';
+  function cmp(k,x,w,lab,sub){return hs(k,'<rect class="shape cx2" x="'+x+'" y="114" width="'+w+'" height="90" rx="10"/><text class="tw2" x="'+(x+w/2)+'" y="165" text-anchor="middle">'+lab+'</text>'+(sub||''),lab);}
+  s+=cmp(1,6,58,'복합체 I');
+  s+=cmp(2,74,44,'II');
+  s+=hs(3,'<circle class="shape cx3" cx="138" cy="158" r="12"/><text class="tw2" x="138" y="162" text-anchor="middle" style="font-size:11px">Q</text>','Q');
+  s+=cmp(4,160,52,'III');
+  s+=hs(5,'<circle class="shape cx3" cx="232" cy="92" r="14"/><text class="tw2" x="232" y="96" text-anchor="middle" style="font-size:10px">cyt c</text>','cyt c');
+  s+=cmp(6,236,52,'IV');
+  s+=hs(8,'<rect class="shape cx2" x="304" y="114" width="50" height="90" rx="10"/><text class="tw2" x="329" y="156" text-anchor="middle">F₀</text><circle class="shape cx2" cx="329" cy="232" r="22"/><text class="tw2" x="329" y="236" text-anchor="middle">F₁</text>','ATP 합성효소');
+  s+='<text class="t" x="356" y="270" text-anchor="end" style="font-size:10.5px">ATP 합성효소</text><text class="s" x="356" y="285" text-anchor="end">ADP + Pi</text><text class="s" x="356" y="298" text-anchor="end">→ ATP</text>';
+  s+='<text class="t" x="35" y="276" text-anchor="middle" style="font-size:11px">NADH</text><text class="s" x="35" y="290" text-anchor="middle">→ NAD⁺</text>';
+  s+='<text class="t" x="95" y="276" text-anchor="middle" style="font-size:11px">FADH₂</text><text class="s" x="95" y="290" text-anchor="middle">→ FAD</text>';
+  s+='<text class="t" x="262" y="276" text-anchor="middle" style="font-size:11px">O₂ + H⁺</text><text class="s" x="262" y="290" text-anchor="middle">→ H₂O</text>';
+  s+='<text class="x-iv" x="262" y="176" text-anchor="middle" style="font:900 34px var(--font);fill:#dc2626">✕</text>';
+  s+='<text class="x-f0" x="329" y="166" text-anchor="middle" style="font:900 34px var(--font);fill:#dc2626">✕</text>';
+  $('#etc').innerHTML=s;
+})();
+var C4=[
+ {t:'복합체 I · NADH 산화',d:'NADH가 전자를 내놓아 NAD⁺가 된다. 전자는 Q로 전달되고, 이때 방출되는 에너지로 H⁺를 기질에서 막 사이 공간으로 능동수송한다.'},
+ {t:'복합체 II · FADH₂ 산화',d:'FADH₂가 전자를 내놓아 FAD가 된다. 전자는 Q로 전달된다. 복합체 I을 거치지 않으므로 H⁺를 퍼내는 곳이 NADH보다 한 곳 적다. 복합체 II 자체는 H⁺를 퍼내지 않는다.'},
+ {t:'Q (유비퀴논)',d:'내막 안에서 움직이는 작은 분자이다. 복합체 I과 II에서 받은 전자를 복합체 III으로 나른다.'},
+ {t:'복합체 III',d:'Q의 전자를 받아 cyt c로 전달하고, 이때 방출되는 에너지로 H⁺를 막 사이 공간으로 퍼낸다.'},
+ {t:'cyt c (사이토크롬 c)',d:'막 사이 공간 쪽에서 움직이는 단백질이다. III의 전자를 IV로 한 개씩 나른다. heme기의 Fe가 Fe²⁺와 Fe³⁺ 사이에서 산화·환원되며 전자를 전달한다.'},
+ {t:'복합체 IV · 최종 전자 수용체 O₂',d:'전자를 O₂에 전달하고, 기질의 H⁺와 결합해 H₂O가 된다. 여기서도 H⁺를 막 사이 공간으로 퍼낸다.'},
+ {t:'H⁺ 농도 기울기',d:'복합체 I, III, IV가 H⁺를 퍼내 막 사이 공간의 H⁺ 농도가 기질보다 높아진다. 내막은 H⁺를 거의 통과시키지 않아 이 기울기(양성자 구동력)가 유지된다.'},
+ {t:'ATP 합성효소 · 화학삼투',d:'H⁺가 농도 기울기를 따라 F₀ 통로를 지나 기질로 돌아온다(촉진 확산). 이때 F₁이 ADP + Pi로 ATP를 합성한다. 기울기 에너지로 ATP를 만드는 이 과정을 화학삼투라 한다.'}
+];
+var STATES={
+ normal:{rows:[['전자 전달','정상'],['H⁺ 기울기','형성'],['ATP 합성','정상'],['O₂ 소비','정상']],note:'전자 전달, H⁺ 펌프, ATP 합성이 모두 연결되어 진행된다.'},
+ kcn:{rows:[['전자 전달','<span class="dn">중단</span> (복합체 IV 차단)'],['H⁺ 기울기','<span class="dn">형성 안 됨</span>'],['ATP 합성','<span class="dn">크게 감소</span>'],['O₂ 소비','<span class="dn">감소</span>']],note:'복합체 IV가 막히면 전자가 O₂로 가지 못해 전자 흐름 전체가 멈춘다. 그 결과 H⁺ 펌프도 멈추고 ATP 합성이 감소한다.'},
+ oligo:{rows:[['전자 전달','<span class="dn">느려짐</span>'],['H⁺ 기울기','<span class="up">매우 커짐</span> (돌아오지 못함)'],['ATP 합성','<span class="dn">감소</span> (F₀ 차단)'],['O₂ 소비','<span class="dn">감소</span>']],note:'ATP 합성효소의 F₀가 막히면 H⁺가 기질로 돌아오지 못해 기울기가 커지고, 펌프가 어려워져 전자 전달과 O₂ 소비도 줄어든다.'},
+ unc:{rows:[['전자 전달','<span class="up">빨라짐</span>'],['H⁺ 기울기','<span class="dn">소실</span> (내막으로 누출)'],['ATP 합성','<span class="dn">크게 감소</span>'],['O₂ 소비','<span class="up">증가</span>']],note:'짝풀림제가 H⁺를 새게 하면 기울기가 사라져 ATP 합성은 줄지만, 펌프에 걸림이 없어 전자 전달과 O₂ 소비는 늘고 에너지는 열로 방출된다. 세포는 부족한 ATP를 채우려고 포도당과 지방을 더 분해한다.'}
+};
+function setState(k){
+  $('#etc').setAttribute('data-st',k);
+  $$('#stseg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-st')===k);});
+  var r=STATES[k],h='';r.rows.forEach(function(x){h+='<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>';});
+  $('#stres').innerHTML=h;$('#stnote').textContent=r.note;
+}
+$$('#stseg button').forEach(function(b){b.addEventListener('click',function(){setState(b.getAttribute('data-st'));});});
+setState('normal');
+
+/* ---------- 발효 ---------- */
+(function(){
+  var s='';
+  s+=hs(1,'<rect class="shape" x="80" y="10" width="200" height="56" rx="12" fill="#1f7f8c"/><text class="tw2" x="180" y="33" text-anchor="middle">해당과정 (세포질)</text><text class="sw" x="180" y="51" text-anchor="middle">포도당 → 피루브산 2 · NADH 2</text>','해당과정');
+  s+=line(180,66,180,92,'ag','mk');
+  s+='<rect class="pill" x="110" y="94" width="140" height="28" rx="14"/><text class="t" x="180" y="112" text-anchor="middle" style="font-size:11.5px">피루브산 + NADH</text>';
+  s+=line(160,122,70,172,'ag','mk')+line(180,122,180,172,'ag','mk')+line(200,122,290,172,'ag','mk');
+  s+=chip(104,146,52,'O₂ 있음','cg')+chip(180,148,52,'O₂ 없음','cx')+chip(256,146,52,'O₂ 없음','cx');
+  function col(k,x,st,tt,lines,foot){
+    var o='<rect class="shape pill" x="'+x+'" y="176" width="112" height="152" rx="12" style="stroke:'+st+';stroke-width:2"/><text class="t" x="'+(x+56)+'" y="197" text-anchor="middle">'+tt+'</text>';
+    lines.forEach(function(l,i){o+='<text class="s" x="'+(x+56)+'" y="'+(216+i*16)+'" text-anchor="middle" style="font-size:10.5px;fill:var(--ink)">'+l+'</text>';});
+    o+='<text class="t" x="'+(x+56)+'" y="318" text-anchor="middle" style="font-size:11px;fill:var(--red)">'+foot+'</text>';
+    return hs(k,o,tt);
+  }
+  s+=col(2,6,'#16a34a','호기 호흡',['TCA cycle +','전자 전달계에서','NADH → NAD⁺','O₂가 전자를','받아 H₂O 생성'],'ATP 약 30~32');
+  s+=col(3,124,'#ea580c','젖산 발효',['피루브산','+ NADH','↓','젖산','+ NAD⁺'],'CO₂ 방출 없음');
+  s+=col(4,242,'#ea580c','알코올 발효',['피루브산 →','아세트알데하이드','+ CO₂','↓ + NADH','에탄올 + NAD⁺'],'CO₂ 방출');
+  s+=hs(5,'<path d="M62 328V352H350V38H284" fill="none" stroke="transparent" stroke-width="26"/><path class="ao" d="M62 328V352H350V38H284" stroke-dasharray="5 4" marker-end="url(#mko)"/><path class="ao" d="M180 328V352" stroke-dasharray="5 4"/><path class="ao" d="M298 328V352" stroke-dasharray="5 4"/>'+badge(350,196,5)+chip(206,352,170,'NAD⁺ 재생 → 해당과정 계속','co'),'NAD⁺ 재생');
+  s+='<text class="s" x="180" y="392" text-anchor="middle">발효는 ATP를 더 만드는 것이 아니라 NAD⁺를 재생한다</text>';
+  $('#g5').innerHTML=s;
+})();
+var C5=[
+ {t:'해당과정 · NAD⁺가 필요하다',d:'해당과정 6단계(G3P → 1,3-BPG)는 NAD⁺를 NADH로 바꾸며 진행된다. NAD⁺가 계속 재생되어야 해당과정이 이어지고, 해당과정에서 순 2ATP를 얻는다.'},
+ {t:'O₂ 있음 · 호기 호흡',d:'피루브산이 mt에서 아세틸 CoA가 되어 TCA cycle로 들어가고, NADH는 전자 전달계에서 산화되어 NAD⁺가 재생된다. 최종 전자 수용체는 O₂이고 ATP를 약 30~32분자 얻는다.'},
+ {t:'O₂ 없음 · 젖산 발효',d:'피루브산이 NADH의 전자를 받아 젖산이 되고 NAD⁺가 재생된다. CO₂는 나오지 않는다. 격렬한 운동 중인 근육과 일부 세균에서 일어난다.'},
+ {t:'O₂ 없음 · 알코올 발효',d:'피루브산에서 CO₂가 떨어져 아세트알데하이드가 되고(pyruvate decarboxylase), 아세트알데하이드가 NADH의 전자를 받아 에탄올이 되며 NAD⁺가 재생된다(alcohol dehydrogenase). 효모에서 일어난다.'},
+ {t:'NAD⁺ 재생 → 해당과정 계속',d:'세 경로 모두 NADH가 NAD⁺로 되돌아가야 해당과정이 이어진다는 점이 공통이다. O₂가 없을 때는 호기 호흡의 전자 전달계가 멈추므로 발효가 이 역할을 대신한다.'}
+];
+
+/* ---------- 다른 영양소 ---------- */
+(function(){
+  var s='';
+  var chain=[['해당과정',30,'#1f7f8c'],['피루브산',100,'#2a8f9a'],['아세틸 CoA',170,'#b4491f'],['TCA cycle',250,'#a11f1f'],['전자 전달계',320,'#4b3a8f']];
+  chain.forEach(function(c){s+='<rect x="252" y="'+c[1]+'" width="96" height="34" rx="10" fill="'+c[2]+'"/><text class="tw2" x="300" y="'+(c[1]+21)+'" text-anchor="middle" style="font-size:11.5px">'+c[0]+'</text>';});
+  s+=line(300,64,300,98,'ag','mk')+line(300,134,300,168,'ag','mk')+line(300,204,300,248,'ag','mk')+line(300,284,300,318,'ag','mk');
+  s+='<text class="s" x="292" y="306" text-anchor="end" style="font-size:9.5px">NADH, FADH₂</text>';
+  s+=hs(1,'<rect class="shape pill" x="6" y="30" width="80" height="34" rx="10"/><text class="t" x="46" y="51" text-anchor="middle" style="font-size:11.5px">탄수화물</text>'+line(86,47,108,47,'ag','mk')+'<rect class="shape pill" x="110" y="30" width="80" height="34" rx="10"/><text class="t" x="150" y="51" text-anchor="middle" style="font-size:11.5px">포도당</text>'+line(190,47,250,47,'ag','mk')+hit(190,47,250,47),'탄수화물');
+  s+=hs(2,'<rect class="shape pill" x="6" y="122" width="80" height="34" rx="10"/><text class="t" x="46" y="143" text-anchor="middle" style="font-size:11.5px">지방</text>'+line(86,132,108,112,'ag','mk')+'<rect class="shape pill" x="110" y="96" width="80" height="34" rx="10"/><text class="t" x="150" y="117" text-anchor="middle" style="font-size:11.5px">글리세롤</text>'+line(190,108,252,52,'ag','mk')+'<text class="s" x="214" y="88" style="font-size:10px">G3P로</text>','지방 글리세롤');
+  s+=hs(3,line(86,148,108,180,'ag','mk')+'<rect class="shape pill" x="110" y="166" width="80" height="34" rx="10"/><text class="t" x="150" y="187" text-anchor="middle" style="font-size:11.5px">지방산</text>'+line(190,184,250,186,'ag','mk')+'<text class="s" x="192" y="174" style="font-size:10px">β산화</text>','지방 지방산');
+  s+=hs(4,'<rect class="shape pill" x="6" y="270" width="80" height="34" rx="10"/><text class="t" x="46" y="291" text-anchor="middle" style="font-size:11.5px">단백질</text>'+line(86,287,108,287,'ag','mk')+'<rect class="shape pill" x="110" y="270" width="80" height="34" rx="10"/><text class="t" x="150" y="291" text-anchor="middle" style="font-size:11.5px">아미노산</text>'+line(190,282,250,268,'ag','mk')+'<text class="s" x="112" y="324" style="font-size:10px">아미노기 제거 후</text><text class="s" x="112" y="338" style="font-size:10px">피루브산·아세틸 CoA·</text><text class="s" x="112" y="352" style="font-size:10px">TCA 중간체로 진입</text>','단백질');
+  $('#g7').innerHTML=s;
+})();
+var C7=[
+ {t:'탄수화물',d:'포도당으로 분해되어 해당과정으로 들어간다.'},
+ {t:'지방 → 글리세롤',d:'글리세롤은 G3P로 전환되어 해당과정 중간으로 들어간다.'},
+ {t:'지방 → 지방산',d:'지방산은 β산화로 아세틸 CoA로 분해되어 TCA cycle로 간다. 이 과정에서도 NADH와 FADH₂가 생성된다.'},
+ {t:'단백질 → 아미노산',d:'아미노산은 아미노기가 제거된 뒤 탄소 골격이 피루브산, 아세틸 CoA, TCA cycle 중간체 중 하나로 들어간다.'}
+];
+
+/* ---------- 단계 엔진 ---------- */
+var HINT='<span class="ph">그림의 번호나 부분을 눌러 보세요. 아래 버튼으로 차례대로 볼 수도 있어요.</span>';
+function engine(view,items){
+  var v=$(view),cap=$('.cap',v),cnt=$('.stp .cnt',v),cur=0;
+  function sel(k){
+    cur=k;
+    $$('[data-k]',v).forEach(function(e){e.classList.toggle('sel',+e.getAttribute('data-k')===k);});
+    cap.innerHTML=k?'<b>'+items[k-1].t+'</b>'+items[k-1].d:HINT;
+    cnt.textContent=(k||'–')+' / '+items.length;
+  }
+  v.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-k]');if(t){sel(+t.getAttribute('data-k'));}});
+  v.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){var t=e.target.closest&&e.target.closest('[data-k]');if(t){e.preventDefault();sel(+t.getAttribute('data-k'));}}});
+  $$('.stp button',v).forEach(function(b){b.addEventListener('click',function(){var d=+b.getAttribute('data-d'),n=items.length;var k=cur+d;if(k<1){k=n;}if(k>n){k=1;}sel(k);});});
+  v._reset=function(){sel(0);};sel(0);
+}
+engine('#v-step1',C1);engine('#v-step2',C2);engine('#v-step3',C3);engine('#v-step4',C4);engine('#v-step5',C5);engine('#v-step7',C7);
+
+/* ---------- ATP 계산 ---------- */
+var atpM=1;
+function drawAtp(){
+  var nm=atpM===1?2.5:3,fm=atpM===1?1.5:2,N=10,F=2,D=4;
+  var a=N*nm,b=F*fm,tot=D+a+b;
+  function ch(t,c){return '<span class="'+c+'" style="padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;margin:0 4px 4px 0;display:inline-block;white-space:nowrap">'+t+'</span>';}
+  var h='<div class="tw"><table><tr><th>단계</th><th>NADH</th><th>FADH₂</th><th>직접 ATP</th></tr>'+
+   '<tr><td>① 해당과정</td><td>'+ch('NADH × 2','l-o')+'</td><td>–</td><td>'+ch('ATP 2','l-y')+'</td></tr>'+
+   '<tr><td>② 피루브산 산화</td><td>'+ch('NADH × 2','l-o')+'</td><td>–</td><td>–</td></tr>'+
+   '<tr><td>③ TCA cycle</td><td>'+ch('NADH × 6','l-o')+'</td><td>'+ch('FADH₂ × 2','l-p')+'</td><td>'+ch('ATP 2','l-y')+'</td></tr>'+
+   '<tr><td><b>합계</b></td><td><b>10</b></td><td><b>2</b></td><td><b>4</b></td></tr></table></div>';
+  h+='<h3>계산</h3><p><b>NADH 10 × '+nm+' = '+a+'</b>, <b>FADH₂ 2 × '+fm+' = '+b+'</b>, 직접 ATP <b>4</b></p>';
+  h+='<div class="bar"><div class="y" style="width:'+(D/tot*100).toFixed(1)+'%">직접 '+D+'</div><div class="o" style="width:'+(a/tot*100).toFixed(1)+'%">NADH '+a+'</div><div class="p" style="width:'+(b/tot*100).toFixed(1)+'%">'+b+'</div></div>';
+  h+='<p style="font-size:17px;font-weight:800;text-align:center;margin:6px 0">'+a+' + '+b+' + '+D+' = <span style="color:var(--red)">'+tot+' ATP</span></p>';
+  h+='<p style="font-size:13px;color:var(--mute)">산화적 인산화로 얻는 ATP: '+a+' + '+b+' = '+(a+b)+'. 해당과정의 NADH 2분자가 FADH₂처럼 mt로 들어가면 교재 기준으로 약 30ATP이다.</p>';
+  $('#atpbox').innerHTML=h;
+}
+$$('#atpseg button').forEach(function(b){b.addEventListener('click',function(){atpM=+b.getAttribute('data-m');$$('#atpseg button').forEach(function(x){x.classList.toggle('on',x===b);});drawAtp();});});
+drawAtp();
+
+$$('#map .b1').forEach(function(e){e.classList.add('pulse');});
+
+/* ---------- 화면 전환 ---------- */
+var NAMES=['map','step1','step2','step3','step4','step5','step6','step7','check'];
+var TITLE={step1:'① 해당과정',step2:'② 피루브산 산화',step3:'③ TCA cycle',step4:'④ 산화적 인산화',step5:'⑤ 발효',step6:'⑥ ATP 계산',step7:'⑦ 다른 영양소',check:'문제 풀 때 체크'};
+var cur='map',lastX=null,lastY=null;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.addEventListener('pointerdown',function(e){lastX=e.clientX;lastY=e.clientY;},true);
+function route(name,fromHash){
+  if(NAMES.indexOf(name)<0){name='map';}
+  var prev=cur,pv=$('#v-'+prev),nv=$('#v-'+name);
+  if(pv){pv.classList.remove('on','zin','zout');}
+  nv.classList.add('on');
+  window.scrollTo(0,0);
+  if(!reduce&&prev!==name){
+    var r=nv.getBoundingClientRect(),ox=(lastX!==null?lastX:r.left+r.width/2)-r.left,oy=(lastY!==null?lastY:140)-r.top;
+    if(name==='map'){nv.style.transformOrigin='50% 40%';}else{nv.style.transformOrigin=ox+'px '+oy+'px';}
+    void nv.offsetWidth;
+    nv.classList.add(name==='map'?'zout':'zin');
+  }
+  cur=name;
+  if(nv._reset){nv._reset();}
+  var back=$('#back'),pr=$('#prev'),nx=$('#next'),cr=$('#crumb');
+  if(name==='map'){back.classList.add('hide');pr.classList.add('hide');nx.classList.add('hide');cr.textContent='큰 그림';}
+  else{
+    back.classList.remove('hide');cr.innerHTML='<a id="crl">큰 그림</a> › '+TITLE[name];
+    var i=NAMES.indexOf(name);
+    if(name==='check'){pr.classList.add('hide');nx.classList.add('hide');}
+    else{pr.classList.remove('hide');nx.classList.remove('hide');pr.disabled=(i<=1);nx.disabled=(i>=7);}
+  }
+  if(!fromHash){try{if(location.hash!=='#'+name){location.hash=name;}}catch(_){}}
+}
+function go(name){route(name,false);}
+document.addEventListener('click',function(e){
+  var g=e.target.closest&&e.target.closest('[data-go]');
+  if(g){go(g.getAttribute('data-go'));return;}
+  if(e.target.id==='crl'){go('map');}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Enter'||e.key===' '){var g=e.target.closest&&e.target.closest('[data-go]');if(g&&g.tagName!=='BUTTON'){e.preventDefault();go(g.getAttribute('data-go'));}}
+});
+$('#back').addEventListener('click',function(){go('map');});
+$('#prev').addEventListener('click',function(){var i=NAMES.indexOf(cur);if(i>1){go(NAMES[i-1]);}});
+$('#next').addEventListener('click',function(){var i=NAMES.indexOf(cur);if(i<7){go(NAMES[i+1]);}});
+window.addEventListener('hashchange',function(){var n=(location.hash||'').slice(1);if(n&&n!==cur){route(n,true);}});
+(function(){var n=(location.hash||'').slice(1);if(n&&NAMES.indexOf(n)>0){route(n,true);}})();
+})();
+</script>
+</body>
+</html>
