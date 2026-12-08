@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>12장 세포 주기 이해하기 · 주하연 공부방</title>
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#3B6AA3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="bio-study.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a8f8b"/></marker>
+<marker id="mko" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
+<marker id="mkg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker>
+</defs></svg>
+
+<div class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">← 주하연 공부방</a></p>
+<h1><span class="tag">생명</span>12장 <span>세포 주기 이해하기</span></h1>
+<p class="psub">간기 · 유사분열 · 방추체 · 주기 조절 · 그림에서 단계를 눌러 안으로 들어가 보세요</p>
+<nav class="chnav" aria-label="단원"><a href="respiration.html">10장 세포호흡</a><a href="photosynthesis.html">11장 광합성</a><a href="cellcycle.html" aria-current="page">12장 세포 주기</a></nav>
+</div></div>
+
+<header id="bar"><div class="in">
+<button id="back" class="hide" aria-label="큰 그림으로">←</button>
+<div id="crumb">큰 그림</div>
+<button id="prev" class="hide" aria-label="이전 단계">‹</button><button id="next" class="hide" aria-label="다음 단계">›</button>
+</div></header>
+<main id="app">
+<section class="view on" id="v-map">
+<div class="card" style="margin-top:8px">
+<p class="one" style="margin-top:0">세포 주기는 간기(G1 · S · G2)와 분열기(M기)로 이루어진다. 간기에 DNA를 복제하고, M기에 염색체와 세포질을 둘로 나누어 유전적으로 같은 딸세포 2개를 만든다.</p>
+<style>
+#map .m-s{font:700 13px 'Noto Sans KR',sans-serif;fill:#2B3548}
+#map .m-b{font:800 20px 'Noto Sans KR',sans-serif;fill:#fff;text-anchor:middle}
+#map .m-w{font:500 12.5px 'Noto Sans KR',sans-serif;fill:#fff;opacity:1;text-anchor:middle}
+#map .m-c{font:900 15px 'Noto Sans KR',sans-serif;fill:var(--ink);text-anchor:middle}
+#map .m-g{stroke:#8a8f8b;stroke-width:2;fill:none}
+#map .a1{fill:#3B6AA3}#map .a2{fill:#4F6D96}#map .a3{fill:#14213A}#map .a4{fill:#A5271D}
+#map g[class^=c] rect{stroke-width:1}
+#map g[class^=c] text{font:700 12px 'Noto Sans KR',sans-serif}
+#map .cg rect{fill:#cdeedb;stroke:#16a34a}#map .cg text{fill:#14532d}
+#map .cx rect{fill:#e5e7e3;stroke:#8a8f8b}#map .cx text{fill:#333}
+#map .hit{cursor:pointer;outline:none}
+#map .hit:hover .shape{filter:brightness(1.12)}
+#map .hit:focus-visible .shape{stroke:var(--ink);stroke-width:4}
+</style>
+<svg id="map" viewBox="0 0 360 380" role="group" aria-label="세포 주기 큰 그림. 단계를 누르면 세부 내용이 열린다" style="width:100%;max-width:520px;height:auto;display:block;margin:10px auto 0"></svg>
+<p class="hint">G1 · S · G2 조각을 누르면 간기, M 조각을 누르면 분열기 안으로 들어가요. 예시 세포는 2n = 6이에요.</p>
+<div class="more"><button data-go="step3" type="button">③ 방추체</button><button data-go="step4" type="button">④ 세포질 분열</button><button data-go="step5" type="button">⑤ 주기 조절</button><button data-go="step6" type="button">⑥ 원핵생물 이분법</button><button data-go="check" type="button">문제 풀 때 체크</button></div>
+</div>
+<div class="card">
+<h2>기본 원리와 요약표</h2>
+<h3>핵심 원리 3가지</h3>
+<ol>
+<li><b>DNA 복제는 S기에 한 번.</b> 복제된 DNA는 자매염색분체 2개가 동원체에서 붙은 염색체 1개로 존재한다. 염색체 수는 그대로이고 DNA 양만 2배가 된다.</li>
+<li><b>분열기는 염색체 분배와 세포질 분열.</b> 유사분열(핵 분열)에서 자매염색분체가 갈라져 두 핵으로 나뉘고, 세포질 분열에서 세포가 둘로 나뉜다.</li>
+<li><b>주기는 조절된다.</b> 사이클린과 Cdk가 만드는 MPF 같은 신호와 체크포인트가 세포가 다음 단계로 넘어갈지 결정한다.</li>
+</ol>
+<div class="tw"><table>
+<tr><th></th><th>간기</th><th>M기</th></tr>
+<tr><td>구성</td><td>G1, S, G2 (주기의 대부분)</td><td>유사분열 + 세포질 분열</td></tr>
+<tr><td>DNA</td><td>S기에 복제</td><td>복제된 염색체를 분배</td></tr>
+<tr><td>염색체 모양</td><td>염색사(풀어져 있음)</td><td>응축되어 보임</td></tr>
+<tr><td>결과</td><td>DNA 2배, 세포 성장</td><td>딸세포 2개 (2n 유지)</td></tr>
+</table></div>
+<details><summary>용어 정리</summary>
+<ul>
+<li><b>염색분체:</b> 복제된 염색체를 이루는 DNA 한 가닥 덩어리. 붙어 있는 두 개를 자매염색분체라 한다.</li>
+<li><b>동원체(centromere):</b> 자매염색분체가 붙어 있는 부위. 이곳에 동원체 단백질 복합체인 키네토코어(kinetochore)가 만들어진다.</li>
+<li><b>중심체(centrosome):</b> 동물세포에서 방추체 미세소관이 만들어지는 곳. S기에 복제된다.</li>
+<li><b>염색체 수 세기:</b> 동원체 수가 염색체 수이다. 2n = 6이면 G1기 6개, S기 이후 분열 후기 전까지 6개(염색분체 12), 후기에는 12개, 딸세포에서는 각 6개이다.</li>
+</ul></details>
+</div>
+</section>
+
+<section class="view" id="v-step1">
+<div class="vh"><span class="n">1</span><h2>간기</h2><span class="loc">G1 · S · G2</span></div>
+<p class="one">간기에 세포가 성장하고 S기에 DNA를 복제한다. 염색체 수는 6개 그대로이고, S기를 지나면 각 염색체가 자매염색분체 2개를 갖는다.</p>
+<div class="dia"><svg id="g1" viewBox="0 0 360 412" role="group" aria-label="간기 세 단계"></svg></div>
+<div class="cap"></div>
+<div class="stp"><button data-d="-1" type="button">◀ 이전</button><span class="cnt"></span><button data-d="1" type="button">다음 ▶</button></div>
+<div class="exam"><b>시험 포인트</b>S기에 DNA 양이 2배가 되지만 염색체 수는 변하지 않는다. 복제 후의 염색체는 동원체에서 붙은 자매염색분체 2개로 이루어진다. 중심체도 S기에 복제된다.</div>
+</section>
+
+<section class="view" id="v-step2">
+<div class="vh"><span class="n">2</span><h2>유사분열</h2><span class="loc">M기 · 핵 분열</span></div>
+<p class="one">2n = 6인 세포가 분열하는 과정이다. 염색체는 전기에 응축되고, 중기에 적도판에 배열되며, 후기에 자매염색분체가 갈라져 양극으로 이동한다.</p>
+<div class="dia"><svg id="g2" viewBox="0 0 360 340" role="group" aria-label="유사분열 여섯 단계"></svg></div>
+<div class="cap"></div>
+<div class="stp"><button data-d="-1" type="button">◀ 이전</button><span class="cnt"></span><button data-d="1" type="button">다음 ▶</button></div>
+<div class="tw"><table>
+<tr><th>시기</th><th>염색체 수</th><th>염색분체 수</th></tr>
+<tr><td>G1기</td><td>6</td><td>6</td></tr>
+<tr><td>G2기 ~ 중기</td><td>6</td><td>12</td></tr>
+<tr><td>후기 ~ 말기</td><td>12 (양극에 6씩)</td><td>12</td></tr>
+<tr><td>딸세포 각각</td><td>6</td><td>6</td></tr>
+</table></div>
+<div class="exam"><b>시험 포인트</b>염색체 수는 동원체 수로 센다. 후기에 자매염색분체가 분리되면 각각이 독립된 염색체가 되므로 염색체 수가 일시적으로 2배(12개)가 된다. 전중기의 염색체 수는 6개이다.</div>
+</section>
+
+<section class="view" id="v-step3">
+<div class="vh"><span class="n">3</span><h2>방추체</h2><span class="loc">미세소관 구조</span></div>
+<p class="one">방추체는 미세소관으로 이루어진 구조이다. 동원체에 붙은 미세소관이 염색체를 당기고, 붙지 않은 미세소관은 양극 사이를 밀어 세포를 늘인다.</p>
+<div class="dia"><svg id="g3" viewBox="0 0 360 440" role="group" aria-label="방추체와 Pac-Man 실험"></svg></div>
+<div class="cap"></div>
+<div class="stp"><button data-d="-1" type="button">◀ 이전</button><span class="cnt"></span><button data-d="1" type="button">다음 ▶</button></div>
+<div class="exam"><b>시험 포인트</b>Pac-Man 실험에서 표지와 극 사이 거리는 일정하고 표지와 동원체 사이 거리만 짧아진다. 따라서 동원체 쪽(+ 말단)에서 미세소관이 분해되며 염색체가 극으로 끌려간다.</div>
+</section>
+
+<section class="view" id="v-step4">
+<div class="vh"><span class="n">4</span><h2>세포질 분열</h2><span class="loc">동물 vs 식물</span></div>
+<p class="one">동물세포는 세포막이 안쪽으로 조여들어 분열고랑이 생기고, 식물세포는 중앙에 세포판이 만들어져 바깥쪽으로 자란다.</p>
+<div class="dia"><svg id="g4" viewBox="0 0 360 430" role="group" aria-label="동물세포와 식물세포의 세포질 분열"></svg></div>
+<div class="cap"></div>
+<div class="stp"><button data-d="-1" type="button">◀ 이전</button><span class="cnt"></span><button data-d="1" type="button">다음 ▶</button></div>
+<div class="tw"><table>
+<tr><th></th><th>동물세포</th><th>식물세포</th></tr>
+<tr><td>구조</td><td>분열고랑, 수축 고리</td><td>세포판</td></tr>
+<tr><td>재료</td><td>액틴, 마이오신 필라멘트</td><td>골지체에서 온 소낭</td></tr>
+<tr><td>진행 방향</td><td>바깥에서 안쪽으로</td><td>안쪽에서 바깥으로</td></tr>
+</table></div>
+<div class="exam"><b>시험 포인트</b>수축 고리에서 마이오신 머리가 액틴 필라멘트를 미끄러뜨릴 때 ATP가 필요하다. 식물세포의 세포판은 골지체 소낭이 융합해 만들어지고 나중에 새 세포벽이 된다.</div>
+</section>
+
+<section class="view" id="v-step5">
+<div class="vh"><span class="n">5</span><h2>주기 조절</h2><span class="loc">체크포인트 · MPF</span></div>
+<p class="one">세포는 체크포인트에서 다음 단계로 넘어가도 되는지 확인한다. M기 진입은 사이클린이 Cdk와 결합한 MPF의 활성으로 일어난다.</p>
+<div class="dia"><svg id="g5" viewBox="0 0 360 480" role="group" aria-label="체크포인트와 MPF 활성, 세포 융합 실험"></svg></div>
+<div class="cap"></div>
+<div class="stp"><button data-d="-1" type="button">◀ 이전</button><span class="cnt"></span><button data-d="1" type="button">다음 ▶</button></div>
+<div class="exam"><b>시험 포인트</b>Cdk 농도는 일정하고 사이클린 농도가 주기적으로 변한다. MPF 활성은 사이클린 농도 증가에 따라 M기 직전에 최대가 되었다가 사이클린이 분해되면 급감한다.</div>
+</section>
+
+<section class="view" id="v-step6">
+<div class="vh"><span class="n">6</span><h2>원핵생물 이분법</h2><span class="loc">세균</span></div>
+<p class="one">원핵생물은 핵과 방추체가 없고, 원형 염색체를 복제한 뒤 세포를 둘로 나누는 이분법으로 분열한다.</p>
+<div class="dia"><svg id="g6" viewBox="0 0 360 420" role="group" aria-label="세균 이분법 네 단계"></svg></div>
+<div class="cap"></div>
+<div class="stp"><button data-d="-1" type="button">◀ 이전</button><span class="cnt"></span><button data-d="1" type="button">다음 ▶</button></div>
+<div class="tw"><table>
+<tr><th></th><th>이분법</th><th>유사분열</th></tr>
+<tr><td>핵막</td><td>없음</td><td>전중기에 붕괴, 말기에 재형성</td></tr>
+<tr><td>방추체</td><td>없음</td><td>미세소관(튜불린)</td></tr>
+<tr><td>염색체</td><td>원형 1개, 복제 원점(ori)</td><td>여러 개의 선형 염색체</td></tr>
+<tr><td>관여 단백질</td><td>액틴 유사, 튜불린 유사(FtsZ)</td><td>액틴, 마이오신, 튜불린</td></tr>
+</table></div>
+<div class="exam"><b>시험 포인트</b>이분법의 염색체 분리와 세포 분열에는 진핵세포의 세포골격과 비슷한 단백질(액틴 유사, 튜불린 유사)이 관여한다. 복제는 ori에서 시작해 양방향으로 진행된다.</div>
+</section>
+
+<section class="view" id="v-check">
+<div class="card" style="margin-top:0">
+<h2>문제 풀 때 체크</h2>
+<ul>
+<li><b>염색체와 염색분체 수:</b> 염색체 수는 동원체 수이다. 2n = 6이면 복제 후 염색체 6개(염색분체 12), 후기에는 염색체 12개이다.</li>
+<li><b>DNA 양:</b> S기에 2배가 되고 후기 이후 세포질 분열을 거쳐 처음 양으로 돌아온다.</li>
+<li><b>후기의 원인:</b> 자매염색분체를 붙이던 단백질이 분해되어 갈라지고, 동원체 미세소관이 짧아지며 극으로 끌려간다.</li>
+<li><b>Pac-Man:</b> 극과 표지 사이는 일정하고 표지와 동원체 사이가 짧아진다.</li>
+<li><b>세포질 분열:</b> 동물은 수축 고리(액틴, 마이오신, ATP)로 분열고랑을, 식물은 골지체 소낭으로 세포판을 만든다.</li>
+<li><b>MPF 그래프:</b> 사이클린 농도가 서서히 증가해 M기 직전에 MPF 활성이 최대가 된다. Cdk는 일정하다.</li>
+<li><b>체크포인트:</b> G1(제한점), G2(DNA 복제와 손상 확인), M(모든 동원체가 방추사에 부착)이다. G1에서 통과하지 못하면 G0로 들어갈 수 있다.</li>
+<li><b>세포 융합:</b> G1 세포가 S기 세포와 융합하면 DNA 복제를 시작하고, M기 세포와 융합하면 염색체가 응축된다.</li>
+</ul>
+</div>
+</section>
+
+</main>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+function chip(cx,cy,w,t,c){return '<g class="'+c+'"><rect x="'+(cx-w/2)+'" y="'+(cy-9)+'" width="'+w+'" height="18" rx="9"/><text x="'+cx+'" y="'+(cy+3.8)+'" text-anchor="middle">'+t+'</text></g>';}
+function badge(x,y,n){return '<circle class="bd" cx="'+x+'" cy="'+y+'" r="10.5"/><text class="bt" x="'+x+'" y="'+(y+4)+'">'+n+'</text>';}
+function line(x1,y1,x2,y2,c,m){return '<line class="'+c+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"'+(m?' marker-end="url(#'+m+')"':'')+'/>';}
+function hs(k,inner,label){return '<g class="hs" data-k="'+k+'" tabindex="0" role="button" aria-label="'+label+'">'+inner+'</g>';}
+function T(x,y,txt,cls,anc,extra){return '<text class="'+(cls||'t')+'" x="'+x+'" y="'+y+'"'+(anc?' text-anchor="'+anc+'"':'')+(extra?' style="'+extra+'"':'')+'>'+txt+'</text>';}
+function setting(id,html){$('#'+id).innerHTML=html;}
+var NAMES=['map','step1','step2','step3','step4','step5','step6','check'];
+var TITLE={step1:'① 간기',step2:'② 유사분열',step3:'③ 방추체',step4:'④ 세포질 분열',step5:'⑤ 주기 조절',step6:'⑥ 이분법',check:'문제 풀 때 체크'};
+var NSTEPS=6,MAPTITLE='큰 그림';
+
+var PUR='#6b46c1';
+function rod(x,y,len,ang){len=len||12;return '<line x1="'+x+'" y1="'+(y-len/2)+'" x2="'+x+'" y2="'+(y+len/2)+'" stroke="'+PUR+'" stroke-width="3.6" stroke-linecap="round"'+(ang?' transform="rotate('+ang+' '+x+' '+y+')"':'')+'/>';}
+function xch(x,y,s,ang){s=s||6;return '<g'+(ang?' transform="rotate('+ang+' '+x+' '+y+')"':'')+'><line x1="'+(x-s*.55)+'" y1="'+(y-s)+'" x2="'+(x+s*.55)+'" y2="'+(y+s)+'" stroke="'+PUR+'" stroke-width="3.4" stroke-linecap="round"/><line x1="'+(x+s*.55)+'" y1="'+(y-s)+'" x2="'+(x-s*.55)+'" y2="'+(y+s)+'" stroke="'+PUR+'" stroke-width="3.4" stroke-linecap="round"/></g>';}
+function cell(cx,cy,r,cls){return '<circle class="'+(cls||'shape')+'" cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="var(--okb)" stroke="var(--mute)" stroke-width="1.6"/>';}
+function ctr(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="3.6" fill="#f59e0b" stroke="#b45309"/>';}
+function ln(x1,y1,x2,y2,col,w,dash){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(col||'#8a8f8b')+'" stroke-width="'+(w||1)+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';}
+
+/* ---------- 큰 그림 ---------- */
+(function(){
+  var cx=180,cy=190,ro=128,ri=72,s='';
+  function p(a,r){var t=-Math.PI/2+2*Math.PI*a;return [cx+r*Math.cos(t),cy+r*Math.sin(t)];}
+  function arc(a0,a1){var g=.005;a0+=g;a1-=g;var A=p(a0,ro),B=p(a1,ro),C=p(a1,ri),D=p(a0,ri),L=(a1-a0)>.5?1:0;
+    return 'M'+A[0].toFixed(1)+' '+A[1].toFixed(1)+'A'+ro+' '+ro+' 0 '+L+' 1 '+B[0].toFixed(1)+' '+B[1].toFixed(1)+'L'+C[0].toFixed(1)+' '+C[1].toFixed(1)+'A'+ri+' '+ri+' 0 '+L+' 0 '+D[0].toFixed(1)+' '+D[1].toFixed(1)+'Z';}
+  function lab(a0,a1,txt,sub){var m=p((a0+a1)/2,(ro+ri)/2);return T(m[0].toFixed(1),(m[1]+(sub?-1:6)).toFixed(1),txt,'m-b','middle')+(sub?T(m[0].toFixed(1),(m[1]+14).toFixed(1),sub,'m-w','middle'):'');}
+  var seg=[[0,.36,'G1','성장','a1','step1','간기 G1기'],[.36,.66,'S','DNA 복제','a2','step1','간기 S기'],[.66,.88,'G2','성장','a3','step1','간기 G2기'],[.88,1,'M','','a4','step2','분열기 M기']];
+  seg.forEach(function(g){
+    s+='<g class="hit" data-go="'+g[5]+'" tabindex="0" role="button" aria-label="'+g[6]+' 자세히 보기"><path class="shape '+g[4]+'" d="'+arc(g[0],g[1])+'"/>'+lab(g[0],g[1],g[2],g[3])+'</g>';
+  });
+  s+=T(cx,cy-6,'세포 주기','m-c','middle')+T(cx,cy+14,'2n = 6','m-s','middle');
+  var q=p(.0,ro+10);s+='<path d="M'+(q[0]-9)+' '+(q[1]-1)+'l9 -7v14z" fill="#8a8f8b"/>';
+  var a=p(.12,ro);s+='<line class="m-g" x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="296" y2="46" marker-end="url(#mk)"/>'+chip(318,36,66,'G0 (정지)','cx');
+  var b=p(.96,ro);s+='<line class="m-g" x1="'+b[0].toFixed(1)+'" y1="'+b[1].toFixed(1)+'" x2="96" y2="42" marker-end="url(#mk)"/>'+chip(52,34,78,'딸세포 2개','cg');
+  s+=T(cx,350,'간기 = G1 + S + G2 (주기의 대부분)','m-s','middle')+T(cx,368,'M기 = 유사분열 + 세포질 분열','m-s','middle');
+  setting('map',s);
+})();
+
+/* ---------- ① 간기 ---------- */
+(function(){
+  var s='';
+  var six=[[-20,-13],[0,-17],[20,-13],[-20,14],[0,17],[20,14]];
+  function cs(cx,cy,mode){var o='';six.forEach(function(d,i){var x=cx+d[0],y=cy+d[1];
+    if(mode==='1')o+=rod(x,y,15);else if(mode==='2')o+=(i%2?xch(x,y,7):rod(x,y,15));else o+=xch(x,y,7);});return o;}
+  var X=[62,180,298],Y=66;
+  s+=hs(1,cell(X[0],Y,50)+cs(X[0],Y,'1')+chip(X[0],138,76,'G1기','cx')+T(X[0],160,'염색체 6개','s','middle')+T(X[0],174,'(염색분체 6)','s','middle','font-size:10px'),'G1기');
+  s+=hs(2,cell(X[1],Y,50)+cs(X[1],Y,'2')+chip(X[1],138,76,'S기','cx')+T(X[1],160,'DNA 복제 중','s','middle')+T(X[1],174,'(염색분체 6 → 12)','s','middle','font-size:10px'),'S기');
+  s+=hs(3,cell(X[2],Y,50)+cs(X[2],Y,'3')+chip(X[2],138,76,'G2기','cx')+T(X[2],160,'염색체 6개','s','middle')+T(X[2],174,'(염색분체 12)','s','middle','font-size:10px'),'G2기');
+  s+=line(116,66,126,66,'ag','mk')+line(234,66,244,66,'ag','mk');
+  s+=T(30,206,'DNA 양 (상대값)','s');
+  s+='<line x1="40" y1="218" x2="40" y2="326" stroke="var(--mute)"/><line x1="40" y1="326" x2="340" y2="326" stroke="var(--mute)"/>';
+  s+=T(34,296,'2C','s','end','font-size:10px')+T(34,238,'4C','s','end','font-size:10px');
+  s+='<rect x="40" y="218" width="82" height="108" fill="#3a78c2" opacity=".08"/><rect x="122" y="218" width="82" height="108" fill="#7c6bc0" opacity=".12"/><rect x="204" y="218" width="86" height="108" fill="#0f766e" opacity=".1"/><rect x="290" y="218" width="50" height="108" fill="#c2410c" opacity=".1"/>';
+  s+=T(81,340,'G1','s','middle')+T(163,340,'S','s','middle')+T(247,340,'G2','s','middle')+T(315,340,'M','s','middle');
+  s+='<path d="M40 294H122C150 294 176 244 204 238H290L296 294H340" fill="none" stroke="var(--ink)" stroke-width="2.6"/>';
+  s+=hs(4,'<circle class="shape" cx="326" cy="252" r="1" opacity="0"/>'+chip(110,370,128,'중심체 복제 (S기)','co')+'<circle cx="262" cy="371" r="3.6" fill="#f59e0b" stroke="#b45309"/><circle cx="276" cy="371" r="3.6" fill="#f59e0b" stroke="#b45309"/>'+T(290,375,'→ 중심체 2개','s','start','font-size:10px'),'중심체 복제');
+  s+=hs(5,chip(86,394,148,'G0기 · 분열하지 않음','cy')+T(176,398,'(신경세포, 근육세포 등)','s','start','font-size:10px'),'G0기');
+  setting('g1',s);
+})();
+var C1=[
+ {t:'G1기',d:'세포가 성장하고 단백질과 세포 소기관을 만들며 정상 기능을 수행한다. 염색체는 6개이고 각 염색체는 염색분체 1개(DNA 한 분자)로 이루어진다.'},
+ {t:'S기 · DNA 복제',d:'DNA가 복제되어 각 염색체가 동원체에서 붙은 자매염색분체 2개를 갖게 된다. DNA 양은 2배가 되지만 염색체 수는 6개 그대로이다.'},
+ {t:'G2기',d:'복제를 마친 상태에서 세포가 계속 성장하며 분열을 준비한다. 염색체 6개는 각각 자매염색분체 2개(염색분체 12개)를 갖는다.'},
+ {t:'중심체 복제',d:'동물세포의 중심체는 S기에 복제되어 2개가 된다. M기에 이 두 중심체가 양극으로 이동해 방추체를 만든다.'},
+ {t:'G0기',d:'G1기에서 분열 신호를 받지 못하면 주기를 벗어나 분열하지 않는 G0기에 머문다. 신경세포와 근육세포처럼 분열하지 않는 세포가 대표적이며, 신호를 받으면 주기에 돌아오는 세포도 있다.'}
+];
+
+/* ---------- ② 유사분열 ---------- */
+(function(){
+  var s='';
+  var Xs=[62,180,298],Ys=[56,206];
+  var P=[[-18,-14],[2,-19],[18,-8],[-14,10],[6,16],[20,12]];
+  function spindle(cx,cy,tx){var o='';tx.forEach(function(t){o+=ln(cx-40,cy,cx+t[0],cy+t[1],'#9aa09b',.9)+ln(cx+40,cy,cx+t[0],cy+t[1],'#9aa09b',.9);});return o;}
+  var plate=[-35,-21,-7,7,21,35];
+  function plateX(cx,cy){return plate.map(function(y){return xch(cx,cy+y,5.2);}).join('');}
+  var cells=[
+   function(cx,cy){var o=cell(cx,cy,46)+'<circle cx="'+cx+'" cy="'+cy+'" r="30" fill="none" stroke="#8a8f8b" stroke-dasharray="3 3"/>';P.forEach(function(d,i){o+=xch(cx+d[0]*.9,cy+d[1]*.9,6,i*30);});return o+ctr(cx-38,cy-14)+ctr(cx+38,cy+14);},
+   function(cx,cy){var t=P.map(function(d){return [d[0]*1.1,d[1]*1.1];});var o=cell(cx,cy,46)+spindle(cx,cy,t);t.forEach(function(d,i){o+=xch(cx+d[0],cy+d[1],6,i*30);});return o+ctr(cx-40,cy)+ctr(cx+40,cy);},
+   function(cx,cy){var o=cell(cx,cy,46);plate.forEach(function(y){o+=ln(cx-40,cy,cx,cy+y,'#9aa09b',.9)+ln(cx+40,cy,cx,cy+y,'#9aa09b',.9);});return o+plateX(cx,cy)+ctr(cx-40,cy)+ctr(cx+40,cy);},
+   function(cx,cy){var o='<ellipse class="shape" cx="'+cx+'" cy="'+cy+'" rx="52" ry="42" fill="var(--okb)" stroke="var(--mute)" stroke-width="1.6"/>';plate.forEach(function(y,i){var yy=y*.85;o+=ln(cx-44,cy,cx-26,cy+yy,'#9aa09b',.9)+ln(cx+44,cy,cx+26,cy+yy,'#9aa09b',.9)+rod(cx-26,cy+yy,9,90)+rod(cx+26,cy+yy,9,90);});return o+ctr(cx-46,cy)+ctr(cx+46,cy);},
+   function(cx,cy){var o='<ellipse class="shape" cx="'+cx+'" cy="'+cy+'" rx="54" ry="40" fill="var(--okb)" stroke="var(--mute)" stroke-width="1.6"/>'+ln(cx,cy-40,cx,cy-30,'var(--mute)',2.5)+ln(cx,cy+40,cx,cy+30,'var(--mute)',2.5);[-1,1].forEach(function(sg){var nx=cx+sg*26;o+='<circle cx="'+nx+'" cy="'+cy+'" r="20" fill="none" stroke="#8a8f8b" stroke-dasharray="3 3"/>';[[-5,-10],[5,-10],[-5,0],[5,0],[-5,10],[5,10]].forEach(function(d){o+=rod(nx+d[0],cy+d[1],8);});});return o;},
+   function(cx,cy){var o='';[-1,1].forEach(function(sg){var nx=cx+sg*28;o+='<circle class="shape" cx="'+nx+'" cy="'+cy+'" r="26" fill="var(--okb)" stroke="var(--mute)" stroke-width="1.6"/><circle cx="'+nx+'" cy="'+cy+'" r="17" fill="none" stroke="#8a8f8b"/>';[[-5,-8],[5,-8],[-5,0],[5,0],[-5,8],[5,8]].forEach(function(d){o+=rod(nx+d[0],cy+d[1],7);});});return o;}
+  ];
+  var names=['전기','전중기','중기','후기','말기','세포질 분열'];
+  var cnt=[['염색체 6','염색분체 12'],['염색체 6','염색분체 12'],['염색체 6','염색분체 12'],['염색체 12','(양극에 6씩)'],['핵 2개','각 염색체 6'],['딸세포 2개','각 염색체 6']];
+  for(var i=0;i<6;i++){
+    var cx=Xs[i%3],cy=Ys[(i/3)|0];
+    s+=hs(i+1,cells[i](cx,cy)+chip(cx,cy+62,(names[i].length>3?86:60),names[i],'cx')+T(cx,cy+84,cnt[i][0],'s','middle','font-size:10px')+T(cx,cy+96,cnt[i][1],'s','middle','font-size:9.5px')+badge(cx-42,cy-40,i+1),names[i]);
+  }
+  s+=xch(40,326,5)+T(50,330,'= 염색체 1개 (염색분체 2)','s','start','font-size:10px')+rod(204,326,12)+T(214,330,'= 염색분체 1개 (염색체 1)','s','start','font-size:10px');
+  setting('g2',s);
+})();
+var C2=[
+ {t:'1 · 전기',d:'염색사가 응축되어 염색체가 뚜렷해지고, 각 염색체는 자매염색분체 2개로 보인다. 핵막은 아직 있고 인이 사라진다. 중심체가 양극으로 이동하며 방추체가 만들어지기 시작한다. 염색체는 6개이다.'},
+ {t:'2 · 전중기',d:'핵막이 조각나 사라진다. 방추체의 미세소관이 염색분체의 동원체(키네토코어)에 붙어 염색체를 움직인다. 염색체는 6개이다.'},
+ {t:'3 · 중기',d:'염색체가 세포 중앙의 적도판에 한 줄로 배열된다. 각 염색체의 두 동원체가 서로 반대편 극의 미세소관에 붙어 있다. 염색체는 6개(염색분체 12개)이다.'},
+ {t:'4 · 후기',d:'자매염색분체를 붙이던 단백질이 분해되어 자매염색분체가 갈라지고, 각각 독립된 염색체가 되어 양극으로 이동한다. 동원체 미세소관이 짧아지고 비동원체 미세소관이 길어져 세포가 늘어난다. 염색체는 12개(양극에 6개씩)이다.'},
+ {t:'5 · 말기',d:'양극에 모인 염색체 주위에 핵막이 다시 생겨 핵이 2개가 된다. 염색체는 다시 풀리고 인이 나타난다. 방추체가 사라지고 세포질 분열이 시작된다.'},
+ {t:'6 · 세포질 분열',d:'세포질이 둘로 나뉘어 딸세포 2개가 만들어진다. 각 딸세포는 모세포와 유전적으로 같고 염색체가 6개(2n = 6)이다. 보통 말기 후반에 시작된다.'}
+];
+
+/* ---------- ③ 방추체 ---------- */
+(function(){
+  var s='';
+  var L=[34,125],R=[326,125],ys=[82,125,168],cx=180;
+  s+='<ellipse cx="180" cy="125" rx="166" ry="104" fill="var(--okb)" stroke="var(--mute)" stroke-width="1.6"/>';
+  var nk='';[[236,98],[236,152]].forEach(function(t){nk+=ln(L[0],L[1],t[0],t[1],'#0e7490',1.6);});[[124,98],[124,152]].forEach(function(t){nk+=ln(R[0],R[1],t[0],t[1],'#0e7490',1.6);});
+  s+=hs(4,nk+'<path class="shape" d="M34 125L236 98M326 125L124 152" stroke="transparent" stroke-width="12" fill="none"/>'+chip(180,46,118,'비동원체 미세소관','cb'),'비동원체 미세소관');
+  var kt='';ys.forEach(function(y){kt+=ln(L[0],L[1],cx-7,y,'#ea580c',1.8)+ln(R[0],R[1],cx+7,y,'#ea580c',1.8);});
+  s+=hs(3,kt+'<path d="M34 125L173 82M326 125L187 168" stroke="transparent" stroke-width="12" fill="none"/>'+chip(86,196,118,'동원체 미세소관','co'),'동원체 미세소관');
+  var ch='';ys.forEach(function(y){ch+=xch(cx,y,10);});
+  s+=hs(5,ch+'<line x1="180" y1="62" x2="180" y2="190" stroke="transparent" stroke-width="16"/>'+chip(180,224,92,'염색체 (중기)','cx'),'염색체');
+  var kn='';ys.forEach(function(y){kn+='<circle cx="'+(cx-7)+'" cy="'+y+'" r="3.4" fill="#fff" stroke="#c2410c" stroke-width="1.6"/><circle cx="'+(cx+7)+'" cy="'+y+'" r="3.4" fill="#fff" stroke="#c2410c" stroke-width="1.6"/>';});
+  s+=hs(2,kn+'<circle cx="'+(cx-7)+'" cy="125" r="12" fill="transparent"/>'+chip(268,196,100,'동원체 (키네토코어)','cy'),'동원체');
+  function aster(p){var o='';for(var i=0;i<9;i++){var a=i*Math.PI/4.5;o+=ln(p[0]+8*Math.cos(a),p[1]+8*Math.sin(a),p[0]+19*Math.cos(a),p[1]+19*Math.sin(a),'#a3a8a4',1.2);}return o+'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" fill="#f59e0b" stroke="#b45309" stroke-width="1.4"/>';}
+  s+=hs(1,aster(L)+aster(R)+chip(54,60,70,'중심체','cy')+chip(306,60,70,'성상체','cx'),'중심체와 성상체');
+  s+='<rect class="pill" x="4" y="244" width="352" height="190" rx="12"/>';
+  s+=chip(86,262,120,'Pac-Man 실험','cx');
+  function row(y,kx,lab){
+    var o='';
+    o+='<circle cx="40" cy="'+y+'" r="8" fill="#f59e0b" stroke="#b45309" stroke-width="1.4"/>'+T(40,y-14,'극','s','middle','font-size:10px');
+    o+=ln(48,y,kx-8,y,'#ea580c',2.6);
+    o+='<circle cx="146" cy="'+y+'" r="5.5" fill="#dc2626"/>'+T(146,y-12,'표지','t','middle','fill:#dc2626;font-size:10.5px');
+    o+=xch(kx,y,9)+'<circle cx="'+(kx-8)+'" cy="'+y+'" r="3.4" fill="#fff" stroke="#c2410c" stroke-width="1.6"/>';
+    o+=T(kx+14,y+4,lab,'t','start','font-size:11px');
+    return o;}
+  s+=hs(6,row(304,290,'처음')+row(372,214,'나중')+'<path d="M40 322V336" stroke="none"/>'
+    +ln(40,320,146,320,'#16a34a',1.6)+T(93,334,'극–표지 일정','s','middle','font-size:10px')+ln(146,320,282,320,'#ea580c',1.6)+T(214,334,'표지–동원체 김','s','middle','font-size:10px')
+    +ln(146,390,214,390,'#ea580c',1.6)+T(180,404,'표지–동원체 짧아짐','s','middle','font-size:10px')
+    +ln(40,390,146,390,'#16a34a',1.6)+T(93,404,'극–표지 일정','s','middle','font-size:10px'),'Pac-Man 실험');
+  setting('g3',s);
+})();
+var C3=[
+ {t:'중심체와 성상체',d:'동물세포의 중심체에서 미세소관이 뻗어 나가 방추체를 만든다. 중심체 주위로 방사형으로 뻗은 짧은 미세소관을 성상체라 한다. 방추체는 미세소관으로 이루어진 구조이다.'},
+ {t:'동원체(키네토코어)',d:'동원체에 형성되는 단백질 복합체이다. 자매염색분체마다 하나씩 있으며, 서로 반대편 극에서 온 미세소관이 붙는 자리이다.'},
+ {t:'동원체 미세소관',d:'극에서 뻗어 동원체에 붙는 미세소관이다. 길이가 짧아지는 방향으로 염색체를 끌어 중기에 적도판에 정렬시키고, 후기에는 염색체를 극으로 이동시킨다.'},
+ {t:'비동원체 미세소관',d:'동원체에 붙지 않고 반대편 극에서 온 미세소관과 중앙에서 겹친다. 후기에 길어지고 겹친 부분이 서로 밀어 두 극 사이 거리를 늘려 세포를 길게 만든다.'},
+ {t:'염색체 (중기)',d:'중기에는 염색체의 동원체가 세포 중앙의 적도판에 놓이고, 각 염색체의 두 동원체에 반대편 극의 미세소관이 붙어 팽팽하게 당겨진다.'},
+ {t:'Pac-Man 실험',d:'동원체 미세소관에 형광 표지를 붙여 후기의 변화를 관찰했다. 극과 표지 사이 거리는 일정하게 유지되고 표지와 동원체 사이 거리만 줄었다. 따라서 염색체는 동원체 쪽 끝에서 미세소관이 분해되면서 극 쪽으로 끌려간다. 동원체가 미세소관을 먹으며 이동해 Pac-Man에 비유한다.'}
+];
+
+/* ---------- ④ 세포질 분열 ---------- */
+(function(){
+  var s='',X=[62,180,298];
+  function frame(y,h,ttl,col){return '<rect class="pill" x="4" y="'+y+'" width="352" height="'+h+'" rx="12"/>'+chip(58,y+16,92,ttl,col);}
+  function nuc(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="9" fill="none" stroke="#8a8f8b" stroke-dasharray="2 2"/>';}
+  var Ya=96;
+  s+=frame(4,206,'동물세포','co');
+  var a1=cell(X[0],Ya,38)+ln(X[0],Ya-30,X[0],Ya+30,'#8a8f8b',1,'3 3')+'<rect x="'+(X[0]-38)+'" y="'+(Ya-3)+'" width="8" height="6" rx="2" fill="#ea580c"/><rect x="'+(X[0]+30)+'" y="'+(Ya-3)+'" width="8" height="6" rx="2" fill="#ea580c"/>';
+  var a2='<circle cx="'+(X[1]-17)+'" cy="'+Ya+'" r="27" fill="var(--okb)" stroke="var(--mute)" stroke-width="1.6"/><circle cx="'+(X[1]+17)+'" cy="'+Ya+'" r="27" fill="var(--okb)" stroke="var(--mute)" stroke-width="1.6"/>'
+    +'<rect x="'+(X[1]-8)+'" y="'+(Ya-26)+'" width="16" height="52" fill="var(--okb)"/>'+'<circle cx="'+X[1]+'" cy="'+(Ya-18)+'" r="4.5" fill="#ea580c"/><circle cx="'+X[1]+'" cy="'+(Ya+18)+'" r="4.5" fill="#ea580c"/>'+ln(X[1],Ya-13,X[1],Ya+13,'#ea580c',2);
+  var a3=cell(X[2]-27,Ya,26)+cell(X[2]+27,Ya,26);
+  s+=hs(1,a1+a2+a3+nuc(X[0]-14,Ya-10)+nuc(X[0]+14,Ya+10)+nuc(X[1]-27,Ya)+nuc(X[1]+27,Ya)+nuc(X[2]-27,Ya)+nuc(X[2]+27,Ya)+T(X[0],Ya+56,'분열고랑 시작','s','middle','font-size:10px')+T(X[1],Ya+56,'수축','s','middle','font-size:10px')+T(X[2],Ya+56,'분리 완료','s','middle','font-size:10px')+line(110,Ya,128,Ya,'ag','mk')+line(232,Ya,248,Ya,'ag','mk'),'분열고랑');
+  s+=hs(2,chip(180,176,168,'수축 고리 = 액틴 + 마이오신','co')+T(180,198,'마이오신 머리가 ATP를 쓰며 액틴 필라멘트를 미끄러뜨림','s','middle','font-size:9.5px'),'수축 고리');
+  var Yp=294;
+  s+=frame(222,204,'식물세포','cg');
+  function pc(x,mode){var o='<rect x="'+(x-40)+'" y="'+(Yp-34)+'" width="80" height="68" rx="6" fill="var(--okb)" stroke="var(--mute)" stroke-width="2.4"/>';
+    o+=nuc(x-24,Yp-18)+nuc(x+24,Yp+18);
+    if(mode===1){for(var i=0;i<6;i++)o+='<circle cx="'+x+'" cy="'+(Yp-26+i*10.4)+'" r="2.8" fill="#16a34a"/>';}
+    if(mode===2){o+='<line x1="'+x+'" y1="'+(Yp-12)+'" x2="'+x+'" y2="'+(Yp+12)+'" stroke="#16a34a" stroke-width="3.4"/>';for(var j=0;j<2;j++){o+='<circle cx="'+x+'" cy="'+(Yp-26+j*8)+'" r="2.8" fill="#16a34a"/><circle cx="'+x+'" cy="'+(Yp+18+j*8)+'" r="2.8" fill="#16a34a"/>';}}
+    if(mode===3){o+='<line x1="'+x+'" y1="'+(Yp-34)+'" x2="'+x+'" y2="'+(Yp+34)+'" stroke="#8a5a2b" stroke-width="3.4"/>';}
+    return o;}
+  s+=hs(3,pc(X[0],1)+T(X[0],Yp+54,'골지체 소낭이 중앙으로','s','middle','font-size:10px'),'소낭 이동');
+  s+=hs(4,pc(X[1],2)+pc(X[2],3)+line(110,Yp,130,Yp,'ag','mk')+line(230,Yp,250,Yp,'ag','mk')+T(X[1],Yp+54,'세포판이 자람','s','middle','font-size:10px')+T(X[2],Yp+54,'새 세포벽','s','middle','font-size:10px'),'세포판');
+  s+=T(180,418,'동물: 바깥 → 안으로 조임 · 식물: 안 → 바깥으로 자람','s','middle','font-size:10.5px');
+  setting('g4',s);
+})();
+var C4=[
+ {t:'동물세포 · 분열고랑',d:'후기 무렵 세포 둘레의 세포막 안쪽에 분열고랑이 생기고 점점 깊어져 세포가 둘로 나뉜다. 바깥에서 안쪽으로 세포가 조여든다.'},
+ {t:'수축 고리',d:'분열고랑 안쪽 세포질 면에 액틴 필라멘트와 마이오신 필라멘트로 이루어진 수축 고리가 있다. 마이오신 머리가 ATP를 사용해 액틴 필라멘트를 서로 미끄러뜨리면 고리가 수축하고 분열고랑이 깊어진다.'},
+ {t:'식물세포 · 소낭 이동',d:'식물세포는 세포벽이 있어 분열고랑으로 나눌 수 없다. 골지체에서 만들어진 소낭이 세포 중앙(옛 적도판 자리)으로 이동해 모인다.'},
+ {t:'세포판과 새 세포벽',d:'소낭들이 융합해 세포판이 만들어지고 안쪽에서 바깥쪽으로 자라 세포의 옆면(세포막)에 닿는다. 소낭의 막은 새 세포막이 되고 내용물은 새 세포벽이 되어 딸세포 둘이 완성된다.'}
+];
+
+/* ---------- ⑤ 주기 조절 ---------- */
+(function(){
+  var s='';
+  function stop(x,y,n){return '<circle cx="'+x+'" cy="'+y+'" r="11" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" style="font:900 12px \'Noto Sans KR\',sans-serif;fill:#fff">'+n+'</text>';}
+  function box(x,w,t,c){return '<rect x="'+x+'" y="52" width="'+w+'" height="32" rx="8" fill="'+c+'"/>'+T(x+w/2,73,t,'tw2','middle','font-size:13px');}
+  s+=box(10,76,'G1','#3a78c2')+box(94,60,'S','#7c6bc0')+box(162,76,'G2','#0f766e')+box(246,66,'M','#c2410c')+line(312,68,346,68,'ag','mk');
+  s+=hs(1,ln(90,44,90,60,'#dc2626',2)+stop(90,34,'1')+chip(48,108,90,'G0 (정지)','cy')+line(48,84,48,100,'ag','mk'),'G1 체크포인트');
+  s+=hs(2,ln(242,44,242,60,'#dc2626',2)+stop(242,34,'2'),'G2 체크포인트');
+  s+=hs(3,ln(279,44,279,60,'#dc2626',2)+stop(279,34,'3')+chip(279,104,86,'중기 → 후기 전','cx'),'M 체크포인트');
+  s+=T(10,150,'활성 · 농도 (상대값)','s');
+  s+='<line x1="30" y1="162" x2="30" y2="296" stroke="var(--mute)"/><line x1="30" y1="296" x2="340" y2="296" stroke="var(--mute)"/>';
+  s+='<rect x="30" y="162" width="92" height="134" fill="#3a78c2" opacity=".07"/><rect x="122" y="162" width="62" height="134" fill="#7c6bc0" opacity=".1"/><rect x="184" y="162" width="74" height="134" fill="#0f766e" opacity=".08"/><rect x="258" y="162" width="64" height="134" fill="#c2410c" opacity=".1"/>';
+  s+=T(76,310,'G1','s','middle')+T(153,310,'S','s','middle')+T(221,310,'G2','s','middle')+T(290,310,'M','s','middle');
+  var cy='M30 286C100 284 150 274 190 246C225 224 252 196 274 182L296 183L304 286H340';
+  var mp='M30 288C100 288 170 286 214 276C240 266 252 214 270 182C280 172 288 178 296 220L306 286H340';
+  s+=hs(4,'<path d="'+cy+'" fill="none" stroke="#2563eb" stroke-width="2.6"/><path d="'+mp+'" fill="none" stroke="#dc2626" stroke-width="2.6"/><line x1="30" y1="230" x2="340" y2="230" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4"/>'+chip(70,184,62,'사이클린','cb')+chip(70,204,62,'MPF 활성','cr')+chip(272,242,44,'Cdk','cx'),'Cdk 사이클린 MPF');
+  s+='<rect class="pill" x="4" y="328" width="352" height="118" rx="12"/>';
+  function c(x,y,r,fill,t){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="var(--mute)" stroke-width="1.4"/>'+T(x,y+3,t,'t','middle','font-size:10px;fill:#1f2937');}
+  function fr(y,fa,ta,fb,tb,res,fr_){return c(34,y,17,fa,ta)+T(58,y+4,'+','t','middle')+c(84,y,17,fb,tb)+line(108,y,134,y,'ag','mk')+'<circle cx="170" cy="'+y+'" r="26" fill="'+fr_+'" stroke="var(--mute)" stroke-width="1.4"/>'+T(212,y-2,res[0],'t','start','font-size:10.5px')+T(212,y+13,res[1],'s','start','font-size:10px');}
+  s+=hs(5,fr(374,'#bfdbfe','G1','#e9d5ff','S',['G1 핵도 DNA','복제를 시작'],'#e9d5ff')+fr(420,'#bfdbfe','G1','#fed7aa','M',['G1 핵의 염색체가','응축됨 (M기 진입)'],'#fed7aa')+chip(62,343,100,'세포 융합 실험','cx'),'세포 융합 실험');
+  s+=hs(6,chip(180,464,246,'외부 신호: 성장 인자 · 밀도 · 부착','cg'),'외부 신호');
+  setting('g5',s);
+})();
+var C5=[
+ {t:'G1 체크포인트 (제한점)',d:'G1기 끝의 체크포인트(제한점)에서 세포가 주기를 계속할지 결정한다. 성장 인자 같은 신호를 받으면 S기로 진행해 분열을 끝까지 마치고, 받지 못하면 G0기로 들어갈 수 있다.'},
+ {t:'G2 체크포인트',d:'G2기 끝에서 DNA 복제가 완전히 끝났는지, DNA가 손상되지 않았는지 확인한다. 통과해야 M기로 들어간다.'},
+ {t:'M 체크포인트',d:'중기에서 후기로 넘어가기 전에 모든 동원체가 방추체 미세소관에 제대로 붙었는지 확인한다. 하나라도 붙지 않으면 후기가 시작되지 않는다.'},
+ {t:'Cdk · 사이클린 · MPF',d:'Cdk(사이클린 의존성 인산화효소)의 농도는 주기 내내 일정하고, 사이클린 농도가 주기적으로 변한다. 사이클린이 Cdk에 결합한 복합체가 MPF이며, 사이클린이 쌓이면 MPF 활성이 높아져 M기가 시작된다. 사이클린이 분해되면 MPF 활성이 급감한다. 그래프에서 활성이 M기 직전에 최대인 곡선이 MPF 활성이다.'},
+ {t:'세포 융합 실험',d:'G1기 세포를 S기 세포와 융합시키면 G1 핵에서 DNA 복제가 시작되고, M기 세포와 융합시키면 G1 핵의 염색체가 응축된다. 각 시기의 세포질에는 그 시기로 진행시키는 물질(주기 조절 인자)이 있음을 보여 준다.'},
+ {t:'외부 신호',d:'성장 인자(예: PDGF)가 수용체에 결합하면 분열이 촉진된다. 정상 세포는 서로 접촉하면 분열을 멈추고(밀도 의존성 억제), 표면에 부착해야 분열한다(부착 의존성). 암세포는 이런 조절 신호를 따르지 않아 계속 분열한다.'}
+];
+
+/* ---------- ⑥ 이분법 ---------- */
+(function(){
+  var s='';
+  function rodc(y,w){return '<rect class="shape" x="'+(180-w/2)+'" y="'+y+'" width="'+w+'" height="52" rx="26" fill="var(--okb)" stroke="var(--mute)" stroke-width="1.6"/>';}
+  function ori(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="4.6" fill="#dc2626" stroke="#7f1d1d"/>';}
+  function loop(x,y,rx,ry){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="none" stroke="'+PUR+'" stroke-width="2.6"/>';}
+  s+=hs(1,rodc(10,230)+loop(180,36,38,14)+ori(180,22)+chip(300,36,80,'ori','cr')+badge(40,36,1)+T(180,76,'원형 염색체 1개 (ori 1개)','s','middle','font-size:10.5px'),'복제 원점');
+  s+=line(180,80,180,98,'ag','mk');
+  s+=hs(2,rodc(100,230)+loop(150,126,30,12)+loop(210,126,30,12)+ori(120,126)+ori(240,126)+badge(40,126,2)+chip(300,126,86,'액틴 유사 단백질','cb')+T(180,166,'복제 시작, ori 한 쌍이 양 끝으로 이동','s','middle','font-size:10.5px'),'염색체 분리');
+  s+=line(180,170,180,188,'ag','mk');
+  s+=hs(3,rodc(190,300)+loop(98,216,28,12)+loop(262,216,28,12)+ori(70,216)+ori(290,216)+badge(40,216,3)+T(180,256,'세포 신장 · 복제 완료, 염색체가 양 끝에 위치','s','middle','font-size:10.5px'),'세포 신장');
+  s+=line(180,260,180,278,'ag','mk');
+  s+=hs(4,'<g><rect class="shape" x="40" y="280" width="140" height="52" rx="26" fill="var(--okb)" stroke="var(--mute)" stroke-width="1.6"/><rect class="shape" x="180" y="280" width="140" height="52" rx="26" fill="var(--okb)" stroke="var(--mute)" stroke-width="1.6"/></g>'+'<rect x="173" y="288" width="14" height="36" fill="var(--okb)"/>'+loop(98,306,26,11)+loop(262,306,26,11)+'<path d="M180 280V296M180 316V332" stroke="#16a34a" stroke-width="4"/><circle cx="180" cy="306" r="3" fill="#16a34a"/>'+badge(20,306,4)+chip(180,352,150,'FtsZ 고리 (튜불린 유사)','cg')+T(180,376,'고리가 조여 막이 안쪽으로 들어가고 새 세포벽 형성','s','middle','font-size:10.5px'),'세포 분열');
+  s+=hs(5,chip(180,402,160,'딸세포 2개 (유전적으로 동일)','cx'),'결과');
+  setting('g6',s);
+})();
+var C6=[
+ {t:'1 · 원형 염색체와 복제 원점',d:'세균은 원형 DNA 염색체 1개를 가지고 있다. 염색체에는 복제가 시작되는 지점인 복제 원점(ori)이 있다.'},
+ {t:'2 · 복제 시작 · 염색체 분리',d:'ori에서 복제가 시작되어 양방향으로 진행되고, 복제된 두 ori가 세포 양 끝으로 이동한다. 이 이동에 진핵세포의 액틴과 비슷한 단백질(액틴 유사 단백질)이 관여한다.'},
+ {t:'3 · 세포 신장',d:'복제가 끝나면 두 염색체가 세포 양 끝에 자리 잡고, 세포는 길게 늘어난다.'},
+ {t:'4 · 세포 분열',d:'세포 가운데에서 튜불린과 비슷한 단백질 FtsZ가 고리를 만들고, 고리가 조여 세포막이 안쪽으로 들어가며 새 세포벽이 만들어져 세포가 둘로 나뉜다.'},
+ {t:'5 · 결과',d:'유전적으로 같은 딸세포 2개가 만들어진다. 핵막과 방추체가 없다는 점이 진핵세포의 유사분열과 다르다.'}
+];
+
+var HINT='<span class="ph">그림의 번호나 부분을 눌러 보세요. 아래 버튼으로 차례대로 볼 수도 있어요.</span>';
+function engine(view,items){
+  var v=$(view),cap=$('.cap',v),cnt=$('.stp .cnt',v),cur=0;
+  function sel(k){
+    cur=k;
+    $$('[data-k]',v).forEach(function(e){e.classList.toggle('sel',+e.getAttribute('data-k')===k);});
+    cap.innerHTML=k?'<b>'+items[k-1].t+'</b>'+items[k-1].d:HINT;
+    cnt.textContent=(k||'–')+' / '+items.length;
+  }
+  v.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-k]');if(t){sel(+t.getAttribute('data-k'));}});
+  v.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){var t=e.target.closest&&e.target.closest('[data-k]');if(t){e.preventDefault();sel(+t.getAttribute('data-k'));}}});
+  $$('.stp button',v).forEach(function(b){b.addEventListener('click',function(){var d=+b.getAttribute('data-d'),n=items.length,k=cur+d;if(k<1){k=n;}if(k>n){k=1;}sel(k);});});
+  v._reset=function(){sel(0);};sel(0);
+}
+engine('#v-step1',C1);engine('#v-step2',C2);engine('#v-step3',C3);engine('#v-step4',C4);engine('#v-step5',C5);engine('#v-step6',C6);
+
+var cur='map',lastX=null,lastY=null;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.addEventListener('pointerdown',function(e){lastX=e.clientX;lastY=e.clientY;},true);
+function route(name,fromHash){
+  if(NAMES.indexOf(name)<0){name='map';}
+  var prev=cur,pv=$('#v-'+prev),nv=$('#v-'+name);
+  if(pv){pv.classList.remove('on','zin','zout');}
+  nv.classList.add('on');
+  window.scrollTo(0,0);
+  if(!reduce&&prev!==name){
+    var r=nv.getBoundingClientRect(),ox=(lastX!==null?lastX:r.left+r.width/2)-r.left,oy=(lastY!==null?lastY:140)-r.top;
+    nv.style.transformOrigin=(name==='map')?'50% 40%':(ox+'px '+oy+'px');
+    void nv.offsetWidth;
+    nv.classList.add(name==='map'?'zout':'zin');
+  }
+  cur=name;
+  if(nv._reset){nv._reset();}
+  var back=$('#back'),pr=$('#prev'),nx=$('#next'),cr=$('#crumb');
+  if(name==='map'){back.classList.add('hide');pr.classList.add('hide');nx.classList.add('hide');cr.textContent=MAPTITLE;}
+  else{
+    back.classList.remove('hide');cr.innerHTML='<a id="crl">큰 그림</a> › '+TITLE[name];
+    var i=NAMES.indexOf(name);
+    if(name==='check'){pr.classList.add('hide');nx.classList.add('hide');}
+    else{pr.classList.remove('hide');nx.classList.remove('hide');pr.disabled=(i<=1);nx.disabled=(i>=NSTEPS);}
+  }
+  if(!fromHash){try{if(location.hash!=='#'+name){location.hash=name;}}catch(_){}}
+}
+function go(name){route(name,false);}
+document.addEventListener('click',function(e){
+  var g=e.target.closest&&e.target.closest('[data-go]');
+  if(g){go(g.getAttribute('data-go'));return;}
+  if(e.target.id==='crl'){go('map');}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Enter'||e.key===' '){var g=e.target.closest&&e.target.closest('[data-go]');if(g&&g.tagName!=='BUTTON'){e.preventDefault();go(g.getAttribute('data-go'));}}
+});
+$('#back').addEventListener('click',function(){go('map');});
+$('#prev').addEventListener('click',function(){var i=NAMES.indexOf(cur);if(i>1){go(NAMES[i-1]);}});
+$('#next').addEventListener('click',function(){var i=NAMES.indexOf(cur);if(i<NSTEPS){go(NAMES[i+1]);}});
+window.addEventListener('hashchange',function(){var n=(location.hash||'').slice(1);if(n&&n!==cur){route(n,true);}});
+(function(){var n=(location.hash||'').slice(1);if(n&&NAMES.indexOf(n)>0){route(n,true);}})();
+})();
+</script>
+</body>
+</html>
