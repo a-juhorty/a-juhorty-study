@@ -58,7 +58,31 @@
 #map .hit:hover .shape{filter:brightness(1.12)}
 #map .hit:focus-visible .shape{stroke:var(--ink);stroke-width:4}
 </style>
-<svg id="map" viewBox="0 0 360 520" role="group" aria-label="광합성 큰 그림. 단계를 누르면 세부 내용이 열린다" style="width:100%;max-width:520px;height:auto;display:block;margin:10px auto 0"></svg>
+<svg id="map" viewBox="0 0 360 760" role="group" aria-label="광합성 큰 그림. 단계를 누르면 세부 내용이 열린다" style="width:100%;max-width:520px;height:auto;display:block;margin:10px auto 0">
+<rect x="46" y="12" width="72" height="26" rx="13.0" style="fill:#D6E6FB;stroke:#3B6AA3;stroke-width:1"/><text x="82.0" y="29.3" style="font:800 14px 'Noto Sans KR',sans-serif;text-anchor:middle;fill:#14213A">H₂O</text>
+<rect x="226" y="12" width="72" height="26" rx="13.0" style="fill:#E9EBF0;stroke:#6B7FA8;stroke-width:1"/><text x="262.0" y="29.3" style="font:800 14px 'Noto Sans KR',sans-serif;text-anchor:middle;fill:#2B3548">CO₂</text>
+<path d="M16 58l12 24-11 4 14 26-10 4 12 36" fill="none" stroke="#D9A520" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><text x="6" y="52" style="font:800 13px 'Noto Sans KR',sans-serif;fill:#7A5300;text-anchor:start">빛</text>
+<rect x="6" y="124" width="348" height="376" rx="88" style="fill:#EDF4EE;stroke:#7FC29A;stroke-width:3"/><rect x="14" y="132" width="332" height="360" rx="80" style="fill:none;stroke:#B9E0C8;stroke-width:1.5"/>
+<text x="340" y="150" style="font:700 13px 'Noto Sans KR',sans-serif;fill:#4A5568;text-anchor:end">엽록체</text>
+<path d="M82 38L82 168" stroke="#5B6578" stroke-width="2.4" fill="none" marker-end="url(#mk)"/>
+<g class="hit" data-go="step1" tabindex="0" role="button" aria-label="광합성 색소 자세히 보기"><rect class="shape" x="24" y="170" width="116" height="42" rx="10" style="fill:#D6E6FB;stroke:#3B6AA3;stroke-width:2.5"/><text x="82" y="196" style="font:800 14px 'Noto Sans KR',sans-serif;fill:#14213A;text-anchor:middle">① 색소 · 광계</text></g>
+<g class="hit" data-go="step2" tabindex="0" role="button" aria-label="명반응 자세히 보기"><rect class="shape" x="24" y="216" width="116" height="224" rx="14" style="fill:#14213A"/><text x="82" y="242" style="font:800 16px 'Noto Sans KR',sans-serif;fill:#fff;text-anchor:middle">② 명반응</text><rect x="38" y="254" width="88" height="20" rx="10" fill="#6B7FA8"/><rect x="38" y="280" width="88" height="20" rx="10" fill="#6B7FA8"/><rect x="38" y="306" width="88" height="20" rx="10" fill="#6B7FA8"/><text x="82" y="350" style="font:500 12.5px 'Noto Sans KR',sans-serif;fill:#fff;text-anchor:middle">틸라코이드 막</text><text x="82" y="370" style="font:500 12px 'Noto Sans KR',sans-serif;fill:#fff;text-anchor:middle">전자 전달 · 화학삼투</text><text x="82" y="394" style="font:800 12.5px 'Noto Sans KR',sans-serif;fill:#F4D67A;text-anchor:middle">H₂O → O₂</text></g>
+<g class="hit" data-go="step3" tabindex="0" role="button" aria-label="캘빈 회로 자세히 보기"><circle class="shape" cx="262" cy="356" r="60" style="fill:#F8E8E6;stroke:#A5271D;stroke-width:2.5"/><text x="262" y="354" style="font:800 16px 'Noto Sans KR',sans-serif;fill:#14213A;text-anchor:middle">③ 캘빈</text><text x="262" y="373" style="font:800 16px 'Noto Sans KR',sans-serif;fill:#14213A;text-anchor:middle">회로</text></g>
+<path d="M199.5 326.8A69 69 0 0 1 244.1 289.4" fill="none" stroke="#A5271D" stroke-width="2.4" marker-end="url(#mko)"/>
+<path d="M318.5 316.4A69 69 0 0 1 328.6 373.9" fill="none" stroke="#A5271D" stroke-width="2.4" marker-end="url(#mko)"/>
+<path d="M268.0 424.7A69 69 0 0 1 213.2 404.8" fill="none" stroke="#A5271D" stroke-width="2.4" marker-end="url(#mko)"/>
+<text x="190" y="284" style="font:700 12px 'Noto Sans KR',sans-serif;fill:#7A1B14;text-anchor:start">RuBP</text><text x="322" y="300" style="font:700 12px 'Noto Sans KR',sans-serif;fill:#7A1B14;text-anchor:end">3PG</text><text x="332" y="416" style="font:700 12px 'Noto Sans KR',sans-serif;fill:#7A1B14;text-anchor:end">G3P</text>
+<path d="M262 38L262 284" stroke="#5B6578" stroke-width="2.4" fill="none" marker-end="url(#mk)"/>
+<rect x="146" y="296" width="50" height="22" rx="11.0" style="fill:#F4D67A;stroke:#B58A12;stroke-width:1"/><text x="171.0" y="311.3" style="font:800 12.5px 'Noto Sans KR',sans-serif;text-anchor:middle;fill:#3b2a00">ATP</text><path d="M140 330L200 330" stroke="#A5271D" stroke-width="2.6" fill="none" marker-end="url(#mko)"/>
+<rect x="142" y="338" width="58" height="22" rx="11.0" style="fill:#fff;stroke:#C9CFDA;stroke-width:1"/><text x="171.0" y="353.3" style="font:800 12.5px 'Noto Sans KR',sans-serif;text-anchor:middle;fill:#A5271D">NADPH</text><path d="M140 372L200 372" stroke="#A5271D" stroke-width="2.6" fill="none" marker-end="url(#mko)"/>
+<rect x="140" y="384" width="64" height="22" rx="11.0" style="fill:#fff;stroke:#C9CFDA;stroke-width:1"/><text x="172.0" y="399.3" style="font:800 12px 'Noto Sans KR',sans-serif;text-anchor:middle;fill:#2B3548">ADP+Pᵢ</text><path d="M212 418L142 418" stroke="#5B6578" stroke-width="2.4" fill="none" marker-end="url(#mk)"/>
+<rect x="146" y="424" width="54" height="22" rx="11.0" style="fill:#fff;stroke:#C9CFDA;stroke-width:1"/><text x="173.0" y="439.3" style="font:800 12px 'Noto Sans KR',sans-serif;text-anchor:middle;fill:#2B3548">NADP⁺</text><path d="M212 456L142 456" stroke="#5B6578" stroke-width="2.4" fill="none" marker-end="url(#mk)"/>
+<path d="M82 440L82 562" stroke="#5B6578" stroke-width="2.4" fill="none" marker-end="url(#mk)"/><rect x="46" y="566" width="72" height="26" rx="13.0" style="fill:#A5271D;stroke:#7A1B14;stroke-width:1"/><text x="82.0" y="583.3" style="font:800 14px 'Noto Sans KR',sans-serif;text-anchor:middle;fill:#fff">O₂</text>
+<path d="M262 428L262 562" stroke="#5B6578" stroke-width="2.4" fill="none" marker-end="url(#mk)"/><rect x="206" y="566" width="112" height="26" rx="13.0" style="fill:#E4F2EA;stroke:#1F7A45;stroke-width:1"/><text x="262.0" y="583.3" style="font:800 14px 'Noto Sans KR',sans-serif;text-anchor:middle;fill:#14502D">당 (G3P)</text>
+<text x="24" y="488" style="font:700 12.5px 'Noto Sans KR',sans-serif;fill:#4A5568;text-anchor:start">스트로마</text>
+<rect x="14" y="612" width="162" height="136" rx="8" fill="#fff" stroke="#D9D7CF" stroke-width="1.5"/><path d="M14 620a8 8 0 0 1 8 -8h146a8 8 0 0 1 8 8v18h-162z" fill="#14213A"/><text x="95.0" y="631" style="font:800 14px 'Noto Sans KR',sans-serif;fill:#fff;text-anchor:middle">명반응</text><text x="24" y="660" style="font:500 12.5px 'Noto Sans KR',sans-serif;fill:#2B3548;text-anchor:start">· 틸라코이드 막에서</text><text x="24" y="679" style="font:500 12.5px 'Noto Sans KR',sans-serif;fill:#2B3548;text-anchor:start">· 빛에너지 → ATP,</text><text x="24" y="698" style="font:500 12.5px 'Noto Sans KR',sans-serif;fill:#2B3548;text-anchor:start">  NADPH</text><text x="24" y="717" style="font:500 12.5px 'Noto Sans KR',sans-serif;fill:#2B3548;text-anchor:start">· 물 분해, O₂ 방출</text>
+<rect x="184" y="612" width="162" height="136" rx="8" fill="#fff" stroke="#D9D7CF" stroke-width="1.5"/><path d="M184 620a8 8 0 0 1 8 -8h146a8 8 0 0 1 8 8v18h-162z" fill="#A5271D"/><text x="265.0" y="631" style="font:800 14px 'Noto Sans KR',sans-serif;fill:#fff;text-anchor:middle">캘빈 회로</text><text x="194" y="660" style="font:500 12.5px 'Noto Sans KR',sans-serif;fill:#2B3548;text-anchor:start">· 스트로마에서</text><text x="194" y="679" style="font:500 12.5px 'Noto Sans KR',sans-serif;fill:#2B3548;text-anchor:start">· ATP, NADPH로</text><text x="194" y="698" style="font:500 12.5px 'Noto Sans KR',sans-serif;fill:#2B3548;text-anchor:start">  CO₂ → G3P</text><text x="194" y="717" style="font:500 12.5px 'Noto Sans KR',sans-serif;fill:#2B3548;text-anchor:start">· ADP, NADP⁺는</text><text x="194" y="736" style="font:500 12.5px 'Noto Sans KR',sans-serif;fill:#2B3548;text-anchor:start">  명반응으로 복귀</text>
+</svg>
 <p class="hint">네모와 원을 누르면 그 단계 안으로 들어가요. 빨간 선은 명반응이 만든 ATP와 NADPH가 캘빈 회로로 가는 경로예요.</p>
 <div class="more"><button data-go="step4" type="button">④ 광합성 vs 세포호흡</button><button data-go="step5" type="button">⑤ 실험 정리</button><button data-go="check" type="button">문제 풀 때 체크</button></div>
 </div>
@@ -187,27 +211,7 @@ var NAMES=['map','step1','step2','step3','step4','step5','check'];
 var TITLE={step1:'① 광합성 색소',step2:'② 명반응',step3:'③ 캘빈 회로',step4:'④ 광합성 vs 호흡',step5:'⑤ 실험 정리',check:'문제 풀 때 체크'};
 var NSTEPS=5,MAPTITLE='큰 그림';
 
-/* ---------- 큰 그림 ---------- */
-(function(){
-  var s='<circle cx="44" cy="30" r="13" fill="#F4D67A" stroke="#B58A12" stroke-width="1.5"/>';
-  for(var i=0;i<8;i++){var a=i*Math.PI/4;s+='<line x1="'+(44+18*Math.cos(a)).toFixed(1)+'" y1="'+(30+18*Math.sin(a)).toFixed(1)+'" x2="'+(44+24*Math.cos(a)).toFixed(1)+'" y2="'+(30+24*Math.sin(a)).toFixed(1)+'" stroke="#D9A520" stroke-width="2.2"/>';}
-  s+=T(78,34,'빛','m-s');
-  s+=line(46,58,62,104,'m-y','');
-  s+='<rect class="m-chl" x="4" y="84" width="352" height="428" rx="56"/>';
-  s+='<rect class="m-thy" x="14" y="96" width="332" height="156" rx="24"/>';
-  s+=T(336,114,'틸라코이드 막','m-l','end');
-  s+=T(20,496,'스트로마','m-s')+T(344,496,'엽록체','m-s','end');
-  s+=chip(250,50,40,'H₂O','cb')+line(250,60,250,148,'m-g','mk');
-  s+=chip(312,50,34,'O₂','cg')+line(312,148,312,62,'m-g','mk');
-  s+='<g class="hit" data-go="step1" tabindex="0" role="button" aria-label="광합성 색소 자세히 보기"><rect class="shape s1" x="24" y="104" width="150" height="34" rx="10"/>'+T(99,126,'① 색소 · 광계','m-b','middle','font-size:13px')+'</g>';
-  s+='<g class="hit" data-go="step2" tabindex="0" role="button" aria-label="명반응 자세히 보기"><rect class="shape s2" x="24" y="150" width="312" height="84" rx="12"/>'+T(180,184,'② 명반응','m-b')+T(180,206,'H₂O → O₂ · 전자 전달 · 화학삼투','m-w')+'</g>';
-  s+=line(112,234,138,330,'m-e','mko')+chip(62,268,44,'ATP','cy')+chip(62,292,60,'NADPH','co');
-  s+=line(232,334,254,238,'m-g','mk')+chip(298,268,76,'ADP + Pi','cx')+chip(298,292,58,'NADP⁺','cx');
-  s+='<g class="hit" data-go="step3" tabindex="0" role="button" aria-label="캘빈 회로 자세히 보기"><circle class="shape s3" cx="180" cy="392" r="70"/>'+T(180,388,'③ 캘빈 회로','m-b')+T(180,408,'CO₂ → G3P','m-w')+'</g>';
-  s+=chip(46,372,44,'CO₂','cg')+line(20,392,108,392,'m-g','mk');
-  s+=chip(306,372,84,'G3P (당)','cg')+line(250,392,342,392,'m-g','mk');
-  setting('map',s);
-})();
+
 
 /* ---------- ① 색소 ---------- */
 (function(){
