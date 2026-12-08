@@ -69,7 +69,7 @@ L.addEventListener("click",function(e){
   small.textContent="준비 중…";
   fetch(url).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){
     var f=new File([b],name,{type:"application/pdf"});
-    if(navigator.canShare&&navigator.canShare({files:[f]})){
+    if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){
       return navigator.share({files:[f],title:name}).catch(function(){});
     }
     var u=URL.createObjectURL(b),t=document.createElement("a");t.href=u;t.download=name;document.body.appendChild(t);t.click();t.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);
