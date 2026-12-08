@@ -60,71 +60,35 @@
 #map .b1{fill:#3B6AA3}#map .b2{fill:#4F6D96}#map .b3{fill:#A5271D}#map .b4{fill:#14213A}
 #map .atp{fill:#F4D67A;stroke:#B58A12;stroke-width:2}
 #map .atp-t{font:900 14px 'Noto Sans KR',sans-serif;fill:#3b2a00;text-anchor:middle}
+#map .ch{fill:#fff;stroke:none}
+#map .ch-t{font:800 12.5px 'Noto Sans KR',sans-serif;text-anchor:middle}
+#map .st{text-anchor:start}
+#map .m-ti{font:800 14px 'Noto Sans KR',sans-serif;fill:#14213A}
 #map .hit{cursor:pointer;outline:none}
 #map .hit:hover .shape{filter:brightness(1.13)}
 #map .hit:focus-visible .shape{stroke:var(--ink);stroke-width:4}
 </style>
-<svg id="map" viewBox="0 0 360 600" role="group" aria-label="세포호흡 4단계 지도. 각 단계를 누르면 세부 내용이 열린다" style="width:100%;max-width:520px;height:auto;display:block;margin:10px auto 0">
+<svg id="map" viewBox="0 0 360 756" role="group" aria-label="세포호흡 4단계 지도. 각 단계를 누르면 세부 내용이 열린다" style="width:100%;max-width:520px;height:auto;display:block;margin:10px auto 0">
 <defs>
 <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B6578"/></marker>
 <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#A5271D"/></marker>
+<marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#F4D67A"/></marker>
 </defs>
-<text class="m-s" x="34" y="18">세포질</text>
-<rect class="m-mito" x="4" y="150" width="352" height="440" rx="60"/>
-<text class="m-s" x="344" y="172" text-anchor="end">미토콘드리아</text>
-
-<!-- electron rail -->
-<path class="m-e" d="M34 59H18V475H32" marker-end="url(#ao)"/>
-<path class="m-e" d="M34 216H18"/>
-<path class="m-e" d="M69 340H18"/>
-<text class="m-o" transform="translate(11 305) rotate(-90)" text-anchor="middle">NADH · FADH₂ 의 전자</text>
-
-<!-- flow arrows -->
-<path class="m-g" d="M127 90V183" marker-end="url(#ak)"/><text class="m-l" x="135" y="142">피루브산 2분자</text>
-<path class="m-g" d="M127 247V280" marker-end="url(#ak)"/><text class="m-l" x="135" y="268">아세틸 CoA</text>
-<path class="m-g" d="M220 216H262" marker-end="url(#ak)"/><text class="m-l" x="268" y="220">CO₂</text>
-<path class="m-g" d="M185 322H262" marker-end="url(#ak)"/><text class="m-l" x="268" y="326">CO₂</text>
-
-<!-- step 1 -->
-<g class="hit" data-go="step1" tabindex="0" role="button" aria-label="해당과정 자세히 보기">
-<rect class="shape b1" x="34" y="28" width="186" height="62" rx="12"/>
-<text class="m-b" x="127" y="55">① 해당과정</text><text class="m-w" x="127" y="75">포도당 → 피루브산</text>
-</g>
-<path class="m-g" d="M220 59H262" marker-end="url(#ak)"/>
-<g class="hit" data-go="step1" tabindex="0" role="button" aria-label="해당과정 ATP 자세히 보기">
-<circle class="shape atp" cx="290" cy="59" r="26"/><text class="atp-t" x="290" y="63">ATP</text>
-</g>
-<text class="m-l" x="290" y="102" text-anchor="middle">기질 수준 인산화</text><text class="m-l" x="290" y="116" text-anchor="middle">순 2ATP</text>
-
-<!-- step 2 -->
-<g class="hit" data-go="step2" tabindex="0" role="button" aria-label="피루브산 산화 자세히 보기">
-<rect class="shape b2" x="34" y="185" width="186" height="62" rx="12"/>
-<text class="m-b" x="127" y="212">② 피루브산 산화</text><text class="m-w" x="127" y="232">피루브산 → 아세틸 CoA</text>
-</g>
-
-<!-- step 3 -->
-<g class="hit" data-go="step3" tabindex="0" role="button" aria-label="TCA cycle 자세히 보기">
-<circle class="shape b3" cx="127" cy="340" r="58"/>
-<text class="m-b" x="127" y="336">③ 시트르산</text><text class="m-w" x="127" y="355">회로 (TCA)</text>
-</g>
-<path class="m-g" d="M183 362L262 374" marker-end="url(#ak)"/>
-<g class="hit" data-go="step3" tabindex="0" role="button" aria-label="TCA cycle ATP 자세히 보기">
-<circle class="shape atp" cx="290" cy="378" r="26"/><text class="atp-t" x="290" y="382">ATP</text>
-</g>
-<text class="m-l" x="290" y="420" text-anchor="middle">기질 수준 인산화</text><text class="m-l" x="290" y="434" text-anchor="middle">2ATP</text>
-
-<!-- step 4 -->
-<g class="hit" data-go="step4" tabindex="0" role="button" aria-label="산화적 인산화 자세히 보기">
-<rect class="shape b4" x="34" y="445" width="306" height="68" rx="12"/>
-<text class="m-b" x="187" y="473">④ 산화적 인산화</text><text class="m-w" x="187" y="494">전자 전달 + 화학삼투 (mt 내막)</text>
-</g>
-<path class="m-g" d="M290 513V530" marker-end="url(#ak)"/>
-<g class="hit" data-go="step4" tabindex="0" role="button" aria-label="산화적 인산화 ATP 자세히 보기">
-<circle class="shape atp" cx="290" cy="556" r="24"/><text class="atp-t" x="290" y="560">ATP</text>
-</g>
-<text class="m-l" x="42" y="552">산화적 인산화로</text><text class="m-l" x="42" y="568">약 26~28ATP</text>
+<text class="m-s" x="24" y="18">세포질</text>
+<rect class="m-mito" x="4" y="208" width="352" height="432" rx="56"/>
+<text class="m-s" x="338" y="230" text-anchor="end">미토콘드리아 (기질)</text>
+<rect x="120" y="26" width="120" height="24" rx="12" fill="#fff" stroke="#B3C0D4" stroke-width="1.5"/><text class="m-ti" x="180" y="43" text-anchor="middle" style="font-size:13px">포도당 C₆H₁₂O₆</text>
+<path class="m-g" d="M180 50V74" marker-end="url(#ak)"/>
+<path class="m-e" d="M24 114H12V555H24" marker-end="url(#ao)"/><path class="m-e" d="M24 283H12"/><path class="m-e" d="M24 402H12"/>
+<g class="hit" data-go="step1" tabindex="0" role="button" aria-label="해당과정 자세히 보기"><rect class="shape b1" x="24" y="76" width="322" height="76" rx="12"/><text class="m-b st" x="38" y="102">① 해당과정</text><text class="m-w st" x="38" y="123">포도당 → 피루브산 ×2</text><rect class="ch" x="226" y="90" width="108" height="22" rx="11" style="fill:#F4D67A"/><text class="ch-t" x="280.0" y="105.5" style="fill:#3b2a00">ATP +2 (순)</text><rect class="ch" x="226" y="118" width="108" height="22" rx="11" style="fill:#fff"/><text class="ch-t" x="280.0" y="133.5" style="fill:#A5271D">NADH ×2</text><text class="m-w st" x="38" y="142" style="font-size:12px">세포질 · 산소 없이 진행</text></g>
+<path class="m-g" d="M88 152V248" marker-end="url(#ak)"/><text class="m-l" x="100" y="192">피루브산 ×2</text>
+<g class="hit" data-go="step2" tabindex="0" role="button" aria-label="피루브산 산화 자세히 보기"><rect class="shape b2" x="24" y="250" width="322" height="66" rx="12"/><text class="m-b st" x="38" y="276">② 피루브산 산화</text><text class="m-w st" x="38" y="297">피루브산 → 아세틸 CoA ×2</text><rect class="ch" x="226" y="262" width="108" height="22" rx="11" style="fill:#fff"/><text class="ch-t" x="280.0" y="277.5" style="fill:#2B3548">CO₂ ×2</text><rect class="ch" x="226" y="288" width="108" height="22" rx="11" style="fill:#fff"/><text class="ch-t" x="280.0" y="303.5" style="fill:#A5271D">NADH ×2</text></g>
+<path class="m-g" d="M88 316V344" marker-end="url(#ak)"/><text class="m-l" x="100" y="336">아세틸 CoA ×2</text>
+<g class="hit" data-go="step3" tabindex="0" role="button" aria-label="TCA 회로 자세히 보기"><rect class="shape b3" x="24" y="346" width="322" height="112" rx="12"/><text class="m-b st" x="38" y="372">③ 시트르산 회로</text><text class="m-w st" x="38" y="393">아세틸 CoA → CO₂ (2회전)</text><rect class="ch" x="200" y="360" width="64" height="22" rx="11" style="fill:#fff"/><text class="ch-t" x="232.0" y="375.5" style="fill:#2B3548">CO₂ ×4</text><rect class="ch" x="270" y="360" width="66" height="22" rx="11" style="fill:#F4D67A"/><text class="ch-t" x="303.0" y="375.5" style="fill:#3b2a00">ATP ×2</text><rect class="ch" x="200" y="390" width="64" height="22" rx="11" style="fill:#fff"/><text class="ch-t" x="232.0" y="405.5" style="fill:#A5271D">NADH ×6</text><rect class="ch" x="270" y="390" width="66" height="22" rx="11" style="fill:#fff"/><text class="ch-t" x="303.0" y="405.5" style="fill:#A5271D">FADH₂ ×2</text><text class="m-w st" x="38" y="102" style="display:none"></text><text class="m-w st" x="38" y="436" style="font-size:12px">기질 · 8단계 회로</text></g>
+<g class="hit" data-go="step4" tabindex="0" role="button" aria-label="산화적 인산화 자세히 보기"><rect class="shape b4" x="24" y="490" width="322" height="130" rx="12"/><text class="m-b st" x="38" y="516">④ 산화적 인산화</text><text class="m-w st" x="38" y="537">전자 전달 + 화학삼투 · 내막</text><rect class="ch" x="236" y="500" width="100" height="22" rx="11" style="fill:#fff"/><text class="ch-t" x="286.0" y="515.5" style="fill:#2B3548">O₂ → H₂O</text><rect class="ch" x="236" y="526" width="100" height="22" rx="11" style="fill:#F4D67A"/><text class="ch-t" x="286.0" y="541.5" style="fill:#3b2a00">ATP 26~28</text><line x1="32" y1="582" x2="338" y2="582" stroke="#8FA3C8" stroke-width="3"/><path d="M62 566V552" stroke="#F4D67A" stroke-width="2.2" fill="none" marker-end="url(#aw)"/><rect x="40" y="568" width="44" height="28" rx="7" fill="#6B7FA8"/><text class="ch-t" x="62" y="587" style="fill:#fff">Ⅰ</text><path d="M114 566V552" stroke="#F4D67A" stroke-width="2.2" fill="none" marker-end="url(#aw)"/><rect x="92" y="568" width="44" height="28" rx="7" fill="#6B7FA8"/><text class="ch-t" x="114" y="587" style="fill:#fff">Ⅲ</text><path d="M166 566V552" stroke="#F4D67A" stroke-width="2.2" fill="none" marker-end="url(#aw)"/><rect x="144" y="568" width="44" height="28" rx="7" fill="#6B7FA8"/><text class="ch-t" x="166" y="587" style="fill:#fff">Ⅳ</text><path d="M284 550V564" stroke="#F4D67A" stroke-width="2.2" fill="none" marker-end="url(#aw)"/><rect x="262" y="566" width="44" height="32" rx="8" fill="#F4D67A"/><text class="ch-t" x="284" y="587" style="fill:#3b2a00">ATP</text><text class="m-w st" x="38" y="613" style="font-size:12px">전자 전달계 (H⁺ 펌프)</text><text class="m-w" x="284" y="613" style="font-size:12px">합성효소</text></g>
+<text class="m-ti" x="24" y="668">포도당 1분자 → 총 약 30~32 ATP</text><g class="hit" data-go="step6" tabindex="0" role="button" aria-label="ATP 계산 자세히 보기"><rect class="shape" x="24" y="678" width="40" height="30" rx="6" fill="#F4D67A" stroke="#B58A12" stroke-width="1.5"/><text class="ch-t" x="44" y="698" style="fill:#3b2a00">4</text><rect class="shape" x="64" y="678" width="282" height="30" rx="6" fill="#14213A"/><text class="ch-t" x="205" y="698" style="fill:#fff;font-size:13px">산화적 인산화 26~28</text></g><text class="m-l" x="24" y="728">노랑 4 = 기질 수준 인산화 (해당 2 + TCA 2)</text><text class="m-l" x="24" y="746" style="fill:#A5271D">붉은 선 = NADH 10 · FADH₂ 2 의 전자를 ④로 운반</text>
 </svg>
-<p class="hint">네모와 원을 누르면 그 단계 안으로 들어가요. 붉은 선은 NADH와 FADH₂가 전자를 ④로 가져가는 경로예요.</p>
+<p class="hint">네모와 원을 누르면 그 단계 안으로 들어가요. 붉은 선은 NADH와 FADH₂가 전자를 ④로 가져가는 경로이고, 칩은 각 단계의 산출물이에요.</p>
 <div class="more"><button data-go="step5" type="button">⑤ 발효 (O₂ 없을 때)</button><button data-go="step6" type="button">⑥ ATP 계산</button><button data-go="step7" type="button">⑦ 다른 영양소</button><button data-go="check" type="button">문제 풀 때 체크</button></div>
 </div>
 <div class="card">
