@@ -13,8 +13,8 @@
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <marker id="mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a8f8b"/></marker>
-<marker id="mko" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
-<marker id="mkg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker>
+<marker id="mko" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#A5271D"/></marker>
+<marker id="mkg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1F7A45"/></marker>
 </defs></svg>
 
 <div class="top"><div class="wrap">
@@ -36,30 +36,30 @@
 <div class="eq">6CO₂ + 12H₂O + 빛에너지 → C₆H₁₂O₆ + 6O₂ + 6H₂O</div>
 <style>
 :root{--chl:#E4F2E6;--thy:#CFE6D3}
-#map .m-chl{fill:var(--chl);stroke:#7cc78a;stroke-width:2}
+#map .m-chl{fill:var(--chl);stroke:#9CC9AE;stroke-width:2}
 #map .m-thy{fill:var(--thy)}
 #map .m-s{font:500 12px 'Noto Sans KR',sans-serif;fill:var(--mute)}
 #map .m-l{font:500 11px 'Noto Sans KR',sans-serif;fill:var(--mute)}
 #map .m-b{font:900 14px 'Noto Sans KR',sans-serif;fill:#fff;text-anchor:middle}
 #map .m-w{font:500 11.5px 'Noto Sans KR',sans-serif;fill:#fff;opacity:.93;text-anchor:middle}
 #map .m-g{stroke:#8a8f8b;stroke-width:2;fill:none}
-#map .m-e{stroke:#ea580c;stroke-width:2.2;fill:none}
-#map .m-y{stroke:#f59e0b;stroke-width:2.4;fill:none}
-#map .s1{fill:#2f7d3a}#map .s2{fill:#15803d}#map .s3{fill:#0f766e}
+#map .m-e{stroke:#A5271D;stroke-width:2.2;fill:none}
+#map .m-y{stroke:#D9A520;stroke-width:2.4;fill:none}
+#map .s1{fill:#1F7A45}#map .s2{fill:#1F7A45}#map .s3{fill:#14213A}
 #map g[class^=c] rect{stroke-width:1}
 #map g[class^=c] text{font:700 10.5px 'Noto Sans KR',sans-serif}
-#map .cr rect{fill:#fbd5d5;stroke:#c0392b}#map .cr text{fill:#7f1d1d}
-#map .cg rect{fill:#cdeedb;stroke:#16a34a}#map .cg text{fill:#14532d}
-#map .co rect{fill:#ffe0c7;stroke:#ea580c}#map .co text{fill:#7c2d0a}
-#map .cy rect{fill:#fbe9a6;stroke:#c58a00}#map .cy text{fill:#5a4200}
-#map .cb rect{fill:#d6e6fb;stroke:#3b82f6}#map .cb text{fill:#123a6b}
+#map .cr rect{fill:#F8E8E6;stroke:#A5271D}#map .cr text{fill:#7A1B14}
+#map .cg rect{fill:#E4F2EA;stroke:#1F7A45}#map .cg text{fill:#14502D}
+#map .co rect{fill:#DCE4F0;stroke:#4F6D96}#map .co text{fill:#14213A}
+#map .cy rect{fill:#F7ECC4;stroke:#B58A12}#map .cy text{fill:#5a4200}
+#map .cb rect{fill:#D6E6FB;stroke:#3B6AA3}#map .cb text{fill:#14213A}
 #map .cx rect{fill:#e5e7e3;stroke:#8a8f8b}#map .cx text{fill:#333}
 #map .hit{cursor:pointer;outline:none}
 #map .hit:hover .shape{filter:brightness(1.12)}
 #map .hit:focus-visible .shape{stroke:var(--ink);stroke-width:4}
 </style>
 <svg id="map" viewBox="0 0 360 520" role="group" aria-label="광합성 큰 그림. 단계를 누르면 세부 내용이 열린다" style="width:100%;max-width:520px;height:auto;display:block;margin:10px auto 0"></svg>
-<p class="hint">네모와 원을 누르면 그 단계 안으로 들어가요. 주황 선은 명반응이 만든 ATP와 NADPH가 캘빈 회로로 가는 경로예요.</p>
+<p class="hint">네모와 원을 누르면 그 단계 안으로 들어가요. 빨간 선은 명반응이 만든 ATP와 NADPH가 캘빈 회로로 가는 경로예요.</p>
 <div class="more"><button data-go="step4" type="button">④ 광합성 vs 세포호흡</button><button data-go="step5" type="button">⑤ 실험 정리</button><button data-go="check" type="button">문제 풀 때 체크</button></div>
 </div>
 <div class="card">
@@ -109,7 +109,7 @@
 <div class="vh"><span class="n">2</span><h2>명반응</h2><span class="loc">틸라코이드 막</span></div>
 <p class="one">빛에너지로 물을 분해해 O₂를 내고, 전자 전달로 H⁺ 기울기를 만들어 ATP를, 전자의 최종 수용체인 NADP⁺로 NADPH를 만든다.</p>
 <div class="dia"><svg id="g2" data-st="lin" viewBox="0 0 360 342" role="group" aria-label="명반응 전자 전달과 화학삼투"></svg></div>
-<div class="leg"><span class="l-x">회색 점선 = 전자 이동</span><span class="l-o">주황 = H⁺ 능동수송</span><span class="l-g">초록 = H⁺ 촉진 확산</span></div>
+<div class="leg"><span class="l-x">회색 점선 = 전자 이동</span><span class="l-r">빨강 = H⁺ 능동수송</span><span class="l-g">초록 = H⁺ 촉진 확산</span></div>
 <div class="cap"></div>
 <div class="stp"><button data-d="-1" type="button">◀ 이전</button><span class="cnt"></span><button data-d="1" type="button">다음 ▶</button></div>
 <h3>선형과 순환 전자 흐름 비교</h3>
@@ -189,8 +189,8 @@ var NSTEPS=5,MAPTITLE='큰 그림';
 
 /* ---------- 큰 그림 ---------- */
 (function(){
-  var s='<circle cx="44" cy="30" r="13" fill="#f6c23e" stroke="#c58a00" stroke-width="1.5"/>';
-  for(var i=0;i<8;i++){var a=i*Math.PI/4;s+='<line x1="'+(44+18*Math.cos(a)).toFixed(1)+'" y1="'+(30+18*Math.sin(a)).toFixed(1)+'" x2="'+(44+24*Math.cos(a)).toFixed(1)+'" y2="'+(30+24*Math.sin(a)).toFixed(1)+'" stroke="#f59e0b" stroke-width="2.2"/>';}
+  var s='<circle cx="44" cy="30" r="13" fill="#F4D67A" stroke="#B58A12" stroke-width="1.5"/>';
+  for(var i=0;i<8;i++){var a=i*Math.PI/4;s+='<line x1="'+(44+18*Math.cos(a)).toFixed(1)+'" y1="'+(30+18*Math.sin(a)).toFixed(1)+'" x2="'+(44+24*Math.cos(a)).toFixed(1)+'" y2="'+(30+24*Math.sin(a)).toFixed(1)+'" stroke="#D9A520" stroke-width="2.2"/>';}
   s+=T(78,34,'빛','m-s');
   s+=line(46,58,62,104,'m-y','');
   s+='<rect class="m-chl" x="4" y="84" width="352" height="428" rx="56"/>';
@@ -224,16 +224,16 @@ var NSTEPS=5,MAPTITLE='큰 그림';
   s+=T(30,16,'400 nm','s')+T(185,16,'가시광선 파장','s','middle')+T(340,16,'700 nm','s','end');
   s+='<rect x="30" y="22" width="310" height="14" rx="3" fill="url(#spec)"/>';
   s+='<line x1="30" y1="198" x2="340" y2="198" stroke="var(--line)" stroke-width="1.5"/>'+T(30,60,'흡수율 · 광합성 속도 ↑','s');
-  s+=hs(1,'<path d="'+path(fa)+'" fill="none" stroke="transparent" stroke-width="16"/><path class="shape" d="'+path(fa)+'" fill="none" stroke="#15803d" stroke-width="2.6"/>'+chip(66,224,70,'엽록소 a','cg'),'엽록소 a');
-  s+=hs(2,'<path d="'+path(fb)+'" fill="none" stroke="#0e7490" stroke-width="2.4"/><path d="'+path(fc)+'" fill="none" stroke="#ea580c" stroke-width="2.4"/>'+chip(142,224,70,'엽록소 b','cb')+chip(230,224,88,'카로티노이드','co'),'보조 색소');
+  s+=hs(1,'<path d="'+path(fa)+'" fill="none" stroke="transparent" stroke-width="16"/><path class="shape" d="'+path(fa)+'" fill="none" stroke="#1F7A45" stroke-width="2.6"/>'+chip(66,224,70,'엽록소 a','cg'),'엽록소 a');
+  s+=hs(2,'<path d="'+path(fb)+'" fill="none" stroke="#4F6D96" stroke-width="2.4"/><path d="'+path(fc)+'" fill="none" stroke="#A5271D" stroke-width="2.4"/>'+chip(142,224,70,'엽록소 b','cb')+chip(230,224,88,'카로티노이드','co'),'보조 색소');
   s+=hs(3,'<path d="'+path(fw)+'" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="5 4"/>'+chip(312,224,76,'작용 스펙트럼','cx'),'작용 스펙트럼');
   var dots='';
-  for(var n=400;n<=700;n+=9){var c=Math.round(fw(n)*6);for(var j=0;j<c;j++){dots+='<circle cx="'+X(n).toFixed(1)+'" cy="'+(292-j*5.5)+'" r="2.4" fill="#7c2d12"/>';}}
-  s+=hs(4,'<rect class="shape" x="30" y="294" width="310" height="12" rx="3" fill="#4ade80"/>'+dots+'<rect x="30" y="308" width="310" height="5" fill="url(#spec)"/>'+chip(185,252,112,'Engelmann 실험','cx')+T(185,328,'해캄에 파장별로 빛을 비추고 호기성 세균이 모인 곳을 관찰','s','middle','font-size:10px'),'Engelmann 실험');
+  for(var n=400;n<=700;n+=9){var c=Math.round(fw(n)*6);for(var j=0;j<c;j++){dots+='<circle cx="'+X(n).toFixed(1)+'" cy="'+(292-j*5.5)+'" r="2.4" fill="#7A1B14"/>';}}
+  s+=hs(4,'<rect class="shape" x="30" y="294" width="310" height="12" rx="3" fill="#7FC29A"/>'+dots+'<rect x="30" y="308" width="310" height="5" fill="url(#spec)"/>'+chip(185,252,112,'Engelmann 실험','cx')+T(185,328,'해캄에 파장별로 빛을 비추고 호기성 세균이 모인 곳을 관찰','s','middle','font-size:10px'),'Engelmann 실험');
   var pg=[[48,396],[70,376],[70,416],[96,364],[96,428],[120,368],[120,424],[150,374],[150,418]],pc='';
-  pg.forEach(function(p){pc+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5.5" fill="#86efac" stroke="#16a34a"/>';});
-  s+=hs(5,'<ellipse class="shape" cx="100" cy="396" rx="92" ry="42" fill="var(--okb)" stroke="var(--line)" stroke-width="1.5"/>'+pc+'<line x1="14" y1="352" x2="46" y2="372" stroke="#f59e0b" stroke-width="2.4"/><line x1="58" y1="346" x2="78" y2="368" stroke="#f59e0b" stroke-width="2.4"/>'+line(56,396,112,396,'ag','mk')+line(78,380,114,392,'ag','mk')+line(78,412,114,400,'ag','mk')+chip(100,444,100,'집광 복합체','cg'),'집광 복합체');
-  s+=hs(6,'<circle class="shape" cx="132" cy="396" r="13" fill="#15803d"/>'+T(132,400,'RC','tw2','middle','font-size:10px')+line(146,396,232,396,'ao','mko')+chip(190,380,34,'e⁻','co')+'<rect class="shape" x="234" y="380" width="112" height="32" rx="9" fill="#4b3a8f"/>'+T(290,400,'1차 전자 수용체','tw2','middle','font-size:11px')+chip(172,350,70,'반응 중심','co'),'반응 중심');
+  pg.forEach(function(p){pc+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5.5" fill="#B9E0C8" stroke="#1F7A45"/>';});
+  s+=hs(5,'<ellipse class="shape" cx="100" cy="396" rx="92" ry="42" fill="var(--okb)" stroke="var(--line)" stroke-width="1.5"/>'+pc+'<line x1="14" y1="352" x2="46" y2="372" stroke="#D9A520" stroke-width="2.4"/><line x1="58" y1="346" x2="78" y2="368" stroke="#D9A520" stroke-width="2.4"/>'+line(56,396,112,396,'ag','mk')+line(78,380,114,392,'ag','mk')+line(78,412,114,400,'ag','mk')+chip(100,444,100,'집광 복합체','cg'),'집광 복합체');
+  s+=hs(6,'<circle class="shape" cx="132" cy="396" r="13" fill="#1F7A45"/>'+T(132,400,'RC','tw2','middle','font-size:10px')+line(146,396,232,396,'ao','mko')+chip(190,380,34,'e⁻','co')+'<rect class="shape" x="234" y="380" width="112" height="32" rx="9" fill="#14213A"/>'+T(290,400,'1차 전자 수용체','tw2','middle','font-size:11px')+chip(172,350,70,'반응 중심','co'),'반응 중심');
   setting('g1',s);
 })();
 var C1=[
@@ -252,13 +252,13 @@ var C1=[
   s+='<rect class="mito" x="0" y="160" width="360" height="44"/>';
   s+=T(8,334,'스트로마 (H⁺ 적음 · pH 높음)','s');
   s+=hs(6,'<rect class="shape" x="70" y="22" width="220" height="24" rx="12" fill="var(--okb)" stroke="var(--line)" stroke-width="1.5"/>'+T(180,38,'H⁺ 농도 기울기 (양성자 구동력)','t','middle','font-size:11px'),'H⁺ 농도 기울기');
-  s+=hs(1,'<g class="lin"><line x1="12" y1="56" x2="24" y2="136" stroke="#f59e0b" stroke-width="2.6"/>'+T(4,52,'빛','t','start','fill:#c58a00;font-size:11px')+'<rect class="shape cx2" x="8" y="138" width="58" height="88" rx="10"/>'+T(37,176,'광계 II','tw2','middle')+T(37,194,'P680','sw','middle')+'</g>','광계 II');
+  s+=hs(1,'<g class="lin"><line x1="12" y1="56" x2="24" y2="136" stroke="#D9A520" stroke-width="2.6"/>'+T(4,52,'빛','t','start','fill:#B58A12;font-size:11px')+'<rect class="shape cx2" x="8" y="138" width="58" height="88" rx="10"/>'+T(37,176,'광계 II','tw2','middle')+T(37,194,'P680','sw','middle')+'</g>','광계 II');
   s+=hs(2,'<g class="lin">'+chip(78,104,106,'H₂O → ½O₂ + 2H⁺','cb')+line(52,113,46,136,'ag fl','mk')+'</g>','물 분해');
-  s+=hs(3,'<g class="lin"><circle class="shape cx3" cx="88" cy="182" r="11"/>'+T(88,186,'PQ','tw2','middle','font-size:10px')+line(66,182,76,182,'ag fl','mk')+'</g><rect class="shape cx2" x="106" y="138" width="50" height="88" rx="10"/>'+T(131,178,'Cyt','tw2','middle','font-size:10.5px')+T(131,192,'b₆f','tw2','middle','font-size:10.5px')+'<path class="ao fl" d="M131 136V66" marker-end="url(#mko)"/>'+T(139,92,'H⁺','t','start','fill:#ea580c')+'<g class="lin">'+line(99,182,105,182,'ag','mk')+'</g>','PQ와 Cyt b6f');
-  s+=hs(4,'<path class="ag fl" d="M152 142L170 126" marker-end="url(#mk)"/><circle class="shape cx3" cx="181" cy="118" r="13"/>'+T(181,122,'PC','tw2','middle','font-size:10.5px')+'<path class="ag fl" d="M193 124L206 138" marker-end="url(#mk)"/><line x1="214" y1="56" x2="224" y2="136" stroke="#f59e0b" stroke-width="2.6"/>'+T(206,52,'빛','t','start','fill:#c58a00;font-size:11px')+'<rect class="shape cx2" x="198" y="138" width="58" height="88" rx="10"/>'+T(227,176,'광계 I','tw2','middle')+T(227,194,'P700','sw','middle'),'PC와 광계 I');
+  s+=hs(3,'<g class="lin"><circle class="shape cx3" cx="88" cy="182" r="11"/>'+T(88,186,'PQ','tw2','middle','font-size:10px')+line(66,182,76,182,'ag fl','mk')+'</g><rect class="shape cx2" x="106" y="138" width="50" height="88" rx="10"/>'+T(131,178,'Cyt','tw2','middle','font-size:10.5px')+T(131,192,'b₆f','tw2','middle','font-size:10.5px')+'<path class="ao fl" d="M131 136V66" marker-end="url(#mko)"/>'+T(139,92,'H⁺','t','start','fill:#A5271D')+'<g class="lin">'+line(99,182,105,182,'ag','mk')+'</g>','PQ와 Cyt b6f');
+  s+=hs(4,'<path class="ag fl" d="M152 142L170 126" marker-end="url(#mk)"/><circle class="shape cx3" cx="181" cy="118" r="13"/>'+T(181,122,'PC','tw2','middle','font-size:10.5px')+'<path class="ag fl" d="M193 124L206 138" marker-end="url(#mk)"/><line x1="214" y1="56" x2="224" y2="136" stroke="#D9A520" stroke-width="2.6"/>'+T(206,52,'빛','t','start','fill:#B58A12;font-size:11px')+'<rect class="shape cx2" x="198" y="138" width="58" height="88" rx="10"/>'+T(227,176,'광계 I','tw2','middle')+T(227,194,'P700','sw','middle'),'PC와 광계 I');
   s+=hs(5,'<path class="ag fl" d="M244 228L258 242" marker-end="url(#mk)"/><circle class="shape cx3" cx="268" cy="252" r="12"/>'+T(268,256,'Fd','tw2','middle','font-size:10.5px')+'<g class="lin"><path class="ag fl" d="M268 264V288" marker-end="url(#mk)"/>'+chip(226,298,108,'NADP⁺ → NADPH','cp')+'</g>','Fd와 NADPH 생성');
   s+='<g class="cycl"><path class="ao fl" d="M256 262H131V230" marker-end="url(#mko)"/>'+chip(193,278,108,'순환 전자 흐름','co')+'</g>';
-  s+=hs(7,'<rect class="shape cx2" x="296" y="138" width="56" height="88" rx="10"/>'+T(324,186,'F₀','tw2','middle')+'<circle class="shape cx2" cx="324" cy="254" r="22"/>'+T(324,258,'F₁','tw2','middle')+'<path class="agr fl" d="M324 66V134" marker-end="url(#mkg)"/>'+T(332,92,'H⁺','t','start','fill:#16a34a')+T(356,320,'ADP + Pi → ATP','s','end','font-size:10px')+T(356,334,'ATP 합성효소','t','end','font-size:10.5px'),'ATP 합성효소');
+  s+=hs(7,'<rect class="shape cx2" x="296" y="138" width="56" height="88" rx="10"/>'+T(324,186,'F₀','tw2','middle')+'<circle class="shape cx2" cx="324" cy="254" r="22"/>'+T(324,258,'F₁','tw2','middle')+'<path class="agr fl" d="M324 66V134" marker-end="url(#mkg)"/>'+T(332,92,'H⁺','t','start','fill:#1F7A45')+T(356,320,'ADP + Pi → ATP','s','end','font-size:10px')+T(356,334,'ATP 합성효소','t','end','font-size:10.5px'),'ATP 합성효소');
   setting('g2',s);
 })();
 var C2=[
@@ -280,7 +280,7 @@ var C2=[
   s+=hs(3,hit(92,266,140,134)+line(92,266,140,134,'ag','mk')+badge(116,200,3)+chip(46,170,84,'3 ATP → 3 ADP','co')+chip(50,222,92,'G3P 5 → RuBP 3','cx'),'RuBP 재생');
   s+=pill(180,104,130,'RuBP','C₅ × 3 = 15C')+pill(290,290,112,'3PG','C₃ × 6 = 18C')+pill(70,290,112,'G3P','C₃ × 6 = 18C');
   s+=hs(4,line(40,316,40,382,'agr','mkg')+badge(40,348,4)+chip(88,402,160,'G3P 1분자 → 포도당 등','cg'),'G3P 순생산');
-  s+=hs(5,'<rect class="shape" x="244" y="392" width="106" height="34" rx="10" fill="#15803d"/>'+T(297,413,'명반응','tw2','middle')+line(268,390,268,318,'ao','mko')+line(328,318,328,390,'ag','mk')+chip(268,342,76,'ATP · NADPH','co')+chip(318,368,72,'ADP · NADP⁺','cx'),'명반응과의 연결');
+  s+=hs(5,'<rect class="shape" x="244" y="392" width="106" height="34" rx="10" fill="#1F7A45"/>'+T(297,413,'명반응','tw2','middle')+line(268,390,268,318,'ao','mko')+line(328,318,328,390,'ag','mk')+chip(268,342,76,'ATP · NADPH','co')+chip(318,368,72,'ADP · NADP⁺','cx'),'명반응과의 연결');
   setting('g3',s);
 })();
 var C3=[
@@ -301,9 +301,9 @@ var C3=[
     return o;
   }
   var L=6,R=186;
-  s+=col(L,'엽록체 · 틸라코이드 막','#15803d')+col(R,'미토콘드리아 · 내막','#4b3a8f');
+  s+=col(L,'엽록체 · 틸라코이드 막','#1F7A45')+col(R,'미토콘드리아 · 내막','#14213A');
   s+=hs(1,chip(L+84,58,150,'H₂O (빛으로 전자 들뜸)','cb')+chip(R+84,58,150,'NADH · FADH₂','co')+T(180,84,'전자 공급원','s','middle','font-size:10.5px'),'전자 공급원');
-  s+=hs(3,T(L+84,104,'틸라코이드 내부','t','middle','fill:#ea580c;font-size:11px')+T(L+84,118,'H⁺ 많음 · pH 낮음','s','middle','font-size:10px')+T(L+84,222,'스트로마','t','middle','font-size:11px')+T(L+84,236,'ATP가 만들어지는 쪽','s','middle','font-size:10px')+T(R+84,104,'막 사이 공간','t','middle','fill:#ea580c;font-size:11px')+T(R+84,118,'H⁺ 많음 · pH 낮음','s','middle','font-size:10px')+T(R+84,222,'기질','t','middle','font-size:11px')+T(R+84,236,'ATP가 만들어지는 쪽','s','middle','font-size:10px'),'H⁺가 많은 곳');
+  s+=hs(3,T(L+84,104,'틸라코이드 내부','t','middle','fill:#A5271D;font-size:11px')+T(L+84,118,'H⁺ 많음 · pH 낮음','s','middle','font-size:10px')+T(L+84,222,'스트로마','t','middle','font-size:11px')+T(L+84,236,'ATP가 만들어지는 쪽','s','middle','font-size:10px')+T(R+84,104,'막 사이 공간','t','middle','fill:#A5271D;font-size:11px')+T(R+84,118,'H⁺ 많음 · pH 낮음','s','middle','font-size:10px')+T(R+84,222,'기질','t','middle','font-size:11px')+T(R+84,236,'ATP가 만들어지는 쪽','s','middle','font-size:10px'),'H⁺가 많은 곳');
   function etc(x){return '<rect class="shape cx2" x="'+(x+14)+'" y="136" width="64" height="62" rx="10"/>'+T(x+46,164,'전자','tw2','middle','font-size:10.5px')+T(x+46,178,'전달계','tw2','middle','font-size:10.5px')+'<path class="ao fl" d="M'+(x+46)+' 134V128" marker-end="url(#mko)"/>';}
   s+=hs(2,etc(L)+etc(R)+'<path class="ao fl" d="M'+(L+46)+' 134V126" marker-end="url(#mko)"/>','H⁺ 능동수송');
   function syn(x){return '<rect class="shape cx2" x="'+(x+108)+'" y="136" width="46" height="62" rx="10"/>'+T(x+131,162,'ATP','tw2','middle','font-size:10px')+T(x+131,175,'합성','tw2','middle','font-size:10px')+T(x+131,188,'효소','tw2','middle','font-size:10px')+'<path class="agr fl" d="M'+(x+131)+' 124V134" marker-end="url(#mkg)"/>';}
@@ -325,15 +325,15 @@ var C4=[
   var s='';
   function fl(cx,cy,fill){return '<path d="M'+(cx-9)+' '+(cy-26)+'h18v18l16 28q4 8-4 8h-42q-8 0-4-8l16-28z" fill="'+fill+'" stroke="var(--mute)" stroke-width="1.5"/>';}
   function frame(y,ttl){return '<rect class="pill" x="4" y="'+y+'" width="352" height="106" rx="12"/>'+chip(52,y+16,84,ttl,'cx');}
-  s+=hs(1,frame(4,'① Hill 반응')+fl(60,66,'#bbf7d0')+T(60,104,'엽록체 + Fe³⁺','s','middle','font-size:10px')+'<line x1="8" y1="40" x2="32" y2="58" stroke="#f59e0b" stroke-width="2.4"/>'+T(8,76,'빛','t','start','fill:#c58a00;font-size:10.5px')+T(112,46,'CO₂ 없이 빛과 물만 있어도','t','start','font-size:11.5px')+chip(146,70,100,'Fe³⁺ → Fe²⁺','co')+chip(254,70,76,'O₂ 발생','cg')+T(112,96,'물이 분해되어 전자가 철(III)에 전달된다','s','start','font-size:10px'),'Hill 반응');
-  s+=hs(2,frame(118,'② ¹⁸O 추적')+fl(60,180,'#bfdbfe')+fl(200,180,'#bfdbfe')+T(60,220,'C¹⁸O₂ + H₂O','s','middle','font-size:10px')+T(200,220,'CO₂ + H₂¹⁸O','s','middle','font-size:10px')+chip(110,160,60,'→ O₂','cg')+chip(250,160,60,'→ ¹⁸O₂','cr')+T(300,190,'발생한 O₂는','s','middle','font-size:10px')+T(300,204,'물에서 나온다','s','middle','font-size:10px'),'18O 추적 실험');
+  s+=hs(1,frame(4,'① Hill 반응')+fl(60,66,'#D4EBDC')+T(60,104,'엽록체 + Fe³⁺','s','middle','font-size:10px')+'<line x1="8" y1="40" x2="32" y2="58" stroke="#D9A520" stroke-width="2.4"/>'+T(8,76,'빛','t','start','fill:#B58A12;font-size:10.5px')+T(112,46,'CO₂ 없이 빛과 물만 있어도','t','start','font-size:11.5px')+chip(146,70,100,'Fe³⁺ → Fe²⁺','co')+chip(254,70,76,'O₂ 발생','cg')+T(112,96,'물이 분해되어 전자가 철(III)에 전달된다','s','start','font-size:10px'),'Hill 반응');
+  s+=hs(2,frame(118,'② ¹⁸O 추적')+fl(60,180,'#D6E6FB')+fl(200,180,'#D6E6FB')+T(60,220,'C¹⁸O₂ + H₂O','s','middle','font-size:10px')+T(200,220,'CO₂ + H₂¹⁸O','s','middle','font-size:10px')+chip(110,160,60,'→ O₂','cg')+chip(250,160,60,'→ ¹⁸O₂','cr')+T(300,190,'발생한 O₂는','s','middle','font-size:10px')+T(300,204,'물에서 나온다','s','middle','font-size:10px'),'18O 추적 실험');
   var g='<line x1="30" y1="330" x2="30" y2="262" stroke="var(--mute)"/><line x1="30" y1="330" x2="210" y2="330" stroke="var(--mute)"/>'
-   +'<path d="M30 290H110C118 290 124 306 128 322L150 328H206" fill="none" stroke="#15803d" stroke-width="2.6"/><line x1="110" y1="262" x2="110" y2="330" stroke="#ea580c" stroke-dasharray="4 3"/>'
-   +T(110,258,'빛 OFF','t','middle','fill:#ea580c;font-size:10.5px')+T(36,274,'CO₂ 고정 속도','s','start','font-size:9.5px')+T(196,344,'시간','s','start','font-size:9.5px');
+   +'<path d="M30 290H110C118 290 124 306 128 322L150 328H206" fill="none" stroke="#1F7A45" stroke-width="2.6"/><line x1="110" y1="262" x2="110" y2="330" stroke="#A5271D" stroke-dasharray="4 3"/>'
+   +T(110,258,'빛 OFF','t','middle','fill:#A5271D;font-size:10.5px')+T(36,274,'CO₂ 고정 속도','s','start','font-size:9.5px')+T(196,344,'시간','s','start','font-size:9.5px');
   s+=hs(3,frame(232,'③ 빛 차단')+g+T(222,284,'빛을 꺼도 잠시 CO₂ 고정이','t','start','font-size:11px')+T(222,300,'계속되다 0이 된다','t','start','font-size:11px')+T(222,320,'남은 ATP·NADPH 소진','s','start','font-size:9.5px'),'빛 차단 실험');
   var b='<line x1="20" y1="434" x2="220" y2="434" stroke="var(--mute)"/>';
   function bar(x,h,c,l){return '<rect x="'+x+'" y="'+(434-h)+'" width="24" height="'+h+'" rx="3" fill="'+c+'"/>'+T(x+12,446,l,'s','middle','font-size:9px');}
-  b+=bar(34,20,'#ea580c','RuBP')+bar(64,40,'#7c6bc0','3PG')+bar(124,44,'#ea580c','RuBP')+bar(154,12,'#7c6bc0','3PG')+T(63,384,'CO₂ 있음','t','middle','font-size:10.5px')+T(153,384,'CO₂ 제거','t','middle','font-size:10.5px');
+  b+=bar(34,20,'#A5271D','RuBP')+bar(64,40,'#6B7FA8','3PG')+bar(124,44,'#A5271D','RuBP')+bar(154,12,'#6B7FA8','3PG')+T(63,384,'CO₂ 있음','t','middle','font-size:10.5px')+T(153,384,'CO₂ 제거','t','middle','font-size:10.5px');
   s+=hs(4,frame(346,'④ CO₂ 차단')+b+chip(300,396,100,'RuBP 증가','co')+chip(300,420,100,'3PG 감소','cp')+T(300,444,'고정은 멈추고','s','middle','font-size:9.5px'),'CO2 차단 실험');
   setting('g5',s);
 })();

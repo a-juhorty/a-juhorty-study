@@ -69,16 +69,16 @@ details[open]>summary::before{content:"− "}
 .stp .cnt{font-weight:700;color:var(--mute);font-size:13px}
 .leg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:12px}
 .leg span{padding:2px 9px;border-radius:999px;font-weight:700}
-.l-r{background:#fbd5d5;color:#7f1d1d}.l-g{background:#cdeedb;color:#14532d}.l-o{background:#ffe0c7;color:#7c2d0a}.l-p{background:#e3dcfa;color:#3b2a85}.l-y{background:#fbe9a6;color:#5a4200}.l-b{background:#d6e6fb;color:#123a6b}.l-x{background:#e5e7e3;color:#333}
+.l-r{background:#F8E8E6;color:#7A1B14}.l-g{background:#E4F2EA;color:#14502D}.l-o{background:#DCE4F0;color:#14213A}.l-p{background:#E9EBF0;color:#2B3548}.l-y{background:#F7ECC4;color:#5a4200}.l-b{background:#D6E6FB;color:#14213A}.l-x{background:#e5e7e3;color:#333}
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .seg button{font:inherit;font-weight:700;font-size:12.5px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 .seg button.on{background:var(--ink);color:#fff}
 .res{width:100%;font-size:13.5px}
 .res td:first-child{font-weight:700;width:34%;background:var(--acb)}
-.res .dn{color:#b91c1c;font-weight:700}.res .up{color:#15803d;font-weight:700}
+.res .dn{color:#A5271D;font-weight:700}.res .up{color:#1F7A45;font-weight:700}
 .bar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:8px 0;font-size:12px;font-weight:700}
 .bar div{display:grid;place-items:center;white-space:nowrap;overflow:hidden;transition:width .4s}
-.bar .y{background:#fbe9a6;color:#5a4200}.bar .o{background:#ffd2b0;color:#7c2d0a}.bar .p{background:#d9cff7;color:#3b2a85}
+.bar .y{background:#F7ECC4;color:#5a4200}.bar .o{background:#F7ECC4;color:#14213A}.bar .p{background:#E9EBF0;color:#2B3548}
 code{font-family:inherit;background:var(--acb);padding:1px 6px;border-radius:6px}
 
 
@@ -89,10 +89,10 @@ code{font-family:inherit;background:var(--acb);padding:1px 6px;border-radius:6px
 .dia .s{font:500 10.5px var(--font);fill:var(--mute)}
 .dia .sw{font:500 10.5px var(--font);fill:#fff;opacity:.93}
 .dia .ag{stroke:#8a8f8b;stroke-width:2;fill:none}
-.dia .ao{stroke:#ea580c;stroke-width:2.2;fill:none}
-.dia .agr{stroke:#16a34a;stroke-width:2.4;fill:none}
+.dia .ao{stroke:#A5271D;stroke-width:2.2;fill:none}
+.dia .agr{stroke:#1F7A45;stroke-width:2.4;fill:none}
 .dia .pill{fill:var(--card);stroke:var(--line);stroke-width:1.5}
-.dia .cn{fill:#1f7f8c}.dia .cnn{font:900 10px var(--font);fill:#fff;text-anchor:middle}
+.dia .cn{fill:#3B6AA3}.dia .cnn{font:900 10px var(--font);fill:#fff;text-anchor:middle}
 .dia .hs{cursor:pointer;outline:none}
 .dia .bd{fill:var(--card);stroke:var(--red);stroke-width:2}
 .dia .bt{font:900 11px var(--font);fill:var(--red);text-anchor:middle}
@@ -102,15 +102,15 @@ code{font-family:inherit;background:var(--acb);padding:1px 6px;border-radius:6px
 .dia .hs:hover .shape{filter:brightness(1.1)}
 .dia g[class^=c] rect{stroke-width:1}
 .dia g[class^=c] text{font:700 10px var(--font)}
-.dia .cr rect{fill:#fbd5d5;stroke:#c0392b}.dia .cr text{fill:#7f1d1d}
-.dia .cg rect{fill:#cdeedb;stroke:#16a34a}.dia .cg text{fill:#14532d}
-.dia .co rect{fill:#ffe0c7;stroke:#ea580c}.dia .co text{fill:#7c2d0a}
-.dia .cp rect{fill:#e3dcfa;stroke:#7c6bc0}.dia .cp text{fill:#3b2a85}
-.dia .cy rect{fill:#fbe9a6;stroke:#c58a00}.dia .cy text{fill:#5a4200}
-.dia .cb rect{fill:#d6e6fb;stroke:#3b82f6}.dia .cb text{fill:#123a6b}
+.dia .cr rect{fill:#F8E8E6;stroke:#A5271D}.dia .cr text{fill:#7A1B14}
+.dia .cg rect{fill:#E4F2EA;stroke:#1F7A45}.dia .cg text{fill:#14502D}
+.dia .co rect{fill:#DCE4F0;stroke:#4F6D96}.dia .co text{fill:#14213A}
+.dia .cp rect{fill:#E9EBF0;stroke:#6B7FA8}.dia .cp text{fill:#2B3548}
+.dia .cy rect{fill:#F7ECC4;stroke:#B58A12}.dia .cy text{fill:#5a4200}
+.dia .cb rect{fill:#D6E6FB;stroke:#3B6AA3}.dia .cb text{fill:#14213A}
 .dia .cx rect{fill:#e5e7e3;stroke:#8a8f8b}.dia .cx text{fill:#333}
 .dia .mito{fill:var(--line);opacity:.55}
-.dia .cx2{fill:#4b3a8f}.dia .cx3{fill:#7c6bc0}
+.dia .cx2{fill:#14213A}.dia .cx3{fill:#6B7FA8}
 .dia .fl{stroke-dasharray:6 5}
 .dia .hide{display:none}
 

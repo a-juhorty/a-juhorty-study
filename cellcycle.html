@@ -12,8 +12,8 @@
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <marker id="mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a8f8b"/></marker>
-<marker id="mko" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
-<marker id="mkg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker>
+<marker id="mko" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#A5271D"/></marker>
+<marker id="mkg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1F7A45"/></marker>
 </defs></svg>
 
 <div class="top"><div class="wrap">
@@ -41,7 +41,7 @@
 #map .a1{fill:#3B6AA3}#map .a2{fill:#4F6D96}#map .a3{fill:#14213A}#map .a4{fill:#A5271D}
 #map g[class^=c] rect{stroke-width:1}
 #map g[class^=c] text{font:700 12px 'Noto Sans KR',sans-serif}
-#map .cg rect{fill:#cdeedb;stroke:#16a34a}#map .cg text{fill:#14532d}
+#map .cg rect{fill:#E4F2EA;stroke:#1F7A45}#map .cg text{fill:#14502D}
 #map .cx rect{fill:#e5e7e3;stroke:#8a8f8b}#map .cx text{fill:#333}
 #map .hit{cursor:pointer;outline:none}
 #map .hit:hover .shape{filter:brightness(1.12)}
@@ -182,11 +182,11 @@ var NAMES=['map','step1','step2','step3','step4','step5','step6','check'];
 var TITLE={step1:'① 간기',step2:'② 유사분열',step3:'③ 방추체',step4:'④ 세포질 분열',step5:'⑤ 주기 조절',step6:'⑥ 이분법',check:'문제 풀 때 체크'};
 var NSTEPS=6,MAPTITLE='큰 그림';
 
-var PUR='#6b46c1';
+var PUR='#14213A';
 function rod(x,y,len,ang){len=len||12;return '<line x1="'+x+'" y1="'+(y-len/2)+'" x2="'+x+'" y2="'+(y+len/2)+'" stroke="'+PUR+'" stroke-width="3.6" stroke-linecap="round"'+(ang?' transform="rotate('+ang+' '+x+' '+y+')"':'')+'/>';}
 function xch(x,y,s,ang){s=s||6;return '<g'+(ang?' transform="rotate('+ang+' '+x+' '+y+')"':'')+'><line x1="'+(x-s*.55)+'" y1="'+(y-s)+'" x2="'+(x+s*.55)+'" y2="'+(y+s)+'" stroke="'+PUR+'" stroke-width="3.4" stroke-linecap="round"/><line x1="'+(x+s*.55)+'" y1="'+(y-s)+'" x2="'+(x-s*.55)+'" y2="'+(y+s)+'" stroke="'+PUR+'" stroke-width="3.4" stroke-linecap="round"/></g>';}
 function cell(cx,cy,r,cls){return '<circle class="'+(cls||'shape')+'" cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="var(--okb)" stroke="var(--mute)" stroke-width="1.6"/>';}
-function ctr(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="3.6" fill="#f59e0b" stroke="#b45309"/>';}
+function ctr(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="3.6" fill="#D9A520" stroke="#9A6B00"/>';}
 function ln(x1,y1,x2,y2,col,w,dash){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(col||'#8a8f8b')+'" stroke-width="'+(w||1)+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';}
 
 /* ---------- 큰 그림 ---------- */
@@ -222,10 +222,10 @@ function ln(x1,y1,x2,y2,col,w,dash){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+
   s+=T(30,206,'DNA 양 (상대값)','s');
   s+='<line x1="40" y1="218" x2="40" y2="326" stroke="var(--mute)"/><line x1="40" y1="326" x2="340" y2="326" stroke="var(--mute)"/>';
   s+=T(34,296,'2C','s','end','font-size:10px')+T(34,238,'4C','s','end','font-size:10px');
-  s+='<rect x="40" y="218" width="82" height="108" fill="#3a78c2" opacity=".08"/><rect x="122" y="218" width="82" height="108" fill="#7c6bc0" opacity=".12"/><rect x="204" y="218" width="86" height="108" fill="#0f766e" opacity=".1"/><rect x="290" y="218" width="50" height="108" fill="#c2410c" opacity=".1"/>';
+  s+='<rect x="40" y="218" width="82" height="108" fill="#3B6AA3" opacity=".08"/><rect x="122" y="218" width="82" height="108" fill="#6B7FA8" opacity=".12"/><rect x="204" y="218" width="86" height="108" fill="#14213A" opacity=".1"/><rect x="290" y="218" width="50" height="108" fill="#A5271D" opacity=".1"/>';
   s+=T(81,340,'G1','s','middle')+T(163,340,'S','s','middle')+T(247,340,'G2','s','middle')+T(315,340,'M','s','middle');
   s+='<path d="M40 294H122C150 294 176 244 204 238H290L296 294H340" fill="none" stroke="var(--ink)" stroke-width="2.6"/>';
-  s+=hs(4,'<circle class="shape" cx="326" cy="252" r="1" opacity="0"/>'+chip(110,370,128,'중심체 복제 (S기)','co')+'<circle cx="262" cy="371" r="3.6" fill="#f59e0b" stroke="#b45309"/><circle cx="276" cy="371" r="3.6" fill="#f59e0b" stroke="#b45309"/>'+T(290,375,'→ 중심체 2개','s','start','font-size:10px'),'중심체 복제');
+  s+=hs(4,'<circle class="shape" cx="326" cy="252" r="1" opacity="0"/>'+chip(110,370,128,'중심체 복제 (S기)','co')+'<circle cx="262" cy="371" r="3.6" fill="#D9A520" stroke="#9A6B00"/><circle cx="276" cy="371" r="3.6" fill="#D9A520" stroke="#9A6B00"/>'+T(290,375,'→ 중심체 2개','s','start','font-size:10px'),'중심체 복제');
   s+=hs(5,chip(86,394,148,'G0기 · 분열하지 않음','cy')+T(176,398,'(신경세포, 근육세포 등)','s','start','font-size:10px'),'G0기');
   setting('g1',s);
 })();
@@ -276,30 +276,30 @@ var C2=[
   var s='';
   var L=[34,125],R=[326,125],ys=[82,125,168],cx=180;
   s+='<ellipse cx="180" cy="125" rx="166" ry="104" fill="var(--okb)" stroke="var(--mute)" stroke-width="1.6"/>';
-  var nk='';[[236,98],[236,152]].forEach(function(t){nk+=ln(L[0],L[1],t[0],t[1],'#0e7490',1.6);});[[124,98],[124,152]].forEach(function(t){nk+=ln(R[0],R[1],t[0],t[1],'#0e7490',1.6);});
+  var nk='';[[236,98],[236,152]].forEach(function(t){nk+=ln(L[0],L[1],t[0],t[1],'#4F6D96',1.6);});[[124,98],[124,152]].forEach(function(t){nk+=ln(R[0],R[1],t[0],t[1],'#4F6D96',1.6);});
   s+=hs(4,nk+'<path class="shape" d="M34 125L236 98M326 125L124 152" stroke="transparent" stroke-width="12" fill="none"/>'+chip(180,46,118,'비동원체 미세소관','cb'),'비동원체 미세소관');
-  var kt='';ys.forEach(function(y){kt+=ln(L[0],L[1],cx-7,y,'#ea580c',1.8)+ln(R[0],R[1],cx+7,y,'#ea580c',1.8);});
+  var kt='';ys.forEach(function(y){kt+=ln(L[0],L[1],cx-7,y,'#A5271D',1.8)+ln(R[0],R[1],cx+7,y,'#A5271D',1.8);});
   s+=hs(3,kt+'<path d="M34 125L173 82M326 125L187 168" stroke="transparent" stroke-width="12" fill="none"/>'+chip(86,196,118,'동원체 미세소관','co'),'동원체 미세소관');
   var ch='';ys.forEach(function(y){ch+=xch(cx,y,10);});
   s+=hs(5,ch+'<line x1="180" y1="62" x2="180" y2="190" stroke="transparent" stroke-width="16"/>'+chip(180,224,92,'염색체 (중기)','cx'),'염색체');
-  var kn='';ys.forEach(function(y){kn+='<circle cx="'+(cx-7)+'" cy="'+y+'" r="3.4" fill="#fff" stroke="#c2410c" stroke-width="1.6"/><circle cx="'+(cx+7)+'" cy="'+y+'" r="3.4" fill="#fff" stroke="#c2410c" stroke-width="1.6"/>';});
+  var kn='';ys.forEach(function(y){kn+='<circle cx="'+(cx-7)+'" cy="'+y+'" r="3.4" fill="#fff" stroke="#A5271D" stroke-width="1.6"/><circle cx="'+(cx+7)+'" cy="'+y+'" r="3.4" fill="#fff" stroke="#A5271D" stroke-width="1.6"/>';});
   s+=hs(2,kn+'<circle cx="'+(cx-7)+'" cy="125" r="12" fill="transparent"/>'+chip(268,196,100,'동원체 (키네토코어)','cy'),'동원체');
-  function aster(p){var o='';for(var i=0;i<9;i++){var a=i*Math.PI/4.5;o+=ln(p[0]+8*Math.cos(a),p[1]+8*Math.sin(a),p[0]+19*Math.cos(a),p[1]+19*Math.sin(a),'#a3a8a4',1.2);}return o+'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" fill="#f59e0b" stroke="#b45309" stroke-width="1.4"/>';}
+  function aster(p){var o='';for(var i=0;i<9;i++){var a=i*Math.PI/4.5;o+=ln(p[0]+8*Math.cos(a),p[1]+8*Math.sin(a),p[0]+19*Math.cos(a),p[1]+19*Math.sin(a),'#a3a8a4',1.2);}return o+'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" fill="#D9A520" stroke="#9A6B00" stroke-width="1.4"/>';}
   s+=hs(1,aster(L)+aster(R)+chip(54,60,70,'중심체','cy')+chip(306,60,70,'성상체','cx'),'중심체와 성상체');
   s+='<rect class="pill" x="4" y="244" width="352" height="190" rx="12"/>';
   s+=chip(86,262,120,'Pac-Man 실험','cx');
   function row(y,kx,lab){
     var o='';
-    o+='<circle cx="40" cy="'+y+'" r="8" fill="#f59e0b" stroke="#b45309" stroke-width="1.4"/>'+T(40,y-14,'극','s','middle','font-size:10px');
-    o+=ln(48,y,kx-8,y,'#ea580c',2.6);
-    o+='<circle cx="146" cy="'+y+'" r="5.5" fill="#dc2626"/>'+T(146,y-12,'표지','t','middle','fill:#dc2626;font-size:10.5px');
-    o+=xch(kx,y,9)+'<circle cx="'+(kx-8)+'" cy="'+y+'" r="3.4" fill="#fff" stroke="#c2410c" stroke-width="1.6"/>';
+    o+='<circle cx="40" cy="'+y+'" r="8" fill="#D9A520" stroke="#9A6B00" stroke-width="1.4"/>'+T(40,y-14,'극','s','middle','font-size:10px');
+    o+=ln(48,y,kx-8,y,'#A5271D',2.6);
+    o+='<circle cx="146" cy="'+y+'" r="5.5" fill="#A5271D"/>'+T(146,y-12,'표지','t','middle','fill:#A5271D;font-size:10.5px');
+    o+=xch(kx,y,9)+'<circle cx="'+(kx-8)+'" cy="'+y+'" r="3.4" fill="#fff" stroke="#A5271D" stroke-width="1.6"/>';
     o+=T(kx+14,y+4,lab,'t','start','font-size:11px');
     return o;}
   s+=hs(6,row(304,290,'처음')+row(372,214,'나중')+'<path d="M40 322V336" stroke="none"/>'
-    +ln(40,320,146,320,'#16a34a',1.6)+T(93,334,'극–표지 일정','s','middle','font-size:10px')+ln(146,320,282,320,'#ea580c',1.6)+T(214,334,'표지–동원체 김','s','middle','font-size:10px')
-    +ln(146,390,214,390,'#ea580c',1.6)+T(180,404,'표지–동원체 짧아짐','s','middle','font-size:10px')
-    +ln(40,390,146,390,'#16a34a',1.6)+T(93,404,'극–표지 일정','s','middle','font-size:10px'),'Pac-Man 실험');
+    +ln(40,320,146,320,'#1F7A45',1.6)+T(93,334,'극–표지 일정','s','middle','font-size:10px')+ln(146,320,282,320,'#A5271D',1.6)+T(214,334,'표지–동원체 김','s','middle','font-size:10px')
+    +ln(146,390,214,390,'#A5271D',1.6)+T(180,404,'표지–동원체 짧아짐','s','middle','font-size:10px')
+    +ln(40,390,146,390,'#1F7A45',1.6)+T(93,404,'극–표지 일정','s','middle','font-size:10px'),'Pac-Man 실험');
   setting('g3',s);
 })();
 var C3=[
@@ -318,9 +318,9 @@ var C3=[
   function nuc(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="9" fill="none" stroke="#8a8f8b" stroke-dasharray="2 2"/>';}
   var Ya=96;
   s+=frame(4,206,'동물세포','co');
-  var a1=cell(X[0],Ya,38)+ln(X[0],Ya-30,X[0],Ya+30,'#8a8f8b',1,'3 3')+'<rect x="'+(X[0]-38)+'" y="'+(Ya-3)+'" width="8" height="6" rx="2" fill="#ea580c"/><rect x="'+(X[0]+30)+'" y="'+(Ya-3)+'" width="8" height="6" rx="2" fill="#ea580c"/>';
+  var a1=cell(X[0],Ya,38)+ln(X[0],Ya-30,X[0],Ya+30,'#8a8f8b',1,'3 3')+'<rect x="'+(X[0]-38)+'" y="'+(Ya-3)+'" width="8" height="6" rx="2" fill="#A5271D"/><rect x="'+(X[0]+30)+'" y="'+(Ya-3)+'" width="8" height="6" rx="2" fill="#A5271D"/>';
   var a2='<circle cx="'+(X[1]-17)+'" cy="'+Ya+'" r="27" fill="var(--okb)" stroke="var(--mute)" stroke-width="1.6"/><circle cx="'+(X[1]+17)+'" cy="'+Ya+'" r="27" fill="var(--okb)" stroke="var(--mute)" stroke-width="1.6"/>'
-    +'<rect x="'+(X[1]-8)+'" y="'+(Ya-26)+'" width="16" height="52" fill="var(--okb)"/>'+'<circle cx="'+X[1]+'" cy="'+(Ya-18)+'" r="4.5" fill="#ea580c"/><circle cx="'+X[1]+'" cy="'+(Ya+18)+'" r="4.5" fill="#ea580c"/>'+ln(X[1],Ya-13,X[1],Ya+13,'#ea580c',2);
+    +'<rect x="'+(X[1]-8)+'" y="'+(Ya-26)+'" width="16" height="52" fill="var(--okb)"/>'+'<circle cx="'+X[1]+'" cy="'+(Ya-18)+'" r="4.5" fill="#A5271D"/><circle cx="'+X[1]+'" cy="'+(Ya+18)+'" r="4.5" fill="#A5271D"/>'+ln(X[1],Ya-13,X[1],Ya+13,'#A5271D',2);
   var a3=cell(X[2]-27,Ya,26)+cell(X[2]+27,Ya,26);
   s+=hs(1,a1+a2+a3+nuc(X[0]-14,Ya-10)+nuc(X[0]+14,Ya+10)+nuc(X[1]-27,Ya)+nuc(X[1]+27,Ya)+nuc(X[2]-27,Ya)+nuc(X[2]+27,Ya)+T(X[0],Ya+56,'분열고랑 시작','s','middle','font-size:10px')+T(X[1],Ya+56,'수축','s','middle','font-size:10px')+T(X[2],Ya+56,'분리 완료','s','middle','font-size:10px')+line(110,Ya,128,Ya,'ag','mk')+line(232,Ya,248,Ya,'ag','mk'),'분열고랑');
   s+=hs(2,chip(180,176,168,'수축 고리 = 액틴 + 마이오신','co')+T(180,198,'마이오신 머리가 ATP를 쓰며 액틴 필라멘트를 미끄러뜨림','s','middle','font-size:9.5px'),'수축 고리');
@@ -328,9 +328,9 @@ var C3=[
   s+=frame(222,204,'식물세포','cg');
   function pc(x,mode){var o='<rect x="'+(x-40)+'" y="'+(Yp-34)+'" width="80" height="68" rx="6" fill="var(--okb)" stroke="var(--mute)" stroke-width="2.4"/>';
     o+=nuc(x-24,Yp-18)+nuc(x+24,Yp+18);
-    if(mode===1){for(var i=0;i<6;i++)o+='<circle cx="'+x+'" cy="'+(Yp-26+i*10.4)+'" r="2.8" fill="#16a34a"/>';}
-    if(mode===2){o+='<line x1="'+x+'" y1="'+(Yp-12)+'" x2="'+x+'" y2="'+(Yp+12)+'" stroke="#16a34a" stroke-width="3.4"/>';for(var j=0;j<2;j++){o+='<circle cx="'+x+'" cy="'+(Yp-26+j*8)+'" r="2.8" fill="#16a34a"/><circle cx="'+x+'" cy="'+(Yp+18+j*8)+'" r="2.8" fill="#16a34a"/>';}}
-    if(mode===3){o+='<line x1="'+x+'" y1="'+(Yp-34)+'" x2="'+x+'" y2="'+(Yp+34)+'" stroke="#8a5a2b" stroke-width="3.4"/>';}
+    if(mode===1){for(var i=0;i<6;i++)o+='<circle cx="'+x+'" cy="'+(Yp-26+i*10.4)+'" r="2.8" fill="#1F7A45"/>';}
+    if(mode===2){o+='<line x1="'+x+'" y1="'+(Yp-12)+'" x2="'+x+'" y2="'+(Yp+12)+'" stroke="#1F7A45" stroke-width="3.4"/>';for(var j=0;j<2;j++){o+='<circle cx="'+x+'" cy="'+(Yp-26+j*8)+'" r="2.8" fill="#1F7A45"/><circle cx="'+x+'" cy="'+(Yp+18+j*8)+'" r="2.8" fill="#1F7A45"/>';}}
+    if(mode===3){o+='<line x1="'+x+'" y1="'+(Yp-34)+'" x2="'+x+'" y2="'+(Yp+34)+'" stroke="#6B4A22" stroke-width="3.4"/>';}
     return o;}
   s+=hs(3,pc(X[0],1)+T(X[0],Yp+54,'골지체 소낭이 중앙으로','s','middle','font-size:10px'),'소낭 이동');
   s+=hs(4,pc(X[1],2)+pc(X[2],3)+line(110,Yp,130,Yp,'ag','mk')+line(230,Yp,250,Yp,'ag','mk')+T(X[1],Yp+54,'세포판이 자람','s','middle','font-size:10px')+T(X[2],Yp+54,'새 세포벽','s','middle','font-size:10px'),'세포판');
@@ -347,23 +347,23 @@ var C4=[
 /* ---------- ⑤ 주기 조절 ---------- */
 (function(){
   var s='';
-  function stop(x,y,n){return '<circle cx="'+x+'" cy="'+y+'" r="11" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" style="font:900 12px \'Noto Sans KR\',sans-serif;fill:#fff">'+n+'</text>';}
+  function stop(x,y,n){return '<circle cx="'+x+'" cy="'+y+'" r="11" fill="#A5271D" stroke="#7A1B14" stroke-width="1.5"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" style="font:900 12px \'Noto Sans KR\',sans-serif;fill:#fff">'+n+'</text>';}
   function box(x,w,t,c){return '<rect x="'+x+'" y="52" width="'+w+'" height="32" rx="8" fill="'+c+'"/>'+T(x+w/2,73,t,'tw2','middle','font-size:13px');}
-  s+=box(10,76,'G1','#3a78c2')+box(94,60,'S','#7c6bc0')+box(162,76,'G2','#0f766e')+box(246,66,'M','#c2410c')+line(312,68,346,68,'ag','mk');
-  s+=hs(1,ln(90,44,90,60,'#dc2626',2)+stop(90,34,'1')+chip(48,108,90,'G0 (정지)','cy')+line(48,84,48,100,'ag','mk'),'G1 체크포인트');
-  s+=hs(2,ln(242,44,242,60,'#dc2626',2)+stop(242,34,'2'),'G2 체크포인트');
-  s+=hs(3,ln(279,44,279,60,'#dc2626',2)+stop(279,34,'3')+chip(279,104,86,'중기 → 후기 전','cx'),'M 체크포인트');
+  s+=box(10,76,'G1','#3B6AA3')+box(94,60,'S','#6B7FA8')+box(162,76,'G2','#14213A')+box(246,66,'M','#A5271D')+line(312,68,346,68,'ag','mk');
+  s+=hs(1,ln(90,44,90,60,'#A5271D',2)+stop(90,34,'1')+chip(48,108,90,'G0 (정지)','cy')+line(48,84,48,100,'ag','mk'),'G1 체크포인트');
+  s+=hs(2,ln(242,44,242,60,'#A5271D',2)+stop(242,34,'2'),'G2 체크포인트');
+  s+=hs(3,ln(279,44,279,60,'#A5271D',2)+stop(279,34,'3')+chip(279,104,86,'중기 → 후기 전','cx'),'M 체크포인트');
   s+=T(10,150,'활성 · 농도 (상대값)','s');
   s+='<line x1="30" y1="162" x2="30" y2="296" stroke="var(--mute)"/><line x1="30" y1="296" x2="340" y2="296" stroke="var(--mute)"/>';
-  s+='<rect x="30" y="162" width="92" height="134" fill="#3a78c2" opacity=".07"/><rect x="122" y="162" width="62" height="134" fill="#7c6bc0" opacity=".1"/><rect x="184" y="162" width="74" height="134" fill="#0f766e" opacity=".08"/><rect x="258" y="162" width="64" height="134" fill="#c2410c" opacity=".1"/>';
+  s+='<rect x="30" y="162" width="92" height="134" fill="#3B6AA3" opacity=".07"/><rect x="122" y="162" width="62" height="134" fill="#6B7FA8" opacity=".1"/><rect x="184" y="162" width="74" height="134" fill="#14213A" opacity=".08"/><rect x="258" y="162" width="64" height="134" fill="#A5271D" opacity=".1"/>';
   s+=T(76,310,'G1','s','middle')+T(153,310,'S','s','middle')+T(221,310,'G2','s','middle')+T(290,310,'M','s','middle');
   var cy='M30 286C100 284 150 274 190 246C225 224 252 196 274 182L296 183L304 286H340';
   var mp='M30 288C100 288 170 286 214 276C240 266 252 214 270 182C280 172 288 178 296 220L306 286H340';
-  s+=hs(4,'<path d="'+cy+'" fill="none" stroke="#2563eb" stroke-width="2.6"/><path d="'+mp+'" fill="none" stroke="#dc2626" stroke-width="2.6"/><line x1="30" y1="230" x2="340" y2="230" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4"/>'+chip(70,184,62,'사이클린','cb')+chip(70,204,62,'MPF 활성','cr')+chip(272,242,44,'Cdk','cx'),'Cdk 사이클린 MPF');
+  s+=hs(4,'<path d="'+cy+'" fill="none" stroke="#3B6AA3" stroke-width="2.6"/><path d="'+mp+'" fill="none" stroke="#A5271D" stroke-width="2.6"/><line x1="30" y1="230" x2="340" y2="230" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4"/>'+chip(70,184,62,'사이클린','cb')+chip(70,204,62,'MPF 활성','cr')+chip(272,242,44,'Cdk','cx'),'Cdk 사이클린 MPF');
   s+='<rect class="pill" x="4" y="328" width="352" height="118" rx="12"/>';
   function c(x,y,r,fill,t){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="var(--mute)" stroke-width="1.4"/>'+T(x,y+3,t,'t','middle','font-size:10px;fill:#1f2937');}
   function fr(y,fa,ta,fb,tb,res,fr_){return c(34,y,17,fa,ta)+T(58,y+4,'+','t','middle')+c(84,y,17,fb,tb)+line(108,y,134,y,'ag','mk')+'<circle cx="170" cy="'+y+'" r="26" fill="'+fr_+'" stroke="var(--mute)" stroke-width="1.4"/>'+T(212,y-2,res[0],'t','start','font-size:10.5px')+T(212,y+13,res[1],'s','start','font-size:10px');}
-  s+=hs(5,fr(374,'#bfdbfe','G1','#e9d5ff','S',['G1 핵도 DNA','복제를 시작'],'#e9d5ff')+fr(420,'#bfdbfe','G1','#fed7aa','M',['G1 핵의 염색체가','응축됨 (M기 진입)'],'#fed7aa')+chip(62,343,100,'세포 융합 실험','cx'),'세포 융합 실험');
+  s+=hs(5,fr(374,'#D6E6FB','G1','#E9EBF0','S',['G1 핵도 DNA','복제를 시작'],'#E9EBF0')+fr(420,'#D6E6FB','G1','#F7ECC4','M',['G1 핵의 염색체가','응축됨 (M기 진입)'],'#F7ECC4')+chip(62,343,100,'세포 융합 실험','cx'),'세포 융합 실험');
   s+=hs(6,chip(180,464,246,'외부 신호: 성장 인자 · 밀도 · 부착','cg'),'외부 신호');
   setting('g5',s);
 })();
@@ -380,7 +380,7 @@ var C5=[
 (function(){
   var s='';
   function rodc(y,w){return '<rect class="shape" x="'+(180-w/2)+'" y="'+y+'" width="'+w+'" height="52" rx="26" fill="var(--okb)" stroke="var(--mute)" stroke-width="1.6"/>';}
-  function ori(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="4.6" fill="#dc2626" stroke="#7f1d1d"/>';}
+  function ori(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="4.6" fill="#A5271D" stroke="#7A1B14"/>';}
   function loop(x,y,rx,ry){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="none" stroke="'+PUR+'" stroke-width="2.6"/>';}
   s+=hs(1,rodc(10,230)+loop(180,36,38,14)+ori(180,22)+chip(300,36,80,'ori','cr')+badge(40,36,1)+T(180,76,'원형 염색체 1개 (ori 1개)','s','middle','font-size:10.5px'),'복제 원점');
   s+=line(180,80,180,98,'ag','mk');
@@ -388,7 +388,7 @@ var C5=[
   s+=line(180,170,180,188,'ag','mk');
   s+=hs(3,rodc(190,300)+loop(98,216,28,12)+loop(262,216,28,12)+ori(70,216)+ori(290,216)+badge(40,216,3)+T(180,256,'세포 신장 · 복제 완료, 염색체가 양 끝에 위치','s','middle','font-size:10.5px'),'세포 신장');
   s+=line(180,260,180,278,'ag','mk');
-  s+=hs(4,'<g><rect class="shape" x="40" y="280" width="140" height="52" rx="26" fill="var(--okb)" stroke="var(--mute)" stroke-width="1.6"/><rect class="shape" x="180" y="280" width="140" height="52" rx="26" fill="var(--okb)" stroke="var(--mute)" stroke-width="1.6"/></g>'+'<rect x="173" y="288" width="14" height="36" fill="var(--okb)"/>'+loop(98,306,26,11)+loop(262,306,26,11)+'<path d="M180 280V296M180 316V332" stroke="#16a34a" stroke-width="4"/><circle cx="180" cy="306" r="3" fill="#16a34a"/>'+badge(20,306,4)+chip(180,352,150,'FtsZ 고리 (튜불린 유사)','cg')+T(180,376,'고리가 조여 막이 안쪽으로 들어가고 새 세포벽 형성','s','middle','font-size:10.5px'),'세포 분열');
+  s+=hs(4,'<g><rect class="shape" x="40" y="280" width="140" height="52" rx="26" fill="var(--okb)" stroke="var(--mute)" stroke-width="1.6"/><rect class="shape" x="180" y="280" width="140" height="52" rx="26" fill="var(--okb)" stroke="var(--mute)" stroke-width="1.6"/></g>'+'<rect x="173" y="288" width="14" height="36" fill="var(--okb)"/>'+loop(98,306,26,11)+loop(262,306,26,11)+'<path d="M180 280V296M180 316V332" stroke="#1F7A45" stroke-width="4"/><circle cx="180" cy="306" r="3" fill="#1F7A45"/>'+badge(20,306,4)+chip(180,352,150,'FtsZ 고리 (튜불린 유사)','cg')+T(180,376,'고리가 조여 막이 안쪽으로 들어가고 새 세포벽 형성','s','middle','font-size:10.5px'),'세포 분열');
   s+=hs(5,chip(180,402,160,'딸세포 2개 (유전적으로 동일)','cx'),'결과');
   setting('g6',s);
 })();

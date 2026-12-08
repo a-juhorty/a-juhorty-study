@@ -12,8 +12,8 @@
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <marker id="mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a8f8b"/></marker>
-<marker id="mko" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
-<marker id="mkg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker>
+<marker id="mko" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#A5271D"/></marker>
+<marker id="mkg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1F7A45"/></marker>
 </defs></svg>
 
 
@@ -191,7 +191,7 @@
 <div class="vh"><span class="n">4</span><h2>산화적 인산화</h2><span class="loc">mt내막</span></div>
 <p class="one">전자가 전자 전달계를 따라 O₂까지 이동하는 동안 H⁺를 막 사이 공간으로 퍼내 농도 기울기를 만들고, 이 기울기로 ATP 합성효소가 ATP를 만든다.</p>
 <div class="dia"><svg id="etc" data-st="normal" viewBox="0 0 360 330" role="group" aria-label="전자 전달계와 ATP 합성효소"></svg></div>
-<div class="leg"><span class="l-x">회색 점선 = 전자 이동</span><span class="l-o">주황 = H⁺ 능동수송</span><span class="l-g">초록 = H⁺ 촉진 확산</span></div>
+<div class="leg"><span class="l-x">회색 점선 = 전자 이동</span><span class="l-r">빨강 = H⁺ 능동수송</span><span class="l-g">초록 = H⁺ 촉진 확산</span></div>
 <div class="cap"></div>
 <div class="stp"><button data-d="-1" type="button">◀ 이전</button><span class="cnt"></span><button data-d="1" type="button">다음 ▶</button></div>
 <h3>약물을 넣으면 어떻게 될까</h3>
@@ -293,8 +293,8 @@ function carb(x,y,n){return '<circle class="cn" cx="'+x+'" cy="'+y+'" r="9"/><te
   s+='<text class="t" x="90" y="35" text-anchor="middle">에너지 투자기</text><text class="s" x="90" y="50" text-anchor="middle">1~5단계 · ATP 2분자 소비</text>';
   s+='<text class="t" x="270" y="35" text-anchor="middle">에너지 회수기</text><text class="s" x="270" y="50" text-anchor="middle">6~10단계 · 분자 2개씩 진행</text>';
   function pill(cx,y,name,n,st){return '<rect class="pill" x="'+(cx-PW/2)+'" y="'+(y-PH/2)+'" width="'+PW+'" height="'+PH+'" rx="12"'+(st?' style="stroke:'+st+';stroke-width:2.5"':'')+'/>'+carb(cx-PW/2+17,y,n)+'<text class="t" x="'+(cx-PW/2+32)+'" y="'+(y+4)+'" style="font-size:11.5px">'+name+'</text>';}
-  for(var i=0;i<5;i++){s+=pill(cl,Y[i],L[i][0],L[i][1],i===0?'#16a34a':null);}
-  for(var j=0;j<5;j++){s+=pill(cr,Y[4-j],R[j][0],R[j][1],j===4?'#ea580c':null);}
+  for(var i=0;i<5;i++){s+=pill(cl,Y[i],L[i][0],L[i][1],i===0?'#1F7A45':null);}
+  for(var j=0;j<5;j++){s+=pill(cr,Y[4-j],R[j][0],R[j][1],j===4?'#A5271D':null);}
   s+='<text class="s" x="12" y="'+(Y[0]-27)+'" style="font-size:9.5px">시작</text>';
   var chipsL={1:['−ATP','cr'],3:['−ATP','cr'],4:['쪼갬','cx']};
   for(var a=0;a<4;a++){
@@ -332,15 +332,15 @@ var C1=[
 (function(){
   var s='';
   s+='<text class="s" x="180" y="14" text-anchor="middle">세포질 → mt기질로 수송</text>';
-  function row(y,xs,lbl,orange,extra){var o='';xs.forEach(function(x,i){o+='<circle cx="'+x+'" cy="'+y+'" r="13" fill="'+((i===0&&orange)?'#ea580c':'#1f7f8c')+'"/><text class="cnn" x="'+x+'" y="'+(y+4)+'" style="font-size:11px">C</text>';});return o+'<text class="t" x="170" y="'+(y+4)+'">'+lbl+'</text>'+(extra||'');}
+  function row(y,xs,lbl,orange,extra){var o='';xs.forEach(function(x,i){o+='<circle cx="'+x+'" cy="'+y+'" r="13" fill="'+((i===0&&orange)?'#A5271D':'#3B6AA3')+'"/><text class="cnn" x="'+x+'" y="'+(y+4)+'" style="font-size:11px">C</text>';});return o+'<text class="t" x="170" y="'+(y+4)+'">'+lbl+'</text>'+(extra||'');}
   s+=row(48,[44,76,108],'피루브산 (C₃)',true);
-  s+=hs(1,hit(76,64,76,118)+line(76,66,76,114,'ag','mk')+badge(76,92,1)+line(112,92,200,92,'ao','mko')+'<circle cx="228" cy="92" r="19" fill="#ffe0c7" stroke="#ea580c" stroke-width="1.5"/><text class="t" x="228" y="96" text-anchor="middle" style="font-size:11px">CO₂</text><text class="s" x="104" y="84" style="font-size:10px">탈탄산</text>','피루브산 산화 1단계');
+  s+=hs(1,hit(76,64,76,118)+line(76,66,76,114,'ag','mk')+badge(76,92,1)+line(112,92,200,92,'ao','mko')+'<circle cx="228" cy="92" r="19" fill="#DCE4F0" stroke="#A5271D" stroke-width="1.5"/><text class="t" x="228" y="96" text-anchor="middle" style="font-size:11px">CO₂</text><text class="s" x="104" y="84" style="font-size:10px">탈탄산</text>','피루브산 산화 1단계');
   s+=row(136,[44,76],'2탄소 분자');
   s+=hs(2,hit(60,152,60,206)+line(60,154,60,202,'ag','mk')+badge(60,180,2)+chip(150,180,100,'NAD⁺ → NADH','co')+'<text class="s" x="206" y="184" style="font-size:10px">탈수소(산화)</text>','피루브산 산화 2단계');
   s+=row(224,[44,76],'산화된 아세틸기');
   s+=hs(3,hit(60,240,60,294)+line(60,242,60,290,'ag','mk')+badge(60,268,3)+chip(140,268,80,'+ CoA','cb')+'<text class="s" x="190" y="272" style="font-size:10px">CoA 결합</text>','피루브산 산화 3단계');
-  s+='<circle cx="44" cy="312" r="13" fill="#1f7f8c"/><text class="cnn" x="44" y="316" style="font-size:11px">C</text><circle cx="76" cy="312" r="13" fill="#1f7f8c"/><text class="cnn" x="76" y="316" style="font-size:11px">C</text>';
-  s+='<rect x="96" y="298" width="46" height="28" rx="8" fill="#d6e6fb" stroke="#3b82f6" stroke-width="1.5"/><text class="t" x="119" y="316" text-anchor="middle" style="font-size:11px">CoA</text>';
+  s+='<circle cx="44" cy="312" r="13" fill="#3B6AA3"/><text class="cnn" x="44" y="316" style="font-size:11px">C</text><circle cx="76" cy="312" r="13" fill="#3B6AA3"/><text class="cnn" x="76" y="316" style="font-size:11px">C</text>';
+  s+='<rect x="96" y="298" width="46" height="28" rx="8" fill="#d6e6fb" stroke="#3B6AA3" stroke-width="1.5"/><text class="t" x="119" y="316" text-anchor="middle" style="font-size:11px">CoA</text>';
   s+='<text class="t" x="154" y="316">아세틸 CoA (C₂)</text>';
   s+=line(110,332,110,362,'ag','mk')+'<text class="t" x="120" y="376" style="fill:var(--red)">→ TCA cycle로</text>';
   $('#g2').innerHTML=s;
@@ -393,10 +393,10 @@ var C3=[
   s+='<text class="s" x="8" y="322">기질 (H⁺ 적음 · pH 높음)</text>';
   s+=hs(7,'<rect class="shape" x="64" y="22" width="232" height="26" rx="13" fill="var(--okb)" stroke="var(--line)" stroke-width="1.5"/><text class="t" x="180" y="39" text-anchor="middle" style="font-size:11px">H⁺ 농도 기울기 (양성자 구동력)</text>','H⁺ 농도 기울기');
   s+='<g class="fl" style="stroke:#8a8f8b;stroke-width:2;fill:none"><path d="M60 158H125" marker-end="url(#mk)"/><path d="M116 176L128 168" marker-end="url(#mk)"/><path d="M149 158H159" marker-end="url(#mk)"/><path d="M200 116L221 102" marker-end="url(#mk)"/><path d="M243 102L258 114" marker-end="url(#mk)"/><path d="M35 258V204" marker-end="url(#mk)"/><path d="M95 258V204" marker-end="url(#mk)"/><path d="M262 258V204" marker-end="url(#mk)"/></g>';
-  s+='<g class="fl" style="stroke:#ea580c;stroke-width:2.5;fill:none"><path d="M30 112V62" marker-end="url(#mko)"/><path d="M190 112V62" marker-end="url(#mko)"/><path d="M272 112V62" marker-end="url(#mko)"/></g>';
-  s+='<text class="t" x="38" y="86" style="fill:#ea580c">H⁺</text><text class="t" x="198" y="86" style="fill:#ea580c">H⁺</text><text class="t" x="280" y="86" style="fill:#ea580c">H⁺</text>';
-  s+='<g class="syn"><path class="fl" d="M328 62V112" style="stroke:#16a34a;stroke-width:2.5;fill:none" marker-end="url(#mkg)"/></g><text class="t" x="338" y="86" style="fill:#16a34a">H⁺</text>';
-  s+='<g class="leak"><path class="fl" d="M126 62V232" style="stroke:#ea580c;stroke-width:2.5;fill:none" marker-end="url(#mko)"/><text class="t" x="132" y="226" style="fill:#ea580c;font-size:11px">H⁺ 누출</text></g>';
+  s+='<g class="fl" style="stroke:#A5271D;stroke-width:2.5;fill:none"><path d="M30 112V62" marker-end="url(#mko)"/><path d="M190 112V62" marker-end="url(#mko)"/><path d="M272 112V62" marker-end="url(#mko)"/></g>';
+  s+='<text class="t" x="38" y="86" style="fill:#A5271D">H⁺</text><text class="t" x="198" y="86" style="fill:#A5271D">H⁺</text><text class="t" x="280" y="86" style="fill:#A5271D">H⁺</text>';
+  s+='<g class="syn"><path class="fl" d="M328 62V112" style="stroke:#1F7A45;stroke-width:2.5;fill:none" marker-end="url(#mkg)"/></g><text class="t" x="338" y="86" style="fill:#1F7A45">H⁺</text>';
+  s+='<g class="leak"><path class="fl" d="M126 62V232" style="stroke:#A5271D;stroke-width:2.5;fill:none" marker-end="url(#mko)"/><text class="t" x="132" y="226" style="fill:#A5271D;font-size:11px">H⁺ 누출</text></g>';
   function cmp(k,x,w,lab,sub){return hs(k,'<rect class="shape cx2" x="'+x+'" y="114" width="'+w+'" height="90" rx="10"/><text class="tw2" x="'+(x+w/2)+'" y="165" text-anchor="middle">'+lab+'</text>'+(sub||''),lab);}
   s+=cmp(1,6,58,'복합체 I');
   s+=cmp(2,74,44,'II');
@@ -409,8 +409,8 @@ var C3=[
   s+='<text class="t" x="35" y="276" text-anchor="middle" style="font-size:11px">NADH</text><text class="s" x="35" y="290" text-anchor="middle">→ NAD⁺</text>';
   s+='<text class="t" x="95" y="276" text-anchor="middle" style="font-size:11px">FADH₂</text><text class="s" x="95" y="290" text-anchor="middle">→ FAD</text>';
   s+='<text class="t" x="262" y="276" text-anchor="middle" style="font-size:11px">O₂ + H⁺</text><text class="s" x="262" y="290" text-anchor="middle">→ H₂O</text>';
-  s+='<text class="x-iv" x="262" y="176" text-anchor="middle" style="font:900 34px var(--font);fill:#dc2626">✕</text>';
-  s+='<text class="x-f0" x="329" y="166" text-anchor="middle" style="font:900 34px var(--font);fill:#dc2626">✕</text>';
+  s+='<text class="x-iv" x="262" y="176" text-anchor="middle" style="font:900 34px var(--font);fill:#A5271D">✕</text>';
+  s+='<text class="x-f0" x="329" y="166" text-anchor="middle" style="font:900 34px var(--font);fill:#A5271D">✕</text>';
   $('#etc').innerHTML=s;
 })();
 var C4=[
@@ -441,7 +441,7 @@ setState('normal');
 /* ---------- 발효 ---------- */
 (function(){
   var s='';
-  s+=hs(1,'<rect class="shape" x="80" y="10" width="200" height="56" rx="12" fill="#1f7f8c"/><text class="tw2" x="180" y="33" text-anchor="middle">해당과정 (세포질)</text><text class="sw" x="180" y="51" text-anchor="middle">포도당 → 피루브산 2 · NADH 2</text>','해당과정');
+  s+=hs(1,'<rect class="shape" x="80" y="10" width="200" height="56" rx="12" fill="#3B6AA3"/><text class="tw2" x="180" y="33" text-anchor="middle">해당과정 (세포질)</text><text class="sw" x="180" y="51" text-anchor="middle">포도당 → 피루브산 2 · NADH 2</text>','해당과정');
   s+=line(180,66,180,92,'ag','mk');
   s+='<rect class="pill" x="110" y="94" width="140" height="28" rx="14"/><text class="t" x="180" y="112" text-anchor="middle" style="font-size:11.5px">피루브산 + NADH</text>';
   s+=line(160,122,70,172,'ag','mk')+line(180,122,180,172,'ag','mk')+line(200,122,290,172,'ag','mk');
@@ -452,9 +452,9 @@ setState('normal');
     o+='<text class="t" x="'+(x+56)+'" y="318" text-anchor="middle" style="font-size:11px;fill:var(--red)">'+foot+'</text>';
     return hs(k,o,tt);
   }
-  s+=col(2,6,'#16a34a','호기 호흡',['TCA cycle +','전자 전달계에서','NADH → NAD⁺','O₂가 전자를','받아 H₂O 생성'],'ATP 약 30~32');
-  s+=col(3,124,'#ea580c','젖산 발효',['피루브산','+ NADH','↓','젖산','+ NAD⁺'],'CO₂ 방출 없음');
-  s+=col(4,242,'#ea580c','알코올 발효',['피루브산 →','아세트알데하이드','+ CO₂','↓ + NADH','에탄올 + NAD⁺'],'CO₂ 방출');
+  s+=col(2,6,'#1F7A45','호기 호흡',['TCA cycle +','전자 전달계에서','NADH → NAD⁺','O₂가 전자를','받아 H₂O 생성'],'ATP 약 30~32');
+  s+=col(3,124,'#A5271D','젖산 발효',['피루브산','+ NADH','↓','젖산','+ NAD⁺'],'CO₂ 방출 없음');
+  s+=col(4,242,'#A5271D','알코올 발효',['피루브산 →','아세트알데하이드','+ CO₂','↓ + NADH','에탄올 + NAD⁺'],'CO₂ 방출');
   s+=hs(5,'<path d="M62 328V352H350V38H284" fill="none" stroke="transparent" stroke-width="26"/><path class="ao" d="M62 328V352H350V38H284" stroke-dasharray="5 4" marker-end="url(#mko)"/><path class="ao" d="M180 328V352" stroke-dasharray="5 4"/><path class="ao" d="M298 328V352" stroke-dasharray="5 4"/>'+badge(350,196,5)+chip(206,352,170,'NAD⁺ 재생 → 해당과정 계속','co'),'NAD⁺ 재생');
   s+='<text class="s" x="180" y="392" text-anchor="middle">발효는 ATP를 더 만드는 것이 아니라 NAD⁺를 재생한다</text>';
   $('#g5').innerHTML=s;
@@ -470,7 +470,7 @@ var C5=[
 /* ---------- 다른 영양소 ---------- */
 (function(){
   var s='';
-  var chain=[['해당과정',30,'#1f7f8c'],['피루브산',100,'#2a8f9a'],['아세틸 CoA',170,'#b4491f'],['TCA cycle',250,'#a11f1f'],['전자 전달계',320,'#4b3a8f']];
+  var chain=[['해당과정',30,'#3B6AA3'],['피루브산',100,'#3B6AA3'],['아세틸 CoA',170,'#A5271D'],['TCA cycle',250,'#A5271D'],['전자 전달계',320,'#14213A']];
   chain.forEach(function(c){s+='<rect x="252" y="'+c[1]+'" width="96" height="34" rx="10" fill="'+c[2]+'"/><text class="tw2" x="300" y="'+(c[1]+21)+'" text-anchor="middle" style="font-size:11.5px">'+c[0]+'</text>';});
   s+=line(300,64,300,98,'ag','mk')+line(300,134,300,168,'ag','mk')+line(300,204,300,248,'ag','mk')+line(300,284,300,318,'ag','mk');
   s+='<text class="s" x="292" y="306" text-anchor="end" style="font-size:9.5px">NADH, FADH₂</text>';
